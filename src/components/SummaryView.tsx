@@ -1,6 +1,6 @@
 import { EVENTS, KPIS, SITE, money } from "../data";
 import { useNav } from "../nav";
-import { LikelihoodBadge } from "./ui";
+import { LikelihoodBadge, OptionalBadge } from "./ui";
 
 export function SummaryView() {
   const { go } = useNav();
@@ -57,6 +57,7 @@ export function SummaryView() {
                 <span className="event-place">{event.city}</span>
                 <span className="badge-row">
                   <LikelihoodBadge value={event.speaking.likelihood} />
+                  {event.optional && <OptionalBadge />}
                   {event.datesUnconfirmed && <span className="badge badge-waiting">Dates unconfirmed</span>}
                   {event.confirmedBooking && <span className="badge badge-confirmed">Confirmed booking</span>}
                 </span>

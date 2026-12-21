@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { CONTACTS, EVENTS, KPIS, LEDGER, OUTREACH_STATUSES, PITCH, SITE } from "../data";
 import { useStore } from "../state";
 import type { EventId, OutreachStatus } from "../types";
-import { ChannelLink, LikelihoodBadge } from "./ui";
+import { ChannelLink, LikelihoodBadge, OptionalBadge } from "./ui";
 
 type SubTab = "status" | "contacts" | "ledger" | "pitch";
 
@@ -108,6 +108,7 @@ export function SpeakingView() {
                   <h2>{event.name}</h2>
                   <div className="badge-row">
                     <LikelihoodBadge value={event.speaking.likelihood} />
+                    {event.optional && <OptionalBadge />}
                     <span className="muted">{event.city}</span>
                   </div>
                   <label className="field">

@@ -1,4 +1,5 @@
 import { EVENTS, KPIS, SUPPORT_LINES, money } from "../data";
+import { OptionalBadge } from "./ui";
 
 const CATEGORIES = [
   { id: "outbound", label: "Outbound", value: KPIS.outbound, color: "#8d6840" },
@@ -53,6 +54,7 @@ export function BudgetView() {
               <span>
                 <small>{event.dateLabel}</small>
                 {event.short}
+                {event.optional && <OptionalBadge />}
               </span>
               <div className="bar-track">
                 <i
@@ -119,6 +121,7 @@ export function BudgetView() {
                   <td data-label="Event">
                     <small>{event.dateLabel}</small>
                     <div>{event.short}</div>
+                    {event.optional && <OptionalBadge />}
                   </td>
                   <td data-label="Outbound" className={`kind-${event.budget.outbound.kind}`}>
                     {money(event.budget.outbound.amount ?? 0)}

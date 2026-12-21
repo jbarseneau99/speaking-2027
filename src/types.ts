@@ -75,6 +75,7 @@ export interface EventRecord {
   end: string;
   month: number;
   datesUnconfirmed: boolean;
+  optional: boolean;
   city: string;
   venue: string;
   address: string;
