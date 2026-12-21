@@ -20,7 +20,7 @@ The production build is served from `/speaking-2027/`, matching the GitHub Pages
 
 ## What stays in this browser
 
-Checklist ticks, outreach status and notes, ledger notes, custom event notes, opportunity notes, and the selected graph version are stored in `localStorage`. Use **Export JSON**, **Import JSON**, and **Reset to defaults** in the top bar. Exports include the versioned directed graph payload.
+Checklist ticks, outreach status and notes, ledger notes, custom event notes, opportunity notes, and the selected graph version are stored in `localStorage`. Use **Export JSON**, **Import JSON**, and **Reset to defaults** in the top bar, or in the Network tab footer. Exports include the versioned directed graph payload.
 
 ## Privacy
 
