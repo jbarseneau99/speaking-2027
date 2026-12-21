@@ -1,2 +1,29 @@
-# speaking-2027
-J. Brant Arseneau · 2027 Global Speaking &amp; Events
+# J. Brant Arseneau · 2027 Global Speaking & Events
+
+A working site for Brant’s eight 2027 events, from Davos (January 18–22) through Abu Dhabi Finance Week (December, dates unconfirmed).
+
+The visual language follows the ADFW 2026 trip site: cream paper, Fraunces headings, Outfit body type, and saved notes in the browser.
+
+## Local development
+
+```bash
+npm install
+npm run dev
+```
+
+```bash
+npm run build
+npm run preview
+```
+
+The production build is served from `/speaking-2027/`, matching the GitHub Pages project site at `https://jbarseneau99.github.io/speaking-2027/`. After `npm run dev`, open `http://127.0.0.1:5173/speaking-2027/`.
+
+## What stays in this browser
+
+Checklist ticks, outreach status and notes, ledger notes, and custom event notes are stored in `localStorage`. Use **Export JSON**, **Import JSON**, and **Reset to defaults** in the top bar.
+
+## Privacy
+
+Booking references, e-ticket numbers, receipt IDs, phone numbers, and personal email addresses are left out of the source and the built site. Official organizer addresses and public URLs from the research notes may appear.
+
+`npm run build` fails if a blocked identifier is present.
