@@ -5,6 +5,10 @@ export function LikelihoodBadge({ value }: { value: Likelihood }) {
   return <span className="badge badge-waiting">Not rated</span>;
 }
 
+export function OptionalBadge() {
+  return <span className="badge badge-optional">Optional</span>;
+}
+
 export function StatusBadge({ status }: { status: string }) {
   const key = status.toLowerCase().replace(/\s+/g, "-");
   const cls =

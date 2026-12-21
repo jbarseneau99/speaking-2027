@@ -11,7 +11,7 @@ import {
 import { useNav } from "../nav";
 import { useStore } from "../state";
 import type { EventId, EventRecord, MoneyLine } from "../types";
-import { CostBadge, LikelihoodBadge } from "./ui";
+import { CostBadge, LikelihoodBadge, OptionalBadge } from "./ui";
 
 function BudgetLine({ line }: { line: MoneyLine }) {
   return (
@@ -43,6 +43,7 @@ function EventDetail({ event }: { event: EventRecord }) {
       <div className="badge-row">
         <LikelihoodBadge value={event.speaking.likelihood} />
         <span className="badge badge-pending">{outreach.status}</span>
+        {event.optional && <OptionalBadge />}
         {event.datesUnconfirmed && <span className="badge badge-waiting">Dates unconfirmed</span>}
       </div>
 
@@ -255,6 +256,7 @@ export function EventsView() {
           >
             <small>{item.dateLabel}</small>
             <strong>{item.short}</strong>
+            {item.optional && <OptionalBadge />}
           </button>
         ))}
         <button type="button" className={selected === "adfw-2026" ? "on" : ""} onClick={() => setSelected("adfw-2026")}>

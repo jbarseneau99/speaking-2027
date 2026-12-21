@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { EVENTS, MONTHS } from "../data";
 import { useNav } from "../nav";
 import type { EventRecord } from "../types";
-import { LikelihoodBadge } from "./ui";
+import { LikelihoodBadge, OptionalBadge } from "./ui";
 
 type Filter = "all" | "easy" | "confirmed" | "unconfirmed";
 
@@ -55,8 +55,8 @@ export function TimelineView() {
         <p className="kicker">January – December 2027</p>
         <h1>Year timeline</h1>
         <p>
-          All eight events plotted across 2027. Travel windows sit with the event. Sun Valley and ADFW stay as
-          month-wide bands because their dates are unconfirmed.
+          All eight events plotted across 2027. Travel windows sit with the event. July and August are marked as Summer
+          Break. Sun Valley and ADFW stay as month-wide bands because their dates are unconfirmed. Sun Valley is optional.
         </p>
       </header>
 
@@ -80,35 +80,44 @@ export function TimelineView() {
 
       <div className="year-scroll" tabIndex={0} aria-label="Horizontal 2027 timeline">
         <div className="year-chart">
-          <div className="year-months">
-            {MONTHS.map((month) => (
-              <span key={month}>{month}</span>
+          <div className="year-board">
+            <div className="year-summer" aria-hidden="true" />
+            <div className="year-break-row">
+              <span className="year-summer-label">Summer Break</span>
+            </div>
+            <div className="year-months">
+              <span className="year-months-gutter" aria-hidden="true" />
+              {MONTHS.map((month) => (
+                <span key={month}>{month}</span>
+              ))}
+            </div>
+            {visible.map((event) => (
+              <button
+                key={event.id}
+                type="button"
+                className={`year-row${active?.id === event.id ? " is-hot" : ""}`}
+                onClick={() => setSelected(event.id)}
+              >
+                <span className="year-label">
+                  <small>{event.dateLabel}</small>
+                  <strong>{event.short}</strong>
+                  {event.optional && <OptionalBadge />}
+                </span>
+                <span className="year-track">
+                  <i
+                    className={`year-bar year-${windowFor(event).status}${event.datesUnconfirmed ? " is-open-dates" : ""}`}
+                    style={span(windowFor(event).start, windowFor(event).end)}
+                    title={event.name}
+                  />
+                </span>
+              </button>
             ))}
           </div>
-          {visible.map((event) => (
-            <button
-              key={event.id}
-              type="button"
-              className={`year-row${active?.id === event.id ? " is-hot" : ""}`}
-              onClick={() => setSelected(event.id)}
-            >
-              <span className="year-label">
-                <small>{event.dateLabel}</small>
-                <strong>{event.short}</strong>
-              </span>
-              <span className="year-track">
-                <i
-                  className={`year-bar year-${windowFor(event).status}${event.datesUnconfirmed ? " is-open-dates" : ""}`}
-                  style={span(windowFor(event).start, windowFor(event).end)}
-                  title={event.name}
-                />
-              </span>
-            </button>
-          ))}
           {visible.length === 0 && <p className="muted">Nothing in this filter.</p>}
         </div>
       </div>
       <p className="scroll-cue">Swipe sideways to see the full year on a narrow screen.</p>
+      <p className="sr-only">July and August 2027 are marked as Summer Break on the timeline.</p>
 
       {active && (
         <section className="card plot-detail-card">
@@ -116,10 +125,14 @@ export function TimelineView() {
           <h2>{active.name}</h2>
           <div className="badge-row">
             <LikelihoodBadge value={active.speaking.likelihood} />
+            {active.optional && <OptionalBadge />}
             {active.datesUnconfirmed && <span className="badge badge-waiting">Dates unconfirmed</span>}
             {active.confirmedBooking && <span className="badge badge-confirmed">Confirmed booking</span>}
           </div>
           <p className="prose">{active.city}</p>
+          {active.optional && (
+            <p className="prose">Sun Valley falls inside Summer Break (July–August) and is optional.</p>
+          )}
           <ul className="plain-list">
             {active.travel.map((window) => (
               <li key={window.id}>
