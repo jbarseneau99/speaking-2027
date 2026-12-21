@@ -9,8 +9,8 @@ const TITLES: Record<ViewId, string> = {
   timeline: "Timeline · 2027 Speaking & Events",
   events: "Events · 2027 Speaking & Events",
   speaking: "Speaking & Pitch · 2027",
+  network: "Network · 2027",
   budget: "Budget · 2027 Speaking & Events",
-  graph: "People & Graph · 2027",
   checklist: "Checklist · 2027 Speaking & Events",
 };
 

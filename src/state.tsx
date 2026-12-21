@@ -22,6 +22,12 @@ interface StoreValue {
   setLedgerNotes: (id: string, notes: string) => void;
   noteOf: (id: string) => string;
   setNote: (id: string, notes: string) => void;
+  opportunityNote: (id: string) => string;
+  setOpportunityNote: (id: string, notes: string) => void;
+  opportunityLink: (id: string) => string;
+  setOpportunityLink: (id: string, link: string) => void;
+  graphVersion: number;
+  setGraphVersion: (version: number) => void;
   reset: () => void;
   exportJson: () => string;
   importJson: (text: string) => { ok: true } | { ok: false; error: string };
@@ -102,6 +108,28 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           else next[id] = notes;
           return { ...current, notes: next };
         });
+      },
+      opportunityNote: (id) => state.opportunityNotes[id] ?? "",
+      setOpportunityNote: (id, notes) => {
+        setState((current) => {
+          const next = { ...current.opportunityNotes };
+          if (!notes.trim()) delete next[id];
+          else next[id] = notes;
+          return { ...current, opportunityNotes: next };
+        });
+      },
+      opportunityLink: (id) => state.opportunityLinks[id] ?? "",
+      setOpportunityLink: (id, link) => {
+        setState((current) => {
+          const next = { ...current.opportunityLinks };
+          if (!link.trim()) delete next[id];
+          else next[id] = link.trim();
+          return { ...current, opportunityLinks: next };
+        });
+      },
+      graphVersion: state.graphVersion,
+      setGraphVersion: (version) => {
+        setState((current) => (current.graphVersion === version ? current : { ...current, graphVersion: version }));
       },
       reset: () => setState(freshState()),
       exportJson: () => serializeState(state),

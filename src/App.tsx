@@ -3,7 +3,7 @@ import { PersistBar } from "./components/PersistBar";
 import { BudgetView } from "./components/BudgetView";
 import { ChecklistView } from "./components/ChecklistView";
 import { EventsView } from "./components/EventsView";
-import { GraphView } from "./components/GraphView";
+import { NetworkView } from "./components/NetworkView";
 import { SpeakingView } from "./components/SpeakingView";
 import { SummaryView } from "./components/SummaryView";
 import { TimelineView } from "./components/TimelineView";
@@ -20,8 +20,8 @@ function Panels() {
         {view === "timeline" && <TimelineView />}
         {view === "events" && <EventsView />}
         {view === "speaking" && <SpeakingView />}
+        {view === "network" && <NetworkView />}
         {view === "budget" && <BudgetView />}
-        {view === "graph" && <GraphView />}
         {view === "checklist" && <ChecklistView />}
       </div>
     </main>

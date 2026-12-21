@@ -503,6 +503,69 @@ textarea { min-height: 96px; resize: vertical; }
 
 .graph-layout { display: grid; gap: 16px; }
 .graph-detail { scroll-margin-top: calc(var(--header-h, 120px) + 12px); }
+.version-bar { gap: 10px; }
+.filter-pills { display: grid; gap: 12px; }
+.edge-block, .edge-group { display: grid; gap: 8px; }
+.node-list button.changed { box-shadow: inset 3px 0 0 var(--gold-bright); }
+.graph3d-layout { display: grid; gap: 16px; }
+.graph3d-card {
+  background: #1a1410;
+  color: #f6f1e7;
+  border: 1px solid rgba(198, 163, 106, 0.28);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: grid;
+}
+.graph3d-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  background: #241c16;
+}
+.graph3d-toolbar .muted { color: #d8c7ad; }
+.graph3d-toolbar .btn-ghost { color: #f6f1e7; border-color: rgba(246, 241, 231, 0.28); }
+.graph3d-canvas { position: relative; height: min(68vh, 640px); min-height: 360px; }
+.graph3d-canvas canvas { display: block; width: 100%; height: 100%; }
+.graph3d-tooltip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  background: rgba(28, 25, 22, 0.92);
+  color: #f6f1e7;
+  border: 1px solid rgba(198, 163, 106, 0.4);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+.graph3d-fallback {
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #f6f1e7;
+  text-align: center;
+}
+.graph3d-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 12px 14px 14px;
+  color: #d8c7ad;
+  font-size: 0.86rem;
+}
+.swatch-person { background: #c6a36a; }
+.swatch-org { background: #d4785a; }
+.swatch-eventnode { background: #7dba8a; }
+.swatch-opportunity { background: #8eb4e0; }
+.swatch-relationship { background: #c6a36a; }
+.swatch-communication { background: #7eb6d9; }
+.swatch-interest { background: #d4b06a; }
+.swatch-investment { background: #e08a62; }
+.swatch-event { background: #8fbf9a; }
 @media (min-width: 720px) {
   .graph-detail { position: sticky; top: calc(var(--header-h, 120px) + 12px); }
 }
@@ -562,6 +625,7 @@ textarea { min-height: 96px; resize: vertical; }
   .event-menu { flex-direction: column; overflow: visible; position: sticky; top: calc(var(--header-h, 140px) + 12px); }
   .filter-grid { grid-template-columns: 1fr 1fr; }
   .graph-layout { grid-template-columns: minmax(240px, 320px) 1fr; align-items: start; }
+  .graph3d-layout { grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr); align-items: start; }
   .scroll-cue { display: none; }
 }
 @media (min-width: 1040px) {
