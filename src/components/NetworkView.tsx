@@ -187,7 +187,7 @@ export function NetworkView() {
     store.setGraphVersion(ui.version);
   }, [ui.version, store.setGraphVersion]);
 
-  const visibleNodes = useMemo(() => {
+  const kindQueryNodes = useMemo(() => {
     const q = ui.query.trim().toLowerCase();
     return snapshot.nodes.filter((node) => {
       if (ui.nodeKind !== "all" && node.kind !== ui.nodeKind) return false;
@@ -196,17 +196,26 @@ export function NetworkView() {
     });
   }, [snapshot.nodes, ui.nodeKind, ui.query]);
 
-  const visibleIds = useMemo(() => new Set(visibleNodes.map((node) => node.id)), [visibleNodes]);
+  const kindQueryIds = useMemo(() => new Set(kindQueryNodes.map((node) => node.id)), [kindQueryNodes]);
 
   const visibleEdges = useMemo(() => {
     return snapshot.edges.filter((edge) => {
       if (ui.edgeType !== "all" && edge.type !== ui.edgeType) return false;
-      return visibleIds.has(edge.from) && visibleIds.has(edge.to);
+      return kindQueryIds.has(edge.from) && kindQueryIds.has(edge.to);
     });
-  }, [snapshot.edges, ui.edgeType, visibleIds]);
+  }, [snapshot.edges, ui.edgeType, kindQueryIds]);
 
-  const selected =
-    snapshot.nodes.find((node) => node.id === ui.selected) ?? visibleNodes[0] ?? snapshot.nodes[0] ?? null;
+  const visibleNodes = useMemo(() => {
+    if (ui.edgeType === "all") return kindQueryNodes;
+    const linked = new Set<string>();
+    for (const edge of visibleEdges) {
+      linked.add(edge.from);
+      linked.add(edge.to);
+    }
+    return kindQueryNodes.filter((node) => linked.has(node.id));
+  }, [kindQueryNodes, ui.edgeType, visibleEdges]);
+
+  const selected = visibleNodes.find((node) => node.id === ui.selected) ?? visibleNodes[0] ?? null;
 
   const highlightIds = useMemo(() => {
     const ids = new Set<string>();
@@ -219,7 +228,24 @@ export function NetworkView() {
     return ids;
   }, [snapshot, ui.version]);
 
-  const jump = useCallback((id: string) => setUi((current) => ({ ...current, selected: id })), []);
+  const jump = useCallback(
+    (id: string) =>
+      setUi((current) => {
+        const snapshot = graphAtVersion(current.version);
+        const node = snapshot.nodes.find((item) => item.id === id);
+        const keepsEdge =
+          current.edgeType === "all" ||
+          snapshot.edges.some((edge) => edge.type === current.edgeType && (edge.from === id || edge.to === id));
+        return {
+          ...current,
+          selected: id,
+          query: "",
+          nodeKind: node && current.nodeKind !== "all" && node.kind !== current.nodeKind ? "all" : current.nodeKind,
+          edgeType: keepsEdge ? current.edgeType : "all",
+        };
+      }),
+    [],
+  );
 
   const inspectorEdges = selected
     ? snapshot.edges.filter((edge) => {
