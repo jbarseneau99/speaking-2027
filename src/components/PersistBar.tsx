@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useStore } from "../state";
 
-export function PersistBar() {
+export function PersistBar({ variant = "bar" }: { variant?: "bar" | "footer" }) {
   const store = useStore();
   const fileRef = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState("");
@@ -24,7 +24,8 @@ export function PersistBar() {
   };
 
   return (
-    <div className="persist-bar wrap">
+    <div className={variant === "footer" ? "persist-bar persist-footer" : "persist-bar wrap"}>
+      {variant === "footer" && <span className="persist-label">Saved data</span>}
       <button type="button" className="btn btn-ghost" onClick={exportJson}>
         Export JSON
       </button>

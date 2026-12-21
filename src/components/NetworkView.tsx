@@ -38,6 +38,9 @@ const DEFAULT_UI: UiState = {
   selected: "person:brant",
 };
 
+const NODE_KINDS = ["person", "org", "event", "opportunity"] as const;
+const EDGE_TYPES = ["relationship", "communication", "interest", "investment", "event"] as const;
+
 function loadUi(): UiState {
   try {
     const raw = sessionStorage.getItem(VIEW_KEY) ?? sessionStorage.getItem("jba2027.opportunities.ui");
@@ -121,12 +124,14 @@ function Inspector({
   edges,
   version,
   onJump,
+  onClose,
 }: {
   node: OppNode;
   nodes: OppNode[];
   edges: OppEdge[];
   version: number;
   onJump: (id: string) => void;
+  onClose?: () => void;
 }) {
   const store = useStore();
   const outgoing = edges.filter((edge) => edge.from === node.id);
@@ -135,9 +140,16 @@ function Inspector({
 
   return (
     <section className="card graph-detail" id="opp-detail">
-      <p className="kicker">
-        {NODE_KIND_LABEL[node.kind]} · {node.role}
-      </p>
+      <div className="inspector-head">
+        <p className="kicker">
+          {NODE_KIND_LABEL[node.kind]} · {node.role}
+        </p>
+        {onClose && (
+          <button type="button" className="inspector-close" onClick={onClose} aria-label="Close node inspector">
+            Close
+          </button>
+        )}
+      </div>
       <h2>{node.label}</h2>
       {changed && <span className="badge badge-easy">Changed in v{version}</span>}
       <p className="prose">{node.summary}</p>
@@ -176,8 +188,13 @@ export function NetworkView() {
     return { ...saved, version: store.graphVersion || saved.version };
   });
   const [resetToken, setResetToken] = useState(0);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [hintVersion, setHintVersion] = useState<number | null>(null);
+  const [graphInspectorOpen, setGraphInspectorOpen] = useState(false);
 
   const snapshot = useMemo(() => graphAtVersion(ui.version), [ui.version]);
+  const hint = hintVersion ? graphAtVersion(hintVersion).version : snapshot.version;
+  const activeFilterCount = (ui.nodeKind !== "all" ? 1 : 0) + (ui.edgeType !== "all" ? 1 : 0);
 
   useEffect(() => {
     sessionStorage.setItem(VIEW_KEY, JSON.stringify(ui));
@@ -187,7 +204,7 @@ export function NetworkView() {
     store.setGraphVersion(ui.version);
   }, [ui.version, store.setGraphVersion]);
 
-  const visibleNodes = useMemo(() => {
+  const kindQueryNodes = useMemo(() => {
     const q = ui.query.trim().toLowerCase();
     return snapshot.nodes.filter((node) => {
       if (ui.nodeKind !== "all" && node.kind !== ui.nodeKind) return false;
@@ -196,17 +213,26 @@ export function NetworkView() {
     });
   }, [snapshot.nodes, ui.nodeKind, ui.query]);
 
-  const visibleIds = useMemo(() => new Set(visibleNodes.map((node) => node.id)), [visibleNodes]);
+  const kindQueryIds = useMemo(() => new Set(kindQueryNodes.map((node) => node.id)), [kindQueryNodes]);
 
   const visibleEdges = useMemo(() => {
     return snapshot.edges.filter((edge) => {
       if (ui.edgeType !== "all" && edge.type !== ui.edgeType) return false;
-      return visibleIds.has(edge.from) && visibleIds.has(edge.to);
+      return kindQueryIds.has(edge.from) && kindQueryIds.has(edge.to);
     });
-  }, [snapshot.edges, ui.edgeType, visibleIds]);
+  }, [snapshot.edges, ui.edgeType, kindQueryIds]);
 
-  const selected =
-    snapshot.nodes.find((node) => node.id === ui.selected) ?? visibleNodes[0] ?? snapshot.nodes[0] ?? null;
+  const visibleNodes = useMemo(() => {
+    if (ui.edgeType === "all") return kindQueryNodes;
+    const linked = new Set<string>();
+    for (const edge of visibleEdges) {
+      linked.add(edge.from);
+      linked.add(edge.to);
+    }
+    return kindQueryNodes.filter((node) => linked.has(node.id));
+  }, [kindQueryNodes, ui.edgeType, visibleEdges]);
+
+  const selected = visibleNodes.find((node) => node.id === ui.selected) ?? visibleNodes[0] ?? null;
 
   const highlightIds = useMemo(() => {
     const ids = new Set<string>();
@@ -219,7 +245,30 @@ export function NetworkView() {
     return ids;
   }, [snapshot, ui.version]);
 
-  const jump = useCallback((id: string) => setUi((current) => ({ ...current, selected: id })), []);
+  const jump = useCallback((id: string) => {
+    setUi((current) => {
+      const nextSnapshot = graphAtVersion(current.version);
+      const node = nextSnapshot.nodes.find((item) => item.id === id);
+      const keepsEdge =
+        current.edgeType === "all" ||
+        nextSnapshot.edges.some((edge) => edge.type === current.edgeType && (edge.from === id || edge.to === id));
+      return {
+        ...current,
+        selected: id,
+        query: "",
+        nodeKind: node && current.nodeKind !== "all" && node.kind !== current.nodeKind ? "all" : current.nodeKind,
+        edgeType: keepsEdge ? current.edgeType : "all",
+      };
+    });
+    setGraphInspectorOpen(true);
+  }, []);
+
+  const selectFromGraph = useCallback(
+    (id: string) => {
+      jump(id);
+    },
+    [jump],
+  );
 
   const inspectorEdges = selected
     ? snapshot.edges.filter((edge) => {
@@ -228,94 +277,135 @@ export function NetworkView() {
       })
     : [];
 
-  return (
-    <div className="stack">
-      <header className="page-intro">
-        <p className="kicker">Versioned directed graph</p>
-        <h1>Network</h1>
-        <p>
-          People, companies, events, and opportunities for the 2027 year, with directed edges for relationships,
-          communications, interests, investments, and speaking. Each edge runs source → target.
-        </p>
-      </header>
+  const showGraphInspector = ui.mode === "graph" && graphInspectorOpen && selected;
+  const showListInspector = ui.mode === "list" && selected;
 
-      <section className="card version-bar">
-        <div className="chip-row" role="tablist" aria-label="Graph versions">
+  return (
+    <div className="network-panel">
+      <div className="network-toolbar">
+        <div className="seg-toggle" role="tablist" aria-label="Network views">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={ui.mode === "list"}
+            className={ui.mode === "list" ? "on" : ""}
+            onClick={() => setUi((current) => ({ ...current, mode: "list" }))}
+          >
+            List
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={ui.mode === "graph"}
+            className={ui.mode === "graph" ? "on" : ""}
+            onClick={() => setUi((current) => ({ ...current, mode: "graph" }))}
+          >
+            3D Graph
+          </button>
+        </div>
+
+        <div
+          className="version-pills"
+          role="tablist"
+          aria-label="Graph versions"
+          onMouseLeave={() => setHintVersion(null)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHintVersion(null);
+          }}
+        >
           {GRAPH_VERSIONS.map((item) => (
             <button
               key={item.id}
               type="button"
-              className={ui.version === item.version ? "chip on" : "chip"}
+              role="tab"
+              aria-selected={ui.version === item.version}
+              className={ui.version === item.version ? "on" : ""}
+              title={`${item.id} · ${item.timestampEt}. ${item.summary}`}
+              onMouseEnter={() => setHintVersion(item.version)}
+              onFocus={() => setHintVersion(item.version)}
               onClick={() => setUi((current) => ({ ...current, version: item.version }))}
             >
               {item.id}
-              {item.version === LATEST_GRAPH_VERSION ? " (Latest)" : ""}
             </button>
           ))}
         </div>
-        <p className="prose">
-          <strong>{snapshot.version.id}</strong> · {snapshot.version.timestampEt}. {snapshot.version.summary}
-        </p>
-        <p className="muted">
-          Schema {snapshot.schemaVersion} · {snapshot.nodes.length} nodes · {snapshot.edges.length} directed edges.
-          Highlighted items were added or changed in this version.
-        </p>
-      </section>
 
-      <div className="chip-row" role="tablist" aria-label="Network views">
-        <button
-          type="button"
-          className={ui.mode === "list" ? "chip on" : "chip"}
-          onClick={() => setUi((current) => ({ ...current, mode: "list" }))}
-        >
-          List
-        </button>
-        <button
-          type="button"
-          className={ui.mode === "graph" ? "chip on" : "chip"}
-          onClick={() => setUi((current) => ({ ...current, mode: "graph" }))}
-        >
-          3D Graph
-        </button>
-      </div>
-
-      <div className="filter-pills">
-        <div className="chip-row" aria-label="Node type">
-          {(["all", "person", "org", "event", "opportunity"] as const).map((kind) => (
-            <button
-              key={kind}
-              type="button"
-              className={ui.nodeKind === kind ? "chip on" : "chip"}
-              onClick={() => setUi((current) => ({ ...current, nodeKind: kind }))}
-            >
-              {kind === "all" ? "All" : NODE_KIND_LABEL[kind]}
-            </button>
-          ))}
-        </div>
-        <div className="chip-row" aria-label="Edge type">
-          {(["all", "relationship", "communication", "interest", "investment", "event"] as const).map((type) => (
-            <button
-              key={type}
-              type="button"
-              className={ui.edgeType === type ? "chip on" : "chip"}
-              onClick={() => setUi((current) => ({ ...current, edgeType: type }))}
-            >
-              {type === "all" ? "All edges" : EDGE_TYPE_LABEL[type]}
-            </button>
-          ))}
-        </div>
-        <label className="field">
-          Search
+        <label className="network-search">
+          <span className="sr-only">Search nodes</span>
           <input
             value={ui.query}
             onChange={(event) => setUi((current) => ({ ...current, query: event.target.value }))}
-            placeholder="Name, role, or note"
+            placeholder="Search"
           />
         </label>
+
+        <button
+          type="button"
+          className={`filters-toggle${filtersOpen || activeFilterCount > 0 ? " on" : ""}`}
+          aria-expanded={filtersOpen}
+          aria-controls="network-filters"
+          onClick={() => setFiltersOpen((open) => !open)}
+        >
+          Filters
+          {activeFilterCount > 0 && <span className="filter-badge">{activeFilterCount}</span>}
+        </button>
       </div>
 
+      {hintVersion && (
+        <p className="version-caption">
+          {hint.id} · {hint.timestampEt}. {hint.summary}
+        </p>
+      )}
+
+      {filtersOpen && (
+        <div className="network-filters" id="network-filters">
+          <div className="chip-row" aria-label="Node type">
+            <button
+              type="button"
+              className={ui.nodeKind === "all" ? "chip on" : "chip"}
+              onClick={() => setUi((current) => ({ ...current, nodeKind: "all" }))}
+            >
+              All nodes
+            </button>
+            {NODE_KINDS.map((kind) => (
+              <button
+                key={kind}
+                type="button"
+                className={ui.nodeKind === kind ? "chip on" : "chip"}
+                onClick={() =>
+                  setUi((current) => ({ ...current, nodeKind: current.nodeKind === kind ? "all" : kind }))
+                }
+              >
+                {NODE_KIND_LABEL[kind]}
+              </button>
+            ))}
+          </div>
+          <div className="chip-row" aria-label="Edge type">
+            <button
+              type="button"
+              className={ui.edgeType === "all" ? "chip on" : "chip"}
+              onClick={() => setUi((current) => ({ ...current, edgeType: "all" }))}
+            >
+              All edges
+            </button>
+            {EDGE_TYPES.map((type) => (
+              <button
+                key={type}
+                type="button"
+                className={ui.edgeType === type ? "chip on" : "chip"}
+                onClick={() =>
+                  setUi((current) => ({ ...current, edgeType: current.edgeType === type ? "all" : type }))
+                }
+              >
+                {EDGE_TYPE_LABEL[type]}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       {ui.mode === "list" && (
-        <div className="graph-layout">
+        <div className="network-stage graph-layout">
           <ul className="node-list">
             {visibleNodes.map((node) => (
               <li key={node.id}>
@@ -334,28 +424,35 @@ export function NetworkView() {
             ))}
             {visibleNodes.length === 0 && <li className="muted">No matching nodes.</li>}
           </ul>
-          {selected && (
-            <Inspector node={selected} nodes={snapshot.nodes} edges={inspectorEdges} version={ui.version} onJump={jump} />
+          {showListInspector && selected && (
+            <Inspector
+              node={selected}
+              nodes={snapshot.nodes}
+              edges={inspectorEdges}
+              version={ui.version}
+              onJump={jump}
+            />
           )}
         </div>
       )}
 
       {ui.mode === "graph" && (
-        <div className={`graph3d-layout${narrow ? " is-narrow" : ""}`}>
+        <div className={`network-stage graph3d-layout${narrow ? " is-narrow" : ""}${showGraphInspector ? " has-inspector" : ""}`}>
           <section className="graph3d-card">
-            <div className="graph3d-toolbar">
-              <p className="muted">Orbit, zoom, and pan. Click a node to focus the camera.</p>
-              <button type="button" className="btn btn-ghost" onClick={() => setResetToken((value) => value + 1)}>
-                Center Camera / Reset View
-              </button>
-            </div>
+            <button
+              type="button"
+              className="graph3d-reset"
+              onClick={() => setResetToken((value) => value + 1)}
+            >
+              Reset view
+            </button>
             <Suspense fallback={<div className="graph3d-fallback">Loading the 3D graph…</div>}>
               <Graph3D
                 nodes={visibleNodes}
                 edges={visibleEdges}
                 selectedId={selected?.id ?? null}
                 highlightIds={highlightIds}
-                onSelect={jump}
+                onSelect={selectFromGraph}
                 resetToken={resetToken}
               />
             </Suspense>
@@ -373,15 +470,17 @@ export function NetworkView() {
                 <i className="swatch swatch-opportunity" /> Opportunities
               </span>
               <span>Arrows show source → target</span>
-              {(Object.keys(EDGE_TYPE_LABEL) as OppEdgeType[]).map((type) => (
-                <span key={type}>
-                  <i className={`swatch swatch-${type}`} /> {EDGE_TYPE_LABEL[type]}
-                </span>
-              ))}
             </div>
           </section>
-          {selected && (
-            <Inspector node={selected} nodes={snapshot.nodes} edges={inspectorEdges} version={ui.version} onJump={jump} />
+          {showGraphInspector && selected && (
+            <Inspector
+              node={selected}
+              nodes={snapshot.nodes}
+              edges={inspectorEdges}
+              version={ui.version}
+              onJump={jump}
+              onClose={() => setGraphInspectorOpen(false)}
+            />
           )}
         </div>
       )}

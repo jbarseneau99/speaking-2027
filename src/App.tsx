@@ -29,13 +29,16 @@ function Panels() {
 }
 
 function Shell() {
+  const { view } = useNav();
+  const network = view === "network";
+
   return (
-    <div className="page">
+    <div className={`page${network ? " page-network" : ""}`}>
       <a className="skip" href="#content">
         Skip to content
       </a>
       <Chrome />
-      <PersistBar />
+      {!network && <PersistBar />}
       <Panels />
       <footer className="footer wrap">
         <p>J. Brant Arseneau · 2027 Global Speaking & Events</p>
@@ -43,6 +46,7 @@ function Shell() {
           Notes, outreach edits, and checklist ticks stay in this browser. Booking references, ticket numbers, receipt
           IDs, phone numbers, and personal email addresses are left off this page on purpose.
         </p>
+        {network && <PersistBar variant="footer" />}
       </footer>
     </div>
   );
