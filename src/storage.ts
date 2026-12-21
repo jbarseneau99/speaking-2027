@@ -1,4 +1,5 @@
 import { CHECKLIST, EVENTS, LEDGER, OUTREACH_STATUSES } from "./data";
+import { LATEST_GRAPH_VERSION, exportGraphPayload } from "./graph";
 import type { CheckStatus, OutreachStatus } from "./types";
 
 export const STORE_KEY = "jba2027.events.v1";
@@ -18,6 +19,9 @@ export interface AppState {
   outreach: Record<string, OutreachEdit>;
   ledger: Record<string, LedgerEdit>;
   notes: Record<string, string>;
+  opportunityNotes: Record<string, string>;
+  opportunityLinks: Record<string, string>;
+  graphVersion: number;
 }
 
 const CHECK_IDS = new Set(CHECKLIST.map((item) => item.id));
@@ -27,7 +31,15 @@ const CHECK_STATUSES = new Set<CheckStatus>(["pending", "waiting", "done"]);
 const OUTREACH = new Set<string>(OUTREACH_STATUSES);
 
 export function freshState(): AppState {
-  return { checklist: {}, outreach: {}, ledger: {}, notes: {} };
+  return {
+    checklist: {},
+    outreach: {},
+    ledger: {},
+    notes: {},
+    opportunityNotes: {},
+    opportunityLinks: {},
+    graphVersion: LATEST_GRAPH_VERSION,
+  };
 }
 
 function readStorage(): string | null {
@@ -100,11 +112,43 @@ export function normalizeState(raw: unknown): AppState | null {
     }
   }
 
-  return { checklist, outreach, ledger, notes };
+  const opportunityNotes: Record<string, string> = {};
+  if (record.opportunityNotes && typeof record.opportunityNotes === "object") {
+    for (const [id, value] of Object.entries(record.opportunityNotes as Record<string, unknown>)) {
+      if (blockedId(id) || id.length > 80) continue;
+      const text = clip(value, 1200);
+      if (text) opportunityNotes[id] = text;
+    }
+  }
+
+  const opportunityLinks: Record<string, string> = {};
+  if (record.opportunityLinks && typeof record.opportunityLinks === "object") {
+    for (const [id, value] of Object.entries(record.opportunityLinks as Record<string, unknown>)) {
+      if (blockedId(id) || id.length > 80) continue;
+      const text = clip(value, 400);
+      if (text) opportunityLinks[id] = text;
+    }
+  }
+
+  const graphVersion =
+    typeof record.graphVersion === "number" && record.graphVersion >= 1 && record.graphVersion <= LATEST_GRAPH_VERSION
+      ? record.graphVersion
+      : LATEST_GRAPH_VERSION;
+
+  return { checklist, outreach, ledger, notes, opportunityNotes, opportunityLinks, graphVersion };
 }
 
 export function serializeState(state: AppState): string {
-  return JSON.stringify({ version: 1, kind: KIND, ...state }, null, 2);
+  return JSON.stringify(
+    {
+      version: 1,
+      kind: KIND,
+      ...state,
+      graph: exportGraphPayload(state.graphVersion),
+    },
+    null,
+    2,
+  );
 }
 
 export function loadState(): AppState {

@@ -1,0 +1,1397 @@
+import { ADFW_2026, CONTACTS, EVENTS, LEDGER, PITCH } from "./data";
+import type { EventId } from "./types";
+
+export const GRAPH_SCHEMA_VERSION = 1;
+export const LATEST_GRAPH_VERSION = 3;
+
+export type OppNodeKind = "person" | "org" | "event" | "opportunity";
+export type OppEdgeType = "relationship" | "communication" | "interest" | "investment" | "event";
+export type OppViewMode = "list" | "graph";
+
+export interface GraphVersionRecord {
+  version: number;
+  id: string;
+  timestamp: string;
+  timestampEt: string;
+  summary: string;
+}
+
+export interface OppNode {
+  id: string;
+  kind: OppNodeKind;
+  label: string;
+  role: string;
+  summary: string;
+  eventIds: EventId[];
+  introducedInVersion: number;
+  updatedInVersion: number;
+  effectiveDate: string;
+  recordedAt: string;
+}
+
+export interface OppEdge {
+  id: string;
+  type: OppEdgeType;
+  from: string;
+  to: string;
+  source: string;
+  target: string;
+  label: string;
+  summary: string;
+  date?: string;
+  direction: "directed";
+  introducedInVersion: number;
+  updatedInVersion: number;
+  effectiveDate: string;
+  recordedAt: string;
+}
+
+export interface GraphSnapshot {
+  schemaVersion: number;
+  graphVersion: number;
+  version: GraphVersionRecord;
+  nodes: OppNode[];
+  edges: OppEdge[];
+}
+
+export const GRAPH_VERSIONS: GraphVersionRecord[] = [
+  {
+    version: 1,
+    id: "v1",
+    timestamp: "2026-12-14T09:00:00-05:00",
+    timestampEt: "Dec 14, 2026, 9:00 AM ET",
+    summary: "Baseline 2027 schedule, host organizations, Mach33 deep-tech investments, and speaking opportunity nodes.",
+  },
+  {
+    version: 2,
+    id: "v2",
+    timestamp: "2026-12-20T18:00:00-05:00",
+    timestampEt: "Dec 20, 2026, 6:00 PM ET",
+    summary: "Speaking outreach, pitch, contacts, communication ledger, and the outbound Waldorf Astoria Milken-room email.",
+  },
+  {
+    version: 3,
+    id: "v3",
+    timestamp: "2026-12-20T22:52:00-05:00",
+    timestampEt: "Dec 20, 2026, 10:52 PM ET",
+    summary: "Renee Wang replied, copied Alex Azcona, and the Milken speaking-and-room opportunity moved to waiting on that follow-up.",
+  },
+];
+
+const V1 = {
+  introducedInVersion: 1,
+  updatedInVersion: 1,
+  effectiveDate: "2026-12-14",
+  recordedAt: "2026-12-14T09:00:00-05:00",
+};
+const V2 = {
+  introducedInVersion: 2,
+  updatedInVersion: 2,
+  effectiveDate: "2026-12-20",
+  recordedAt: "2026-12-20T18:00:00-05:00",
+};
+const V3 = {
+  introducedInVersion: 3,
+  updatedInVersion: 3,
+  effectiveDate: "2026-12-20",
+  recordedAt: "2026-12-20T22:52:00-05:00",
+};
+
+function node(
+  partial: Omit<OppNode, "introducedInVersion" | "updatedInVersion" | "effectiveDate" | "recordedAt">,
+  stamp: typeof V1,
+): OppNode {
+  return { ...partial, ...stamp };
+}
+
+function edge(
+  partial: Omit<OppEdge, "source" | "target" | "direction" | "introducedInVersion" | "updatedInVersion" | "effectiveDate" | "recordedAt">,
+  stamp: typeof V1,
+): OppEdge {
+  return {
+    ...partial,
+    source: partial.from,
+    target: partial.to,
+    direction: "directed",
+    ...stamp,
+  };
+}
+
+const EVENT_IDS = EVENTS.map((event) => event.id);
+
+export const OPP_NODES: OppNode[] = [
+  node(
+    {
+      id: "person:brant",
+      kind: "person",
+      label: "J. Brant Arseneau",
+      role: "Principal",
+      summary:
+        "Co-founder, Chairman and Chief Investment Officer of Mach33 Financial Group. Author of The Principles of Expansion. Based in Toronto.",
+      eventIds: [...EVENT_IDS, "adfw-2026"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "person:aaron-burnett",
+      kind: "person",
+      label: "Aaron Burnett",
+      role: "Co-author",
+      summary: "Named co-author of The Principles of Expansion with J. Brant Arseneau.",
+      eventIds: [],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:mach33",
+      kind: "org",
+      label: "Mach33 Financial Group",
+      role: "Company",
+      summary: "Deep-tech investment firm. Outlook recorded in the pitch: we invest in what we can build.",
+      eventIds: ["adfw", "adfw-2026"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:principles",
+      kind: "org",
+      label: "Principles of Expansion",
+      role: "Book",
+      summary: PITCH.bookNote,
+      eventIds: [],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:spacex",
+      kind: "org",
+      label: "SpaceX",
+      role: "Deep-tech investment",
+      summary: "Named in this working book as a Mach33 Financial Group deep-tech investment. Public investor listings also associate Mach33 with SpaceX.",
+      eventIds: [],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:neuralink",
+      kind: "org",
+      label: "Neuralink",
+      role: "Deep-tech investment",
+      summary: "Named in this working book as a Mach33 Financial Group deep-tech investment.",
+      eventIds: [],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:apptronik",
+      kind: "org",
+      label: "Apptronik",
+      role: "Deep-tech investment",
+      summary: "Named in this working book as a Mach33 Financial Group deep-tech investment. Public investor listings also associate Mach33 with Apptronik.",
+      eventIds: [],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:sanctuary",
+      kind: "org",
+      label: "Sanctuary AI",
+      role: "Deep-tech investment",
+      summary: "Named in this working book as a Mach33 Financial Group deep-tech investment.",
+      eventIds: [],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:anthropic",
+      kind: "org",
+      label: "Anthropic",
+      role: "Deep-tech investment",
+      summary: "Named in this working book as a Mach33 Financial Group deep-tech investment.",
+      eventIds: [],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:wef",
+      kind: "org",
+      label: "World Economic Forum",
+      role: "Organizer",
+      summary: "Hosts the Davos Annual Meeting. Official programme is invitation-only.",
+      eventIds: ["davos"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:milken",
+      kind: "org",
+      label: "Milken Institute",
+      role: "Organizer",
+      summary: "Curates the Global Conference in Beverly Hills.",
+      eventIds: ["milken"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:liquidity",
+      kind: "org",
+      label: "Liquidity Summit",
+      role: "Summit",
+      summary: "Liquidity Summit, presented by All-In, in Yountville.",
+      eventIds: ["liquidity"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:informa",
+      kind: "org",
+      label: "Informa / SuperReturn",
+      role: "Organizer",
+      summary: "Informa Connect curates SuperReturn International in Berlin.",
+      eventIds: ["superreturn"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:allen",
+      kind: "org",
+      label: "Allen & Company",
+      role: "Organizer",
+      summary: "Invite-only Sun Valley Conference. No published website or organizer contact.",
+      eventIds: ["sunvalley"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:allin",
+      kind: "org",
+      label: "All-In Summit",
+      role: "Summit",
+      summary: "All-In Summit in Los Angeles, presented by All-In. Also presents Liquidity Summit.",
+      eventIds: ["liquidity", "allin"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:fii",
+      kind: "org",
+      label: "Future Investment Initiative Institute",
+      role: "Organizer",
+      summary: "FII Institute. FII10 is scheduled for Riyadh, Oct 25–28, 2027.",
+      eventIds: ["fii"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:adfw",
+      kind: "org",
+      label: "ADFW",
+      role: "Organizer",
+      summary: "Abu Dhabi Finance Week speaker programme.",
+      eventIds: ["adfw", "adfw-2026"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:adgm",
+      kind: "org",
+      label: "ADGM / ADFW",
+      role: "Gulf network",
+      summary: "Named in the FII10 notes as a possible Gulf intro route alongside ADFW and Hub71.",
+      eventIds: ["fii", "adfw", "adfw-2026"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:hub71",
+      kind: "org",
+      label: "Hub71",
+      role: "Programme partner",
+      summary: "Growth Stage with Hub71 at ADFW 2026, Dec 8.",
+      eventIds: ["adfw-2026"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:waldorf-bh",
+      kind: "org",
+      label: "Waldorf Astoria Beverly Hills",
+      role: "Hotel",
+      summary: "Milken host-hotel option. Budget uses five nights, May 1–6, 2027. Room not booked.",
+      eventIds: ["milken"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "org:air-canada",
+      kind: "org",
+      label: "Air Canada",
+      role: "Airline",
+      summary: "Davos outbound AC 880 is booked. Other 2027 flights remain estimates.",
+      eventIds: ["davos", "milken", "liquidity", "superreturn", "sunvalley", "allin", "fii"],
+    },
+    V1,
+  ),
+  ...EVENTS.map((event) =>
+    node(
+      {
+        id: `event:${event.id}`,
+        kind: "event",
+        label: event.name,
+        role: event.speaking.likelihood === "Easy" ? "Easy speaking target" : "2027 event",
+        summary: `${event.dateLabel}. ${event.city}. ${event.speaking.pitchAngle}`,
+        eventIds: [event.id],
+      },
+      V1,
+    ),
+  ),
+  node(
+    {
+      id: "event:adfw-2026",
+      kind: "event",
+      label: ADFW_2026.name,
+      role: "Reference",
+      summary: `${ADFW_2026.dateLabel}. ${ADFW_2026.notes}`,
+      eventIds: ["adfw-2026"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "person:aaron-taylor",
+      kind: "person",
+      label: "Aaron Taylor",
+      role: "ADFW video",
+      summary: "ADFW video is pending receipt. No video file from Aaron was found as of December 20, 2026.",
+      eventIds: ["adfw", "adfw-2026"],
+    },
+    V2,
+  ),
+  node(
+    {
+      id: "person:renee",
+      kind: "person",
+      label: "Renee Wang",
+      role: "Waldorf Astoria New York",
+      summary: "Front Office Manager, Waldorf Astoria New York. Hospitality contact for the Milken room request.",
+      eventIds: ["milken"],
+    },
+    V2,
+  ),
+  node(
+    {
+      id: "person:luigi",
+      kind: "person",
+      label: "Luigi Romaniello",
+      role: "Waldorf Astoria New York",
+      summary: "Copied on Brant's Dec 20, 2026 Milken-room email to Renee Wang.",
+      eventIds: ["milken"],
+    },
+    V2,
+  ),
+  node(
+    {
+      id: "org:waldorf-ny",
+      kind: "org",
+      label: "Waldorf Astoria New York",
+      role: "Hotel",
+      summary: "Waldorf Astoria New York. Renee Wang, Luigi Romaniello, and later Alex Azcona are the hospitality contacts on the Dec 20 thread.",
+      eventIds: ["milken"],
+    },
+    V2,
+  ),
+  node(
+    {
+      id: "person:chamath",
+      kind: "person",
+      label: "Chamath Palihapitiya",
+      role: "Warm intro",
+      summary: "Named All-In / Liquidity contact. Corresponded Mar–Apr 2026 on Liquidity 2026.",
+      eventIds: ["liquidity", "allin"],
+    },
+    V2,
+  ),
+  node(
+    {
+      id: "person:jason",
+      kind: "person",
+      label: "Jason Calacanis",
+      role: "All-In host",
+      summary: "All-In host. Included with the All-In Summit and Liquidity Summit graph.",
+      eventIds: ["liquidity", "allin"],
+    },
+    V2,
+  ),
+  node(
+    {
+      id: "person:sacks",
+      kind: "person",
+      label: "David Sacks",
+      role: "All-In host",
+      summary: "All-In host. Included with the All-In Summit and Liquidity Summit graph.",
+      eventIds: ["liquidity", "allin"],
+    },
+    V2,
+  ),
+  node(
+    {
+      id: "person:friedberg",
+      kind: "person",
+      label: "David Friedberg",
+      role: "All-In host",
+      summary: "All-In host. Included with the All-In Summit and Liquidity Summit graph.",
+      eventIds: ["liquidity", "allin"],
+    },
+    V2,
+  ),
+  node(
+    {
+      id: "person:michaela",
+      kind: "person",
+      label: "Michaela Virtue",
+      role: "Speaker enquiries",
+      summary: "Informa Connect speaker enquiries for SuperReturn.",
+      eventIds: ["superreturn"],
+    },
+    V2,
+  ),
+  ...CONTACTS.filter((contact) => !["c-chamath", "c-michaela"].includes(contact.id)).map((contact) =>
+    node(
+      {
+        id: `person:${contact.id}`,
+        kind: contact.name.includes("Team") || contact.name.includes("Desk") || contact.name.includes("Form") || contact.name.includes("Contact") || contact.name.includes("Support") || contact.name.includes("Committee") || contact.name.includes("Board") || contact.name.includes("Summit") || contact.name.includes("Membership") || contact.name.includes("Partnerships") || contact.name.includes("Media") || contact.name.includes("Programme")
+          ? "org"
+          : "person",
+        label: contact.name,
+        role: contact.orgRole,
+        summary: `${contact.history}. ${contact.notes}`,
+        eventIds: [contact.eventId],
+      },
+      V2,
+    ),
+  ),
+  node(
+    {
+      id: "person:farid",
+      kind: "person",
+      label: "Farid Khreino",
+      role: "Moderator",
+      summary: "Hub71 moderator, Growth Stage panel, Dec 8, 2026.",
+      eventIds: ["adfw-2026"],
+    },
+    V2,
+  ),
+  node(
+    {
+      id: "person:andrea",
+      kind: "person",
+      label: "Andrea Mollica",
+      role: "Co-panelist",
+      summary: "TAU Capital. Growth Stage panel, Dec 8, 2026.",
+      eventIds: ["adfw-2026"],
+    },
+    V2,
+  ),
+  node(
+    {
+      id: "person:richard",
+      kind: "person",
+      label: "Richard Chenel",
+      role: "Co-panelist",
+      summary: "Chenel Capital Partners. Growth Stage panel, Dec 8, 2026.",
+      eventIds: ["adfw-2026"],
+    },
+    V2,
+  ),
+  node(
+    {
+      id: "person:eric",
+      kind: "person",
+      label: "Eric Arnould",
+      role: "Co-panelist",
+      summary: "Jolt Capital. Growth Stage panel, Dec 8, 2026.",
+      eventIds: ["adfw-2026"],
+    },
+    V2,
+  ),
+  node(
+    {
+      id: "person:ellecia",
+      kind: "person",
+      label: "Ellecia Saffron",
+      role: "Moderator",
+      summary: "Maysaffron. Sustainable View from Space, Dec 10, 2026.",
+      eventIds: ["adfw-2026"],
+    },
+    V2,
+  ),
+  node(
+    {
+      id: "person:salem",
+      kind: "person",
+      label: "H.E. Salem Al Qubaisi",
+      role: "Co-panelist",
+      summary: "UAE Space Agency. Sustainable View from Space, Dec 10, 2026.",
+      eventIds: ["adfw-2026"],
+    },
+    V2,
+  ),
+  node(
+    {
+      id: "person:hasan",
+      kind: "person",
+      label: "Hasan Al Hosani",
+      role: "Co-panelist",
+      summary: "Space42. Sustainable View from Space, Dec 10, 2026.",
+      eventIds: ["adfw-2026"],
+    },
+    V2,
+  ),
+  node(
+    {
+      id: "person:hamdullah",
+      kind: "person",
+      label: "Dr Hamdullah Mohib",
+      role: "Co-panelist",
+      summary: "Marlan Space and Orbitworks. Sustainable View from Space, Dec 10, 2026.",
+      eventIds: ["adfw-2026"],
+    },
+    V2,
+  ),
+  node(
+    {
+      id: "person:alex",
+      kind: "person",
+      label: "Alex Azcona",
+      role: "Executive Office Manager",
+      summary: "Waldorf Astoria New York Executive Office Manager. Copied by Renee Wang on Dec 20, 2026.",
+      eventIds: ["milken"],
+    },
+    V3,
+  ),
+  node(
+    {
+      id: "opp:davos",
+      kind: "opportunity",
+      label: "WEF Davos 2027 Speaking & Side Events",
+      role: "Not started",
+      summary:
+        "Official programme is invitation-only. Realistic route is a Davos side event such as unDavos or Davos Access. Outreach not started.",
+      eventIds: ["davos"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "opp:milken",
+      kind: "opportunity",
+      label: "Milken 2027 Speaking & Room (Waldorf Beverly Hills)",
+      role: "Not started",
+      summary:
+        "Milken speaking route is not started. Waldorf Astoria Beverly Hills is the budget host hotel and is not booked.",
+      eventIds: ["milken"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "opp:liquidity",
+      kind: "opportunity",
+      label: "Liquidity Summit 2027 Speaking Slot",
+      role: "Easy · Not started",
+      summary:
+        "Rated Easy. Application deposit paid Jun 3, 2026. Acceptance still pending. Speaking outreach not started.",
+      eventIds: ["liquidity"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "opp:superreturn",
+      kind: "opportunity",
+      label: "SuperReturn International 2027 Speaking Slot",
+      role: "Not started",
+      summary:
+        "Speaker enquiry to Michaela Virtue is drafted in the notes and not sent. Outreach not started.",
+      eventIds: ["superreturn"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "opp:allin",
+      kind: "opportunity",
+      label: "All-In Summit 2027 Speaking Slot",
+      role: "Easy · Not started",
+      summary: "Rated Easy. Combine with Liquidity outreach after Liquidity acceptance. Outreach not started.",
+      eventIds: ["allin"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "opp:fii",
+      kind: "opportunity",
+      label: "FII10 Riyadh 2027 Speaking Slot",
+      role: "Not started",
+      summary: "Invitation or membership route. No FII correspondence found. Outreach not started.",
+      eventIds: ["fii"],
+    },
+    V1,
+  ),
+  node(
+    {
+      id: "opp:adfw",
+      kind: "opportunity",
+      label: "ADFW 2027 Speaking Slot",
+      role: "Easy · Not started",
+      summary:
+        "Rated Easy on the returning-speaker route from the two ADFW 2026 panels. Thank-you and 2027 enquiry wait on the ADFW video.",
+      eventIds: ["adfw", "adfw-2026"],
+    },
+    V1,
+  ),
+];
+
+const HOST_EDGES: OppEdge[] = [
+  edge({ id: "e-wef-davos", type: "event", from: "org:wef", to: "event:davos", label: "hosts", summary: "World Economic Forum hosts the Davos Annual Meeting." }, V1),
+  edge({ id: "e-milken-event", type: "event", from: "org:milken", to: "event:milken", label: "hosts", summary: "Milken Institute hosts the Global Conference." }, V1),
+  edge({ id: "e-liq-event", type: "event", from: "org:liquidity", to: "event:liquidity", label: "is the summit for", summary: "Liquidity Summit is the May 2027 Yountville event." }, V1),
+  edge({ id: "e-allin-liq", type: "event", from: "org:allin", to: "event:liquidity", label: "presents", summary: "Liquidity Summit is presented by All-In." }, V1),
+  edge({ id: "e-allin-event", type: "event", from: "org:allin", to: "event:allin", label: "hosts", summary: "All-In hosts the All-In Summit in Los Angeles." }, V1),
+  edge({ id: "e-informa-sr", type: "event", from: "org:informa", to: "event:superreturn", label: "hosts", summary: "Informa Connect curates SuperReturn International." }, V1),
+  edge({ id: "e-allen-sv", type: "event", from: "org:allen", to: "event:sunvalley", label: "hosts", summary: "Allen & Company hosts the Sun Valley Conference." }, V1),
+  edge({ id: "e-fii-event", type: "event", from: "org:fii", to: "event:fii", label: "hosts", summary: "FII Institute hosts FII10 in Riyadh." }, V1),
+  edge({ id: "e-adfw-2027", type: "event", from: "org:adfw", to: "event:adfw", label: "hosts", summary: "ADFW hosts Abu Dhabi Finance Week 2027, dates unconfirmed." }, V1),
+  edge({ id: "e-adfw-2026", type: "event", from: "org:adfw", to: "event:adfw-2026", label: "hosted", summary: "ADFW hosted Abu Dhabi Finance Week 2026." }, V1),
+  edge({ id: "e-hub71-2026", type: "event", from: "org:hub71", to: "event:adfw-2026", label: "partnered on Growth Stage", summary: "Growth Stage with Hub71, Dec 8, 2026." }, V1),
+];
+
+const ATTEND_EDGES: OppEdge[] = EVENTS.map((event) =>
+  edge(
+    {
+      id: `e-brant-${event.id}`,
+      type: "event",
+      from: "person:brant",
+      to: `event:${event.id}`,
+      label: event.confirmedBooking ? "has a confirmed booking for" : "is tracking",
+      summary: `${event.dateLabel}. Role at the event: ${event.speaking.selection}`,
+      date: event.dateLabel,
+    },
+    V1,
+  ),
+);
+
+export const OPP_EDGES: OppEdge[] = [
+  edge(
+    {
+      id: "e-brant-mach33",
+      type: "relationship",
+      from: "person:brant",
+      to: "org:mach33",
+      label: "Co-founder, Chairman and CIO of",
+      summary: "Brant is Co-founder, Chairman and Chief Investment Officer of Mach33 Financial Group.",
+    },
+    V1,
+  ),
+  edge(
+    {
+      id: "e-brant-book",
+      type: "relationship",
+      from: "person:brant",
+      to: "org:principles",
+      label: "author of",
+      summary: "Author of The Principles of Expansion, to be published by the 2027 events.",
+    },
+    V1,
+  ),
+  edge(
+    {
+      id: "e-burnett-book",
+      type: "relationship",
+      from: "person:aaron-burnett",
+      to: "org:principles",
+      label: "co-author of",
+      summary: "Named with Brant on The Principles of Expansion.",
+    },
+    V1,
+  ),
+  edge(
+    {
+      id: "e-mach33-spacex",
+      type: "investment",
+      from: "org:mach33",
+      to: "org:spacex",
+      label: "deep-tech investment in",
+      summary: "Mach33 Financial Group deep-tech investment in SpaceX.",
+    },
+    V1,
+  ),
+  edge(
+    {
+      id: "e-mach33-neuralink",
+      type: "investment",
+      from: "org:mach33",
+      to: "org:neuralink",
+      label: "deep-tech investment in",
+      summary: "Mach33 Financial Group deep-tech investment in Neuralink.",
+    },
+    V1,
+  ),
+  edge(
+    {
+      id: "e-mach33-apptronik",
+      type: "investment",
+      from: "org:mach33",
+      to: "org:apptronik",
+      label: "deep-tech investment in",
+      summary: "Mach33 Financial Group deep-tech investment in Apptronik.",
+    },
+    V1,
+  ),
+  edge(
+    {
+      id: "e-mach33-sanctuary",
+      type: "investment",
+      from: "org:mach33",
+      to: "org:sanctuary",
+      label: "deep-tech investment in",
+      summary: "Mach33 Financial Group deep-tech investment in Sanctuary AI.",
+    },
+    V1,
+  ),
+  edge(
+    {
+      id: "e-mach33-anthropic",
+      type: "investment",
+      from: "org:mach33",
+      to: "org:anthropic",
+      label: "deep-tech investment in",
+      summary: "Mach33 Financial Group deep-tech investment in Anthropic.",
+    },
+    V1,
+  ),
+  edge(
+    {
+      id: "e-spacex-space-theme",
+      type: "interest",
+      from: "org:spacex",
+      to: "event:adfw",
+      label: "aligns with space theme of",
+      summary: "Space and frontier-energy themes connect the SpaceX investment to the ADFW speaking route.",
+    },
+    V1,
+  ),
+  edge(
+    {
+      id: "e-apptronik-robotics",
+      type: "interest",
+      from: "org:apptronik",
+      to: "event:superreturn",
+      label: "aligns with deep-tech theme of",
+      summary: "Physical AI and robotics theme aligns with SuperReturn's AI and Technology Innovation summit.",
+    },
+    V1,
+  ),
+  edge(
+    {
+      id: "e-milken-waldorf-bh",
+      type: "event",
+      from: "event:milken",
+      to: "org:waldorf-bh",
+      label: "uses host hotel",
+      summary: "Milken sessions are walkable from Waldorf Astoria Beverly Hills. Room not booked.",
+    },
+    V1,
+  ),
+  edge(
+    {
+      id: "e-brant-ac",
+      type: "event",
+      from: "person:brant",
+      to: "org:air-canada",
+      label: "booked outbound travel on",
+      summary: "Davos outbound AC 880 is booked. Return not booked.",
+      date: "Jan 16, 2027",
+    },
+    V1,
+  ),
+  edge(
+    {
+      id: "e-ac-davos",
+      type: "event",
+      from: "org:air-canada",
+      to: "event:davos",
+      label: "operates outbound flight for",
+      summary: "AC 880 Toronto to Zurich, Sat Jan 16, 2027.",
+      date: "Jan 16, 2027",
+    },
+    V1,
+  ),
+  edge(
+    {
+      id: "e-brant-adfw-2026",
+      type: "event",
+      from: "person:brant",
+      to: "event:adfw-2026",
+      label: "spoke at",
+      summary: "Spoke on two panels: Financing Deep Tech, and Sustainable View from Space.",
+      date: "Dec 8–10, 2026",
+    },
+    V1,
+  ),
+  edge(
+    {
+      id: "e-brant-adfw-alumni",
+      type: "relationship",
+      from: "person:brant",
+      to: "org:adfw",
+      label: "2026 speaker alumnus of",
+      summary: "Returning-speaker route for ADFW 2027 is based on the two 2026 panels.",
+    },
+    V1,
+  ),
+  edge(
+    {
+      id: "e-brant-hub71",
+      type: "relationship",
+      from: "person:brant",
+      to: "org:hub71",
+      label: "2026 Growth Stage speaker with",
+      summary: "Spoke on Beyond the Prototype: Financing Deep Tech, Growth Stage with Hub71.",
+      date: "Dec 8, 2026",
+    },
+    V1,
+  ),
+  ...HOST_EDGES,
+  ...ATTEND_EDGES,
+  edge(
+    {
+      id: "e-brant-aaron-taylor",
+      type: "relationship",
+      from: "person:brant",
+      to: "person:aaron-taylor",
+      label: "awaiting ADFW video from",
+      summary: "Aaron's ADFW video is pending receipt as of December 20, 2026.",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-aaron-taylor-video",
+      type: "communication",
+      from: "person:aaron-taylor",
+      to: "person:brant",
+      label: "ADFW video still pending",
+      summary: "No video file or attachment from Aaron was found as of December 20, 2026.",
+      date: "Dec 20, 2026",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-brant-renee",
+      type: "relationship",
+      from: "person:brant",
+      to: "person:renee",
+      label: "Waldorf Astoria NY hospitality contact",
+      summary: "Brant wrote to Renee Wang at Waldorf Astoria New York about a Milken-week room.",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-brant-luigi",
+      type: "relationship",
+      from: "person:brant",
+      to: "person:luigi",
+      label: "Waldorf Astoria NY hospitality contact",
+      summary: "Luigi Romaniello was copied on the Dec 20 Milken-room email.",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-renee-waldorf-ny",
+      type: "relationship",
+      from: "person:renee",
+      to: "org:waldorf-ny",
+      label: "Front Office Manager at",
+      summary: "Renee Wang is Front Office Manager at Waldorf Astoria New York.",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-luigi-waldorf-ny",
+      type: "relationship",
+      from: "person:luigi",
+      to: "org:waldorf-ny",
+      label: "Waldorf Astoria New York contact",
+      summary: "Luigi Romaniello is a Waldorf Astoria New York contact on the Dec 20 thread.",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-brant-email-renee",
+      type: "communication",
+      from: "person:brant",
+      to: "person:renee",
+      label: "emailed re: Milken room",
+      summary: "Dec 20, 2026 email asking for help with a Waldorf Astoria Beverly Hills room for Milken. Luigi Romaniello was copied.",
+      date: "Dec 20, 2026",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-brant-email-luigi",
+      type: "communication",
+      from: "person:brant",
+      to: "person:luigi",
+      label: "copied on Milken room email",
+      summary: "Luigi Romaniello was copied on Brant's Dec 20, 2026 email to Renee Wang.",
+      date: "Dec 20, 2026",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-waldorf-milken",
+      type: "event",
+      from: "org:waldorf-ny",
+      to: "org:waldorf-bh",
+      label: "asked to help with room at",
+      summary: "The Dec 20 request asked Waldorf Astoria New York to help with Waldorf Astoria Beverly Hills for Milken.",
+      date: "Dec 20, 2026",
+    },
+    V2,
+  ),
+  ...(["chamath", "jason", "sacks", "friedberg"] as const).flatMap((id) => [
+    edge(
+      {
+        id: `e-${id}-allin`,
+        type: "relationship",
+        from: `person:${id}`,
+        to: "org:allin",
+        label: "All-In host",
+        summary: "Named with the All-In Summit graph.",
+      },
+      V2,
+    ),
+    edge(
+      {
+        id: `e-${id}-liq`,
+        type: "event",
+        from: `person:${id}`,
+        to: "event:liquidity",
+        label: "associated with",
+        summary: "All-In presents Liquidity Summit.",
+      },
+      V2,
+    ),
+  ]),
+  edge(
+    {
+      id: "e-chamath-brant",
+      type: "communication",
+      from: "person:chamath",
+      to: "person:brant",
+      label: "corresponded on Liquidity 2026",
+      summary: "Corresponded Mar–Apr 2026 on Liquidity 2026 and referred Liquidity operations to Kimber.",
+      date: "Mar–Apr 2026",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-michaela-informa",
+      type: "relationship",
+      from: "person:michaela",
+      to: "org:informa",
+      label: "speaker enquiries for",
+      summary: "Michaela Virtue is the Informa Connect speaker-enquiry contact.",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-michaela-sr",
+      type: "event",
+      from: "person:michaela",
+      to: "event:superreturn",
+      label: "speaker contact for",
+      summary: "Primary SuperReturn speaker contact. Draft enquiry not sent.",
+    },
+    V2,
+  ),
+  ...CONTACTS.filter((contact) => !["c-chamath", "c-michaela"].includes(contact.id)).map((contact) =>
+    edge(
+      {
+        id: `e-contact-${contact.id}`,
+        type: "relationship",
+        from: `person:${contact.id}`,
+        to: `event:${contact.eventId}`,
+        label: contact.type,
+        summary: `${contact.orgRole}. ${contact.notes}`,
+      },
+      V2,
+    ),
+  ),
+  ...LEDGER.map((entry) =>
+    edge(
+      {
+        id: `e-ledger-${entry.id}`,
+        type: entry.direction === "Event Appearance" ? "event" : "communication",
+        from: "person:brant",
+        to: `event:${entry.eventId}`,
+        label: entry.summary,
+        summary: `${entry.party}. ${entry.outcome} Follow-up: ${entry.followUp}`,
+        date: entry.date,
+      },
+      V2,
+    ),
+  ),
+  edge(
+    {
+      id: "e-interest-liq",
+      type: "interest",
+      from: "person:brant",
+      to: "event:liquidity",
+      label: "speaking target (Easy)",
+      summary: EVENTS.find((event) => event.id === "liquidity")?.speaking.pitchAngle ?? "",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-interest-allin",
+      type: "interest",
+      from: "person:brant",
+      to: "event:allin",
+      label: "speaking target (Easy)",
+      summary: EVENTS.find((event) => event.id === "allin")?.speaking.pitchAngle ?? "",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-interest-adfw",
+      type: "interest",
+      from: "person:brant",
+      to: "event:adfw",
+      label: "speaking target (Easy)",
+      summary: EVENTS.find((event) => event.id === "adfw")?.speaking.pitchAngle ?? "",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-interest-book-davos",
+      type: "interest",
+      from: "org:principles",
+      to: "event:davos",
+      label: "topic alignment",
+      summary: "Davos pitch angle: AI and humanity, matching The Principles of Expansion.",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-interest-book-milken",
+      type: "interest",
+      from: "org:principles",
+      to: "event:milken",
+      label: "topic alignment",
+      summary: "Milken pitch angle uses The Principles of Expansion for investors and policy leaders.",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-interest-physical-ai",
+      type: "interest",
+      from: "person:brant",
+      to: "org:apptronik",
+      label: "Physical AI and robotics interest",
+      summary: "Core research interest in Physical AI and robotics, linked to the Apptronik investment node.",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-interest-space",
+      type: "interest",
+      from: "person:brant",
+      to: "org:spacex",
+      label: "Space and frontier energy interest",
+      summary: "Core research interest in space and frontier energy, linked to the SpaceX investment node.",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-interest-epistemic",
+      type: "interest",
+      from: "person:brant",
+      to: "org:principles",
+      label: "epistemic / autogenic architecture interest",
+      summary: "The book asks when growth takes the form of expansion rather than collapse, and argues understanding must grow with capability.",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-adgm-fii",
+      type: "relationship",
+      from: "org:adgm",
+      to: "event:fii",
+      label: "possible Gulf intro route for",
+      summary: "FII10 notes name ADFW, Hub71, and ADGM as possible Gulf intro routes.",
+    },
+    V2,
+  ),
+  ...(["farid", "andrea", "richard", "eric", "ellecia", "salem", "hasan", "hamdullah"] as const).map((id) =>
+    edge(
+      {
+        id: `e-panel-${id}`,
+        type: "event",
+        from: `person:${id}`,
+        to: "event:adfw-2026",
+        label: "spoke with Brant at",
+        summary: "ADFW 2026 panel participant.",
+        date: "Dec 2026",
+      },
+      V2,
+    ),
+  ),
+  edge(
+    {
+      id: "e-renee-reply",
+      type: "communication",
+      from: "person:renee",
+      to: "person:brant",
+      label: "replied; checking Waldorf Beverly Hills",
+      summary: "Dec 20, 2026, 10:52 PM ET: Renee replied that they would check Waldorf Astoria Beverly Hills for those dates.",
+      date: "Dec 20, 2026, 10:52 PM ET",
+    },
+    V3,
+  ),
+  edge(
+    {
+      id: "e-renee-alex",
+      type: "communication",
+      from: "person:renee",
+      to: "person:alex",
+      label: "copied on reply",
+      summary: "Renee copied Alex Azcona, Executive Office Manager, on the Dec 20 reply.",
+      date: "Dec 20, 2026, 10:52 PM ET",
+    },
+    V3,
+  ),
+  edge(
+    {
+      id: "e-alex-waldorf",
+      type: "relationship",
+      from: "person:alex",
+      to: "org:waldorf-ny",
+      label: "Executive Office Manager at",
+      summary: "Alex Azcona is Executive Office Manager at Waldorf Astoria New York.",
+    },
+    V3,
+  ),
+  edge(
+    {
+      id: "e-brant-alex",
+      type: "relationship",
+      from: "person:brant",
+      to: "person:alex",
+      label: "Waldorf Astoria NY hospitality contact",
+      summary: "Alex Azcona was added to the Milken-room thread on Dec 20, 2026.",
+    },
+    V3,
+  ),
+  edge(
+    {
+      id: "e-renee-bh",
+      type: "event",
+      from: "person:renee",
+      to: "org:waldorf-bh",
+      label: "checking room availability at",
+      summary: "Renee said she would ask around at Waldorf Astoria Beverly Hills for the Milken dates.",
+      date: "Dec 20, 2026",
+    },
+    V3,
+  ),
+  edge({ id: "e-brant-opp-davos", type: "interest", from: "person:brant", to: "opp:davos", label: "pursues", summary: "Davos speaking and side-event route. Outreach not started." }, V1),
+  edge({ id: "e-brant-opp-milken", type: "interest", from: "person:brant", to: "opp:milken", label: "pursues", summary: "Milken speaking and Waldorf Beverly Hills room. Outreach not started at baseline." }, V1),
+  edge({ id: "e-brant-opp-liq", type: "interest", from: "person:brant", to: "opp:liquidity", label: "pursues", summary: "Liquidity Summit speaking slot, rated Easy. Outreach not started." }, V1),
+  edge({ id: "e-brant-opp-sr", type: "interest", from: "person:brant", to: "opp:superreturn", label: "pursues", summary: "SuperReturn speaking slot. Outreach not started." }, V1),
+  edge({ id: "e-brant-opp-allin", type: "interest", from: "person:brant", to: "opp:allin", label: "pursues", summary: "All-In Summit speaking slot, rated Easy. Outreach not started." }, V1),
+  edge({ id: "e-brant-opp-fii", type: "interest", from: "person:brant", to: "opp:fii", label: "pursues", summary: "FII10 speaking slot. Outreach not started." }, V1),
+  edge({ id: "e-brant-opp-adfw", type: "interest", from: "person:brant", to: "opp:adfw", label: "pursues", summary: "ADFW 2027 speaking slot, rated Easy. Outreach not started." }, V1),
+  edge({ id: "e-opp-davos-event", type: "event", from: "opp:davos", to: "event:davos", label: "hosted at", summary: "WEF Annual Meeting, Davos, Jan 18–22, 2027." }, V1),
+  edge({ id: "e-opp-milken-event", type: "event", from: "opp:milken", to: "event:milken", label: "hosted at", summary: "Milken Institute Global Conference, May 2–5, 2027." }, V1),
+  edge({ id: "e-opp-liq-event", type: "event", from: "opp:liquidity", to: "event:liquidity", label: "hosted at", summary: "Liquidity Summit, May 23–26, 2027." }, V1),
+  edge({ id: "e-opp-sr-event", type: "event", from: "opp:superreturn", to: "event:superreturn", label: "hosted at", summary: "SuperReturn International, Jun 7–11, 2027." }, V1),
+  edge({ id: "e-opp-allin-event", type: "event", from: "opp:allin", to: "event:allin", label: "hosted at", summary: "All-In Summit, Sep 12–14, 2027." }, V1),
+  edge({ id: "e-opp-fii-event", type: "event", from: "opp:fii", to: "event:fii", label: "hosted at", summary: "FII10, Oct 25–28, 2027." }, V1),
+  edge({ id: "e-opp-adfw-event", type: "event", from: "opp:adfw", to: "event:adfw", label: "hosted at", summary: "Abu Dhabi Finance Week 2027, dates unconfirmed." }, V1),
+  edge({ id: "e-opp-milken-waldorf", type: "event", from: "opp:milken", to: "org:waldorf-bh", label: "needs a room at", summary: "Budget stay is Waldorf Astoria Beverly Hills. Room not booked." }, V1),
+  edge({ id: "e-spacex-opp-adfw", type: "investment", from: "org:spacex", to: "opp:adfw", label: "supports thesis / proof point", summary: "Mach33 SpaceX investment supports the space and deep-tech speaking thesis for ADFW 2027." }, V1),
+  edge({ id: "e-apptronik-opp-sr", type: "investment", from: "org:apptronik", to: "opp:superreturn", label: "supports thesis / proof point", summary: "Mach33 Apptronik investment supports the Physical AI and robotics thesis for SuperReturn." }, V1),
+  edge({ id: "e-neuralink-opp-davos", type: "investment", from: "org:neuralink", to: "opp:davos", label: "supports thesis / proof point", summary: "Mach33 Neuralink investment supports the AI and humanity thesis for Davos side events." }, V1),
+  edge({ id: "e-sanctuary-opp-sr", type: "investment", from: "org:sanctuary", to: "opp:superreturn", label: "supports thesis / proof point", summary: "Mach33 Sanctuary AI investment supports the Physical AI thesis for SuperReturn." }, V1),
+  edge({ id: "e-anthropic-opp-allin", type: "investment", from: "org:anthropic", to: "opp:allin", label: "supports thesis / proof point", summary: "Mach33 Anthropic investment supports the AI thesis for All-In Summit." }, V1),
+  edge({ id: "e-mach33-opp-adfw", type: "relationship", from: "org:mach33", to: "opp:adfw", label: "backs speaking proof point", summary: "ADFW 2026 panels are the returning-speaker proof point for the 2027 slot." }, V1),
+  edge(
+    {
+      id: "e-brant-opp-milken-email",
+      type: "communication",
+      from: "person:brant",
+      to: "opp:milken",
+      label: "emailed re: Milken room",
+      summary: "Dec 20, 2026 email to Renee Wang, copying Luigi Romaniello, asking for Waldorf Astoria Beverly Hills help.",
+      date: "Dec 20, 2026",
+    },
+    V2,
+  ),
+  edge(
+    {
+      id: "e-renee-opp-milken",
+      type: "communication",
+      from: "person:renee",
+      to: "opp:milken",
+      label: "checking Waldorf Beverly Hills availability",
+      summary: "Dec 20, 2026, 10:52 PM ET: Renee said she would check Waldorf Astoria Beverly Hills for the Milken dates.",
+      date: "Dec 20, 2026, 10:52 PM ET",
+    },
+    V3,
+  ),
+  edge(
+    {
+      id: "e-alex-opp-milken",
+      type: "communication",
+      from: "person:alex",
+      to: "opp:milken",
+      label: "copied on Waldorf follow-up",
+      summary: "Alex Azcona was copied on Renee Wang's Dec 20 reply about the Milken room request.",
+      date: "Dec 20, 2026, 10:52 PM ET",
+    },
+    V3,
+  ),
+];
+
+export const NODE_KIND_LABEL: Record<OppNodeKind, string> = {
+  person: "People",
+  org: "Companies",
+  event: "Events",
+  opportunity: "Opportunities",
+};
+
+export const EDGE_TYPE_LABEL: Record<OppEdgeType, string> = {
+  relationship: "Relationships",
+  communication: "Communications",
+  interest: "Interests",
+  investment: "Investments",
+  event: "Events",
+};
+
+export function versionRecord(version: number): GraphVersionRecord {
+  return GRAPH_VERSIONS.find((item) => item.version === version) ?? GRAPH_VERSIONS[GRAPH_VERSIONS.length - 1];
+}
+
+const MILKEN_OPP_BY_VERSION: Record<number, { role: string; summary: string; updatedInVersion: number; recordedAt: string }> = {
+  1: {
+    role: "Not started",
+    summary: "Milken speaking route is not started. Waldorf Astoria Beverly Hills is the budget host hotel and is not booked.",
+    updatedInVersion: 1,
+    recordedAt: "2026-12-14T09:00:00-05:00",
+  },
+  2: {
+    role: "Waiting",
+    summary:
+      "Brant emailed Renee Wang on Dec 20, 2026, copying Luigi Romaniello, asking for help with a Waldorf Astoria Beverly Hills room for Milken.",
+    updatedInVersion: 2,
+    recordedAt: "2026-12-20T18:00:00-05:00",
+  },
+  3: {
+    role: "Waiting on Renee Wang / Alex Azcona follow-up",
+    summary:
+      "Renee Wang replied at 10:52 PM ET on Dec 20, 2026, copied Alex Azcona, and said she would check Waldorf Astoria Beverly Hills.",
+    updatedInVersion: 3,
+    recordedAt: "2026-12-20T22:52:00-05:00",
+  },
+};
+
+function materializeNode(item: OppNode, graphVersion: number): OppNode {
+  if (item.id !== "opp:milken") {
+    return { ...item, updatedInVersion: Math.min(item.updatedInVersion, graphVersion) };
+  }
+  const update = MILKEN_OPP_BY_VERSION[graphVersion] ?? MILKEN_OPP_BY_VERSION[3];
+  return { ...item, ...update };
+}
+
+export function graphAtVersion(version: number): GraphSnapshot {
+  const graphVersion = Math.min(LATEST_GRAPH_VERSION, Math.max(1, version));
+  const nodes = OPP_NODES.filter((item) => item.introducedInVersion <= graphVersion).map((item) =>
+    materializeNode(item, graphVersion),
+  );
+  const ids = new Set(nodes.map((item) => item.id));
+  const edges = OPP_EDGES.filter(
+    (item) => item.introducedInVersion <= graphVersion && ids.has(item.from) && ids.has(item.to),
+  );
+  return {
+    schemaVersion: GRAPH_SCHEMA_VERSION,
+    graphVersion,
+    version: versionRecord(graphVersion),
+    nodes,
+    edges,
+  };
+}
+
+export function nodeById(id: string, version = LATEST_GRAPH_VERSION): OppNode | undefined {
+  return graphAtVersion(version).nodes.find((item) => item.id === id);
+}
+
+export function isChangedInVersion(item: { introducedInVersion: number; updatedInVersion: number }, version: number): boolean {
+  return item.introducedInVersion === version || item.updatedInVersion === version;
+}
+
+export function directedLabel(edge: OppEdge, nodes: OppNode[]): string {
+  const from = nodes.find((node) => node.id === edge.from)?.label ?? edge.from;
+  const to = nodes.find((node) => node.id === edge.to)?.label ?? edge.to;
+  return `${from} → ${to}`;
+}
+
+export function exportGraphPayload(version = LATEST_GRAPH_VERSION) {
+  const snapshot = graphAtVersion(version);
+  return {
+    schemaVersion: GRAPH_SCHEMA_VERSION,
+    graphVersion: snapshot.graphVersion,
+    versions: GRAPH_VERSIONS,
+    nodes: snapshot.nodes,
+    edges: snapshot.edges,
+  };
+}

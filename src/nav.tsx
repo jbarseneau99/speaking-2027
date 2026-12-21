@@ -6,8 +6,8 @@ export const VIEWS: { id: ViewId; label: string }[] = [
   { id: "timeline", label: "Timeline" },
   { id: "events", label: "Events" },
   { id: "speaking", label: "Speaking & Pitch" },
+  { id: "network", label: "Network" },
   { id: "budget", label: "Budget" },
-  { id: "graph", label: "People & Graph" },
   { id: "checklist", label: "Checklist" },
 ];
 
@@ -24,7 +24,8 @@ const NavContext = createContext<NavValue | null>(null);
 function parseHash(): { view: ViewId; anchor?: string } {
   const raw = window.location.hash.replace(/^#/, "");
   const [viewPart, anchorPart] = raw.split("/");
-  const view = VIEW_IDS.has(viewPart) ? (viewPart as ViewId) : "summary";
+  const normalized = viewPart === "graph" || viewPart === "opportunities" ? "network" : viewPart;
+  const view = VIEW_IDS.has(normalized) ? (normalized as ViewId) : "summary";
   const anchor = anchorPart && /^[a-z0-9:-]+$/.test(anchorPart) ? anchorPart : undefined;
   return anchor ? { view, anchor } : { view };
 }
@@ -33,7 +34,15 @@ export function NavProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState(parseHash);
 
   useEffect(() => {
-    const sync = () => setState(parseHash());
+    const sync = () => {
+      const hash = window.location.hash;
+      if (hash === "#graph" || hash.startsWith("#graph/") || hash === "#opportunities" || hash.startsWith("#opportunities/")) {
+        const next = hash.replace(/^#(graph|opportunities)/, "#network");
+        window.history.replaceState(null, "", next);
+      }
+      setState(parseHash());
+    };
+    sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);

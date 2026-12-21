@@ -3,8 +3,8 @@ export type ViewId =
   | "timeline"
   | "events"
   | "speaking"
+  | "network"
   | "budget"
-  | "graph"
   | "checklist";
 
 export type EventId =

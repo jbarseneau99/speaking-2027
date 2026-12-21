@@ -14,7 +14,7 @@ export function PersistBar() {
     link.download = "jba-2027-speaking-events.json";
     link.click();
     URL.revokeObjectURL(url);
-    setMessage("Exported the saved notes, outreach edits, and checklist.");
+    setMessage("Exported the saved notes, outreach edits, checklist, and versioned network graph.");
   };
 
   const reset = () => {

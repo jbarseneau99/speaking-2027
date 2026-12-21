@@ -1,6 +1,6 @@
 # J. Brant Arseneau · 2027 Global Speaking & Events
 
-A working site for Brant’s eight 2027 events, from Davos (January 18–22) through Abu Dhabi Finance Week (December, dates unconfirmed).
+A working site for Brant’s eight 2027 events, from Davos (January 18–22) through Abu Dhabi Finance Week (December, dates unconfirmed). The Network tab is a versioned directed graph of people, companies, events, and opportunities, with List and 3D Graph views.
 
 The visual language follows the ADFW 2026 trip site: cream paper, Fraunces headings, Outfit body type, and saved notes in the browser.
 
@@ -20,7 +20,7 @@ The production build is served from `/speaking-2027/`, matching the GitHub Pages
 
 ## What stays in this browser
 
-Checklist ticks, outreach status and notes, ledger notes, and custom event notes are stored in `localStorage`. Use **Export JSON**, **Import JSON**, and **Reset to defaults** in the top bar.
+Checklist ticks, outreach status and notes, ledger notes, custom event notes, opportunity notes, and the selected graph version are stored in `localStorage`. Use **Export JSON**, **Import JSON**, and **Reset to defaults** in the top bar. Exports include the versioned directed graph payload.
 
 ## Privacy
 
