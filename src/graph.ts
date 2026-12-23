@@ -2,7 +2,7 @@ import { ADFW_2026, CONTACTS, EVENTS, LEDGER, PITCH } from "./data";
 import type { EventId } from "./types";
 
 export const GRAPH_SCHEMA_VERSION = 1;
-export const LATEST_GRAPH_VERSION = 3;
+export const LATEST_GRAPH_VERSION = 4;
 
 export type OppNodeKind = "person" | "org" | "event" | "opportunity";
 export type OppEdgeType = "relationship" | "communication" | "interest" | "investment" | "event";
@@ -76,6 +76,14 @@ export const GRAPH_VERSIONS: GraphVersionRecord[] = [
     timestampEt: "Dec 20, 2026, 10:52 PM ET",
     summary: "Renee Wang replied, copied Alex Azcona, and the Milken speaking-and-room opportunity moved to waiting on that follow-up.",
   },
+  {
+    version: 4,
+    id: "v4",
+    timestamp: "2026-12-23T18:00:00-05:00",
+    timestampEt: "Dec 23, 2026, 6:00 PM ET",
+    summary:
+      "Milken hotel booked at Cameo Beverly Hills, LXR Hotels & Resorts, May 1–6, 2027. Waldorf Astoria Beverly Hills is booked out by Milken Institute.",
+  },
 ];
 
 const V1 = {
@@ -95,6 +103,12 @@ const V3 = {
   updatedInVersion: 3,
   effectiveDate: "2026-12-20",
   recordedAt: "2026-12-20T22:52:00-05:00",
+};
+const V4 = {
+  introducedInVersion: 4,
+  updatedInVersion: 4,
+  effectiveDate: "2026-12-23",
+  recordedAt: "2026-12-23T18:00:00-05:00",
 };
 
 function node(
@@ -588,6 +602,18 @@ export const OPP_NODES: OppNode[] = [
       eventIds: ["milken"],
     },
     V3,
+  ),
+  node(
+    {
+      id: "org:cameo-bh",
+      kind: "org",
+      label: "Cameo Beverly Hills, LXR Hotels & Resorts",
+      role: "Hotel",
+      summary:
+        "Booked / Actual. Deluxe 1 King Bed Room (Honors Discount), May 1–6, 2027 (5 nights). US$4,651.10 total. 1224 Beverwil Dr, Los Angeles, CA. Free cancellation until Apr 30, 2027 at 11:59 PM.",
+      eventIds: ["milken"],
+    },
+    V4,
   ),
   node(
     {
@@ -1301,6 +1327,41 @@ export const OPP_EDGES: OppEdge[] = [
     },
     V3,
   ),
+  edge(
+    {
+      id: "e-brant-cameo",
+      type: "event",
+      from: "person:brant",
+      to: "org:cameo-bh",
+      label: "booked stay at",
+      summary:
+        "Booked / Actual: Cameo Beverly Hills, LXR Hotels & Resorts, May 1–6, 2027 (5 nights). Deluxe 1 King Bed Room. US$4,651.10.",
+      date: "May 1–6, 2027",
+    },
+    V4,
+  ),
+  edge(
+    {
+      id: "e-milken-cameo",
+      type: "event",
+      from: "event:milken",
+      to: "org:cameo-bh",
+      label: "uses booked hotel",
+      summary: "Cameo Beverly Hills is the booked Milken base after Waldorf Astoria Beverly Hills was booked out by Milken Institute.",
+    },
+    V4,
+  ),
+  edge(
+    {
+      id: "e-opp-milken-cameo",
+      type: "event",
+      from: "opp:milken",
+      to: "org:cameo-bh",
+      label: "stays at",
+      summary: "Milken stay is booked at Cameo Beverly Hills, May 1–6, 2027.",
+    },
+    V4,
+  ),
 ];
 
 export const NODE_KIND_LABEL: Record<OppNodeKind, string> = {
@@ -1322,7 +1383,10 @@ export function versionRecord(version: number): GraphVersionRecord {
   return GRAPH_VERSIONS.find((item) => item.version === version) ?? GRAPH_VERSIONS[GRAPH_VERSIONS.length - 1];
 }
 
-const MILKEN_OPP_BY_VERSION: Record<number, { role: string; summary: string; updatedInVersion: number; recordedAt: string }> = {
+const MILKEN_OPP_BY_VERSION: Record<
+  number,
+  { label?: string; role: string; summary: string; updatedInVersion: number; recordedAt: string }
+> = {
   1: {
     role: "Not started",
     summary: "Milken speaking route is not started. Waldorf Astoria Beverly Hills is the budget host hotel and is not booked.",
@@ -1343,13 +1407,68 @@ const MILKEN_OPP_BY_VERSION: Record<number, { role: string; summary: string; upd
     updatedInVersion: 3,
     recordedAt: "2026-12-20T22:52:00-05:00",
   },
+  4: {
+    label: "Milken 2027 Speaking & Stay",
+    role: "Hotel booked",
+    summary:
+      "Cameo Beverly Hills, LXR Hotels & Resorts is booked May 1–6, 2027 (5 nights), US$4,651.10. Speaking route is still not started. Waldorf Astoria Beverly Hills is booked out by Milken Institute.",
+    updatedInVersion: 4,
+    recordedAt: "2026-12-23T18:00:00-05:00",
+  },
+};
+
+const WALDORF_BH_BY_VERSION: Record<number, { role: string; summary: string; updatedInVersion: number; recordedAt: string }> = {
+  4: {
+    role: "Conference campus hotel",
+    summary:
+      "Milken Institute booked out the entire Waldorf Astoria Beverly Hills as part of its expanded conference campus, expected to continue for the next 4 years. Brant's base is Cameo Beverly Hills.",
+    updatedInVersion: 4,
+    recordedAt: "2026-12-23T18:00:00-05:00",
+  },
+};
+
+const EDGE_UPDATES_BY_VERSION: Record<
+  number,
+  Record<string, { label: string; summary: string; updatedInVersion: number; recordedAt: string }>
+> = {
+  4: {
+    "e-milken-waldorf-bh": {
+      label: "uses conference campus hotel",
+      summary:
+        "Milken Institute booked out the entire Waldorf Astoria Beverly Hills as part of its expanded conference campus. Sessions remain on that campus.",
+      updatedInVersion: 4,
+      recordedAt: "2026-12-23T18:00:00-05:00",
+    },
+    "e-opp-milken-waldorf": {
+      label: "campus hotel booked out",
+      summary:
+        "Waldorf Astoria Beverly Hills is booked out by Milken Institute. The booked stay is Cameo Beverly Hills.",
+      updatedInVersion: 4,
+      recordedAt: "2026-12-23T18:00:00-05:00",
+    },
+    "e-brant-opp-milken": {
+      label: "pursues",
+      summary: "Milken speaking route is still open. The Beverly Hills stay is booked at Cameo Beverly Hills.",
+      updatedInVersion: 4,
+      recordedAt: "2026-12-23T18:00:00-05:00",
+    },
+  },
 };
 
 function materializeNode(item: OppNode, graphVersion: number): OppNode {
-  if (item.id !== "opp:milken") {
-    return { ...item, updatedInVersion: Math.min(item.updatedInVersion, graphVersion) };
+  if (item.id === "opp:milken") {
+    const update = MILKEN_OPP_BY_VERSION[graphVersion] ?? MILKEN_OPP_BY_VERSION[LATEST_GRAPH_VERSION];
+    return { ...item, ...update };
   }
-  const update = MILKEN_OPP_BY_VERSION[graphVersion] ?? MILKEN_OPP_BY_VERSION[3];
+  if (item.id === "org:waldorf-bh" && graphVersion >= 4) {
+    return { ...item, ...WALDORF_BH_BY_VERSION[4] };
+  }
+  return { ...item, updatedInVersion: Math.min(item.updatedInVersion, graphVersion) };
+}
+
+function materializeEdge(item: OppEdge, graphVersion: number): OppEdge {
+  const update = EDGE_UPDATES_BY_VERSION[graphVersion]?.[item.id];
+  if (!update) return item;
   return { ...item, ...update };
 }
 
@@ -1361,7 +1480,7 @@ export function graphAtVersion(version: number): GraphSnapshot {
   const ids = new Set(nodes.map((item) => item.id));
   const edges = OPP_EDGES.filter(
     (item) => item.introducedInVersion <= graphVersion && ids.has(item.from) && ids.has(item.to),
-  );
+  ).map((item) => materializeEdge(item, graphVersion));
   return {
     schemaVersion: GRAPH_SCHEMA_VERSION,
     graphVersion,

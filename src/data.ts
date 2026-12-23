@@ -23,13 +23,13 @@ export const SITE = {
 
 export const KPIS = {
   events: 8,
-  category1: 94791.66,
-  actuals: 2855.26,
-  estimates: 91936.4,
+  category1: 93662.76,
+  actuals: 7506.36,
+  estimates: 86156.4,
   easyTargets: 3,
   outbound: 17361.08,
   inbound: 17548.58,
-  hotels: 19042,
+  hotels: 17913.1,
   fees: 40840,
   flights: 34909.66,
   leanLow: 11600,
@@ -38,7 +38,7 @@ export const KPIS = {
   fullSupportLow: 19000,
   fullSupportHigh: 62200,
   fullSupportMid: 40600,
-  leanCombined: 116691.66,
+  leanCombined: 115562.76,
   contacts: 19,
   contactsWithEmail: 13,
   publicPortals: 3,
@@ -153,8 +153,9 @@ export const EVENTS: EventRecord[] = [
     flightStatus:
       "Not booked. Air Canada business, Toronto to LAX nonstop on Sat May 1. Options: 06:20, 08:15 (lie-flat, recommended), 12:45, 16:30. Return date not set.",
     hotelStatus:
-      "Not booked. Staying at The Beverly Hilton or the Waldorf Astoria Beverly Hills means walking to sessions. Budget uses Waldorf Astoria Beverly Hills, 5 nights May 1–6.",
-    notes: "Brant attended Milken in May 2026. On the 33fg Google Calendar, May 2 to 5.",
+      "Booked / Actual: Cameo Beverly Hills, LXR Hotels & Resorts, 1224 Beverwil Dr, Los Angeles, CA. Deluxe 1 King Bed Room (Honors Discount). May 1–6, 2027, 5 nights. Check-in Sat May 1 at 3:00 PM; check-out Thu May 6 at 12:00 PM. US$4,651.10 total (US$3,868.63 room rate + US$722.47 taxes/government charges + US$60.00 mandatory charge). Free cancellation until Apr 30, 2027 at 11:59 PM. Valet parking US$84.70/night. Milken Institute booked out the entire Waldorf Astoria Beverly Hills as part of its expanded conference campus (expected to continue for the next 4 years), so Cameo Beverly Hills is the base.",
+    notes:
+      "Brant attended Milken in May 2026. On the 33fg Google Calendar, May 2 to 5. Milken Institute booked out the entire Waldorf Astoria Beverly Hills as part of its expanded conference campus (expected to continue for the next 4 years).",
     speaking: {
       likelihood: null,
       outreachStatus: "Not started",
@@ -183,10 +184,11 @@ export const EVENTS: EventRecord[] = [
         detail: "Air Canada Business, LAX–YYZ nonstop. CAD $1,600 one-way at 0.6928 USD/CAD.",
       },
       hotel: {
-        amount: 5780,
-        kind: "estimate",
+        amount: 4651.1,
+        kind: "actual",
         label: "Hotel stay",
-        detail: "Waldorf Astoria Beverly Hills, US$1,156/night × 5 nights (May 1–6, 2027).",
+        detail:
+          "Actual: Cameo Beverly Hills, LXR Hotels & Resorts, May 1–6, 2027 — 5 nights. Deluxe 1 King Bed Room (Honors Discount). US$3,868.63 room rate + US$722.47 taxes/government charges + US$60.00 mandatory charge. Free cancellation until Apr 30, 2027 at 11:59 PM. Valet parking US$84.70/night.",
       },
       fees: {
         amount: 0,
@@ -194,10 +196,10 @@ export const EVENTS: EventRecord[] = [
         label: "Fees",
         detail: "Unpublished / TBD. Not published on the public site. Excluded from Category 1.",
       },
-      total: 7996.96,
-      actual: 0,
-      estimate: 7996.96,
-      hotelNote: "Waldorf Astoria Beverly Hills (host hotel); Milken fee unpublished",
+      total: 6868.06,
+      actual: 4651.1,
+      estimate: 2216.96,
+      hotelNote: "Cameo Beverly Hills, LXR (booked May 1–6); Milken fee unpublished",
     },
     travel: [
       {
@@ -216,8 +218,17 @@ export const EVENTS: EventRecord[] = [
         status: "confirmed",
         detail: "On the 33fg Google Calendar, May 2 to 5.",
       },
+      {
+        id: "milken-hotel",
+        label: "Cameo Beverly Hills stay",
+        start: "2027-05-01",
+        end: "2027-05-06",
+        status: "confirmed",
+        detail:
+          "Booked / Actual: Cameo Beverly Hills, LXR Hotels & Resorts. Check-in Sat May 1 at 3:00 PM; check-out Thu May 6 at 12:00 PM. Deluxe 1 King Bed Room.",
+      },
     ],
-    confirmedBooking: false,
+    confirmedBooking: true,
   },
   {
     id: "liquidity",
@@ -1226,8 +1237,17 @@ export const CHECKLIST: ChecklistItem[] = [
     group: "Milken",
     eventId: "milken",
     title: "Hotel",
-    detail: "Not booked. Staying at The Beverly Hilton or the Waldorf Astoria Beverly Hills means walking to sessions.",
-    status: "pending",
+    detail:
+      "Booked / Actual: Cameo Beverly Hills, LXR Hotels & Resorts, May 1–6, 2027 (5 nights). Deluxe 1 King Bed Room. US$4,651.10. Free cancellation until Apr 30, 2027 at 11:59 PM.",
+    status: "done",
+  },
+  {
+    id: "milken-hotel-cancel",
+    group: "Milken",
+    eventId: "milken",
+    title: "Hotel free-cancellation deadline",
+    detail: "Cameo Beverly Hills free cancellation until Apr 30, 2027 at 11:59 PM.",
+    status: "waiting",
   },
   {
     id: "milken-role",
@@ -1418,7 +1438,7 @@ export const GRAPH_NODES: GraphNode[] = [
   { id: "org:etihad", kind: "org", label: "Etihad Airways", role: "Airline", eventIds: ["adfw", "adfw-2026"], detail: "ADFW 2026 flights used as the 2027 budget basis." },
   { id: "org:publicislive", kind: "org", label: "PublicisLive", role: "Housing agency", eventIds: ["davos"], detail: "WEF's booking agency for Davos hotel rooms." },
   { id: "place:davos", kind: "place", label: "Davos, Switzerland", role: "City", eventIds: ["davos"], detail: "Kongresszentrum Davos, Talstrasse 49A." },
-  { id: "place:beverly", kind: "place", label: "Beverly Hills, CA", role: "City", eventIds: ["milken"], detail: "The Beverly Hilton and Waldorf Astoria Beverly Hills." },
+  { id: "place:beverly", kind: "place", label: "Beverly Hills, CA", role: "City", eventIds: ["milken"], detail: "The Beverly Hilton and Waldorf Astoria Beverly Hills. Stay: Cameo Beverly Hills, LXR Hotels & Resorts." },
   { id: "place:yountville", kind: "place", label: "Yountville, Napa Valley", role: "City", eventIds: ["liquidity"], detail: "Liquidity Summit location." },
   { id: "place:berlin", kind: "place", label: "Berlin, Germany", role: "City", eventIds: ["superreturn"], detail: "SuperReturn International." },
   { id: "place:sunvalley", kind: "place", label: "Sun Valley, Idaho", role: "City", eventIds: ["sunvalley"], detail: "Allen & Company Sun Valley Conference." },
