@@ -1,5 +1,6 @@
 import { EVENTS, KPIS, SITE, money } from "../data";
 import { useNav } from "../nav";
+import { TodoTracker } from "./TodoTracker";
 import { LikelihoodBadge, OptionalBadge } from "./ui";
 
 export function SummaryView() {
@@ -42,6 +43,8 @@ export function SummaryView() {
           <span>Liquidity, All-In Summit, ADFW</span>
         </article>
       </section>
+
+      <TodoTracker />
 
       <section className="stack">
         <div className="section-head">

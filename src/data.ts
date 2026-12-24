@@ -133,6 +133,13 @@ export const EVENTS: EventRecord[] = [
       },
     ],
     confirmedBooking: true,
+    todo: {
+      outbound: { status: "Done", note: "AC 880 YYZ–ZRH booked, Premium Economy Latitude." },
+      inbound: { status: "Not started", note: "Return not booked; the outbound ticket is one-way only." },
+      hotel: { status: "Not started", note: "Not booked. Walkable shortlist listed; availability unconfirmed." },
+      speaking: { status: "Not started", note: "Invitation-only programme; side-event route not started." },
+      fee: { status: "Not started", note: "Invite-only. Fee conversation not started." },
+    },
   },
   {
     id: "miami",
@@ -241,6 +248,13 @@ export const EVENTS: EventRecord[] = [
       },
     ],
     confirmedBooking: false,
+    todo: {
+      outbound: { status: "Not started", note: "Not booked. American Airlines Business nonstop YYZ–MIA estimate." },
+      inbound: { status: "Not started", note: "Not booked. American Airlines Business nonstop MIA–YYZ estimate." },
+      hotel: { status: "Not started", note: "Not booked. Loews Miami Beach placeholder, Mar 30 – Apr 2." },
+      speaking: { status: "In progress", note: "Bio sent Dec 24, awaiting Program team." },
+      fee: { status: "In progress", note: "Shared FII membership in discussion. Coverage not confirmed yet." },
+    },
   },
   {
     id: "milken",
@@ -337,6 +351,13 @@ export const EVENTS: EventRecord[] = [
       },
     ],
     confirmedBooking: true,
+    todo: {
+      outbound: { status: "Not started", note: "Not booked. Air Canada business YYZ–LAX options listed." },
+      inbound: { status: "Not started", note: "Not booked. Return date not set." },
+      hotel: { status: "Done", note: "Cameo Beverly Hills, LXR booked May 1–6." },
+      speaking: { status: "Not started", note: "Speaker form and warm intro not started." },
+      fee: { status: "Not started", note: "Fee unpublished. Conversation not started." },
+    },
   },
   {
     id: "liquidity",
@@ -413,6 +434,13 @@ export const EVENTS: EventRecord[] = [
       },
     ],
     confirmedBooking: true,
+    todo: {
+      outbound: { status: "Not started", note: "Not planned yet." },
+      inbound: { status: "Not started", note: "Not planned yet." },
+      hotel: { status: "Not started", note: "Not planned yet. Waiting on hotel blocks after acceptance." },
+      speaking: { status: "Not started", note: "Wait for acceptance, then ask the All-In team." },
+      fee: { status: "In progress", note: "US$500 deposit paid, balance open." },
+    },
   },
   {
     id: "superreturn",
@@ -488,6 +516,13 @@ export const EVENTS: EventRecord[] = [
       },
     ],
     confirmedBooking: false,
+    todo: {
+      outbound: { status: "Not started", note: "Not booked. Air Canada 1-stop via FRA/MUC/ZRH estimate." },
+      inbound: { status: "Not started", note: "Not booked. Return via FRA/MUC/ZRH estimate." },
+      hotel: { status: "Not started", note: "Not booked. Waldorf Astoria Berlin placeholder." },
+      speaking: { status: "Not started", note: "Speaker enquiry not started." },
+      fee: { status: "Not started", note: "Main conference / LP rate conversation not started." },
+    },
   },
   {
     id: "sunvalley",
@@ -562,6 +597,13 @@ export const EVENTS: EventRecord[] = [
       },
     ],
     confirmedBooking: false,
+    todo: {
+      outbound: { status: "Not started", note: "Not booked. Air Canada + United via DEN estimate." },
+      inbound: { status: "Not started", note: "Not booked. Return via DEN estimate." },
+      hotel: { status: "Not started", note: "Not booked. Hampton Inn Hailey placeholder." },
+      speaking: { status: "Not started", note: "Invite-only; no outreach proposed yet." },
+      fee: { status: "Not started", note: "Invite-only. Fee conversation not started." },
+    },
   },
   {
     id: "allin",
@@ -636,6 +678,13 @@ export const EVENTS: EventRecord[] = [
       },
     ],
     confirmedBooking: false,
+    todo: {
+      outbound: { status: "Not started", note: "Not booked. Air Canada nonstop YYZ–LAX estimate." },
+      inbound: { status: "Not started", note: "Not booked. Return LAX–YYZ estimate." },
+      hotel: { status: "Not started", note: "Not booked. Conrad Los Angeles placeholder." },
+      speaking: { status: "Not started", note: "Combine with Liquidity outreach after acceptance." },
+      fee: { status: "Not started", note: "US$7,500 pass. Conversation not started." },
+    },
   },
   {
     id: "fii",
@@ -714,6 +763,13 @@ export const EVENTS: EventRecord[] = [
       },
     ],
     confirmedBooking: false,
+    todo: {
+      outbound: { status: "Not started", note: "Not booked. Air Canada via DXB + partner estimate." },
+      inbound: { status: "Not started", note: "Not booked. Return via DXB estimate." },
+      hotel: { status: "Not started", note: "Not booked. Hilton Riyadh placeholder." },
+      speaking: { status: "In progress", note: "Bio sent Dec 24, awaiting Program team." },
+      fee: { status: "In progress", note: "FII Individual Membership US$17,250 incl. VAT in discussion." },
+    },
   },
   {
     id: "adfw",
@@ -792,6 +848,13 @@ export const EVENTS: EventRecord[] = [
       },
     ],
     confirmedBooking: false,
+    todo: {
+      outbound: { status: "Not started", note: "Not booked for 2027. Budget uses 2026 Etihad outbound basis." },
+      inbound: { status: "Not started", note: "Not booked for 2027. Budget uses 2026 Etihad return basis." },
+      hotel: { status: "Not started", note: "Not booked for 2027. Budget uses 2026 Conrad basis." },
+      speaking: { status: "Not started", note: "Returning-speaker route; 2027 enquiry not started." },
+      fee: { status: "Not started", note: "2027 TBD. 2026 speaker $0 basis is not confirmed for 2027." },
+    },
   },
 ];
 
