@@ -38,7 +38,7 @@ const DEFAULT_UI: UiState = {
   selected: "person:brant",
 };
 
-const NODE_KINDS = ["person", "org", "event", "opportunity"] as const;
+const NODE_KINDS = ["person", "org", "event", "place", "opportunity"] as const;
 const EDGE_TYPES = ["relationship", "communication", "interest", "investment", "event"] as const;
 
 function loadUi(): UiState {
@@ -53,6 +53,7 @@ function loadUi(): UiState {
         parsed.nodeKind === "person" ||
         parsed.nodeKind === "org" ||
         parsed.nodeKind === "event" ||
+        parsed.nodeKind === "place" ||
         parsed.nodeKind === "opportunity"
           ? parsed.nodeKind
           : "all",
@@ -465,6 +466,9 @@ export function NetworkView() {
               </span>
               <span>
                 <i className="swatch swatch-eventnode" /> Events
+              </span>
+              <span>
+                <i className="swatch swatch-place" /> Places
               </span>
               <span>
                 <i className="swatch swatch-opportunity" /> Opportunities

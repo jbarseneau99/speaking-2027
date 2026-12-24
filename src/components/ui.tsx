@@ -16,7 +16,7 @@ export function StatusBadge({ status }: { status: string }) {
       ? "badge-confirmed"
       : key === "waiting" || key === "unconfirmed"
         ? "badge-waiting"
-        : key === "in-progress"
+        : key === "in-progress" || key === "outreach-sent"
           ? "badge-in-progress"
           : "badge-pending";
   return <span className={`badge ${cls}`}>{status}</span>;

@@ -147,6 +147,13 @@ function EventDetail({ event }: { event: EventRecord }) {
             Excluded. The Annual Meeting is invitation-only.
           </p>
         )}
+        {event.id === "miami" && (
+          <p className="callout callout-info">
+            <span className="callout-label">Shared FII membership</span>
+            Conference fees are US$0.00 incremental. The US$17,250.00 FII Institute annual membership is shared with
+            FII10 Riyadh (Oct 25–28, 2027) and is already budgeted once on FII10.
+          </p>
+        )}
       </section>
 
       <section className="card">

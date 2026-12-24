@@ -9,6 +9,7 @@ export type ViewId =
 
 export type EventId =
   | "davos"
+  | "miami"
   | "milken"
   | "liquidity"
   | "superreturn"
@@ -22,7 +23,7 @@ export type CostKind = "actual" | "estimate" | "none" | "unpublished" | "invitat
 
 export type Likelihood = "Easy" | null;
 
-export type OutreachStatus = "Not started" | "In progress" | "Waiting" | "Confirmed";
+export type OutreachStatus = "Not started" | "Outreach sent" | "In progress" | "Waiting" | "Confirmed";
 
 export type NodeKind = "person" | "org" | "event" | "place" | "travel" | "task";
 

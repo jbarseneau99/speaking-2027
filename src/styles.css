@@ -840,6 +840,7 @@ textarea { min-height: 96px; resize: vertical; }
 .swatch-person { background: #c6a36a; }
 .swatch-org { background: #d4785a; }
 .swatch-eventnode { background: #7dba8a; }
+.swatch-place { background: #8aa0b8; }
 .swatch-opportunity { background: #8eb4e0; }
 .swatch-relationship { background: #c6a36a; }
 .swatch-communication { background: #7eb6d9; }

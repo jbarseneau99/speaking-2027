@@ -27,7 +27,7 @@ export function BudgetView() {
         <article>
           <p>Category 1</p>
           <strong>{money(KPIS.category1)}</strong>
-          <span>16 flights, 8 hotels, fees</span>
+          <span>18 flights, 9 hotels, fees</span>
         </article>
         <article>
           <p>Actuals</p>
@@ -139,7 +139,9 @@ export function BudgetView() {
                         ? "Excluded"
                         : event.id === "sunvalley"
                           ? "Invitation-only"
-                          : money(event.budget.fees.amount ?? 0)}
+                          : event.id === "miami"
+                            ? "US$0.00 · shared membership"
+                            : money(event.budget.fees.amount ?? 0)}
                   </td>
                   <td data-label="Total">{money(event.budget.total)}</td>
                 </tr>
@@ -159,7 +161,13 @@ export function BudgetView() {
         </div>
         <p className="callout callout-warning">
           <span className="callout-label">Fees left out of the total</span>
-          Milken fee is unpublished / TBD. Davos fees are excluded. Sun Valley is invitation-only.
+          Milken fee is unpublished / TBD. Davos fees are excluded. Sun Valley is invitation-only. FII PRIORITY Miami
+          shows US$0.00 incremental fees because the US$17,250.00 FII Institute annual membership is budgeted once on
+          FII10 Riyadh.
+        </p>
+        <p className="prose">
+          Category 1 covers 9 events, 18 flights, and 9 hotel stays. Excluding optional Sun Valley, the book is 8 events,
+          16 flights, and 8 stays, with Category 1 at {money(KPIS.category1 - 3250)}.
         </p>
       </section>
 
