@@ -29,6 +29,24 @@ export type NodeKind = "person" | "org" | "event" | "place" | "travel" | "task";
 
 export type CheckStatus = "pending" | "waiting" | "done";
 
+/** Tracker statuses. `Done` covers completed items and items that are not required. */
+export type TodoStatus = "Done" | "In progress" | "Not started";
+
+export type TodoCategory = "flights" | "hotels" | "speaking" | "fees";
+
+export interface TodoItem {
+  status: TodoStatus;
+  note: string;
+}
+
+export interface EventTodo {
+  outbound: TodoItem;
+  inbound: TodoItem;
+  hotel: TodoItem;
+  speaking: TodoItem;
+  fee: TodoItem;
+}
+
 export interface MoneyLine {
   amount: number | null;
   kind: CostKind;
@@ -90,6 +108,7 @@ export interface EventRecord {
   budget: EventBudget;
   travel: TravelWindow[];
   confirmedBooking: boolean;
+  todo: EventTodo;
 }
 
 export interface ContactRecord {
