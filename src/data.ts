@@ -913,7 +913,7 @@ export const DAVOS_LODGING = [
 
 export const MILKEN_FLIGHTS = [
   { time: "06:20", cabin: "Business", note: "Nonstop" },
-  { time: "08:15", cabin: "Business, lie-flat seat", note: "Nonstop. Recommended." },
+  { time: "08:15", cabin: "Business, lie-flat seat", note: "Nonstop. Earlier searched option." },
   { time: "12:45", cabin: "Business Class Standard", note: "Nonstop. Booked: AC 787." },
   { time: "16:30", cabin: "Business", note: "Nonstop" },
 ];
