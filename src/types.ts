@@ -23,7 +23,7 @@ export type CostKind = "actual" | "estimate" | "none" | "unpublished" | "invitat
 
 export type Likelihood = "Easy" | null;
 
-export type OutreachStatus = "Not started" | "Outreach sent" | "In progress" | "Waiting" | "Confirmed";
+export type OutreachStatus = "Not started" | "Outreach sent" | "In discussion" | "In progress" | "Waiting" | "Confirmed";
 
 export type NodeKind = "person" | "org" | "event" | "place" | "travel" | "task";
 

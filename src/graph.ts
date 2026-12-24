@@ -2,7 +2,7 @@ import { ADFW_2026, CONTACTS, EVENTS, LEDGER, PITCH } from "./data";
 import type { EventId } from "./types";
 
 export const GRAPH_SCHEMA_VERSION = 1;
-export const LATEST_GRAPH_VERSION = 5;
+export const LATEST_GRAPH_VERSION = 6;
 
 export type OppNodeKind = "person" | "org" | "event" | "place" | "opportunity";
 export type OppEdgeType = "relationship" | "communication" | "interest" | "investment" | "event";
@@ -92,6 +92,14 @@ export const GRAPH_VERSIONS: GraphVersionRecord[] = [
     summary:
       "FII PRIORITY Miami 2027 added in Miami Beach. Membership and session enquiry sent Dec 24, 2026 to FII Institute covering Miami and Riyadh.",
   },
+  {
+    version: 6,
+    id: "v6",
+    timestamp: "2026-12-24T12:00:00-05:00",
+    timestampEt: "Dec 24, 2026, 12:00 PM ET",
+    summary:
+      "FII Institute Membership Team replied Dec 24, 2026. Miami and FII10 moved to In discussion after the speaker bio was sent.",
+  },
 ];
 
 const V1 = {
@@ -124,6 +132,12 @@ const V5 = {
   effectiveDate: "2026-12-24",
   recordedAt: "2026-12-24T08:00:00-05:00",
 };
+const V6 = {
+  introducedInVersion: 6,
+  updatedInVersion: 6,
+  effectiveDate: "2026-12-24",
+  recordedAt: "2026-12-24T12:00:00-05:00",
+};
 
 function node(
   partial: Omit<OppNode, "introducedInVersion" | "updatedInVersion" | "effectiveDate" | "recordedAt">,
@@ -150,7 +164,9 @@ const EVENT_IDS = BASELINE_EVENTS.map((event) => event.id);
 const GRAPH_V2_CONTACTS = CONTACTS.filter(
   (contact) => !["c-chamath", "c-michaela", "c-fii-miami-mem"].includes(contact.id),
 );
-const GRAPH_V2_LEDGER = LEDGER.filter((entry) => entry.id !== "l-fii-outreach");
+const GRAPH_V2_LEDGER = LEDGER.filter(
+  (entry) => !["l-fii-outreach", "l-fii-reply", "l-fii-bio"].includes(entry.id),
+);
 
 export const OPP_NODES: OppNode[] = [
   node(
@@ -1679,6 +1695,58 @@ export const OPP_EDGES: OppEdge[] = [
     },
     V5,
   ),
+  edge(
+    {
+      id: "e-ledger-l-fii-reply-miami",
+      type: "communication",
+      from: "org:fii",
+      to: "event:miami",
+      label: "Membership Team replied on calendar-year coverage and speaking",
+      summary:
+        "One calendar-year membership covers FII PRIORITY Miami, PRIORITY Europe, PRIORITY Asia, and FII10 Flagship. Speaking is separate from membership; speaker bio invited for the Program team.",
+      date: "Dec 24, 2026",
+    },
+    V6,
+  ),
+  edge(
+    {
+      id: "e-ledger-l-fii-reply-fii",
+      type: "communication",
+      from: "org:fii",
+      to: "event:fii",
+      label: "Membership Team replied on calendar-year coverage and speaking",
+      summary:
+        "FII10 Flagship access is limited to Officials, active Members, Strategic Partners, and Speakers. First member US$15,000 (US$17,250 with 15% VAT). Payment after committee approval.",
+      date: "Dec 24, 2026",
+    },
+    V6,
+  ),
+  edge(
+    {
+      id: "e-ledger-l-fii-bio-miami",
+      type: "communication",
+      from: "person:brant",
+      to: "event:miami",
+      label: "sent approved ADFW 2026 speaker bio and session themes",
+      summary:
+        "Book and Harvard deck links included. Suggested themes: sovereign/patient capital for deep tech, AI compute and energy/space infrastructure, and first-principles hard-tech risk.",
+      date: "Dec 24, 2026",
+    },
+    V6,
+  ),
+  edge(
+    {
+      id: "e-ledger-l-fii-bio-fii",
+      type: "communication",
+      from: "person:brant",
+      to: "event:fii",
+      label: "sent approved ADFW 2026 speaker bio and session themes",
+      summary:
+        "Book and Harvard deck links included. Suggested themes: sovereign/patient capital for deep tech, AI compute and energy/space infrastructure, and first-principles hard-tech risk.",
+      date: "Dec 24, 2026",
+    },
+    V6,
+  ),
 ];
 
 export const NODE_KIND_LABEL: Record<OppNodeKind, string> = {
@@ -1794,6 +1862,41 @@ const FII_OPP_BY_VERSION: Record<number, { role: string; summary: string; update
     updatedInVersion: 5,
     recordedAt: "2026-12-24T08:00:00-05:00",
   },
+  6: {
+    role: "In discussion",
+    summary:
+      "Membership Team replied Dec 24, 2026. Speaking is separate from membership. Speaker bio sent; Individual Membership application queued. Await Program team feedback.",
+    updatedInVersion: 6,
+    recordedAt: "2026-12-24T12:00:00-05:00",
+  },
+};
+
+const MIAMI_OPP_BY_VERSION: Record<number, { role: string; summary: string; updatedInVersion: number; recordedAt: string }> = {
+  6: {
+    role: "In discussion",
+    summary:
+      "Membership Team replied Dec 24, 2026. One calendar-year membership covers Miami, PRIORITY Europe, PRIORITY Asia, and FII10. Speaker bio sent; application queued.",
+    updatedInVersion: 6,
+    recordedAt: "2026-12-24T12:00:00-05:00",
+  },
+};
+
+const MIAMI_EVENT_BY_VERSION: Record<number, { summary: string; updatedInVersion: number; recordedAt: string }> = {
+  6: {
+    summary:
+      "Mar 31 – Apr 2, 2027. Miami Beach. Faena Hotel & Forum. Theme: The New Era: Power Shift. In discussion after the Dec 24, 2026 Membership Team reply.",
+    updatedInVersion: 6,
+    recordedAt: "2026-12-24T12:00:00-05:00",
+  },
+};
+
+const FII_EVENT_BY_VERSION: Record<number, { summary: string; updatedInVersion: number; recordedAt: string }> = {
+  6: {
+    summary:
+      "Oct 25–28, 2027. Riyadh. In discussion after the Dec 24, 2026 Membership Team reply. Flagship access is limited to Officials, active Members, Strategic Partners, and Speakers.",
+    updatedInVersion: 6,
+    recordedAt: "2026-12-24T12:00:00-05:00",
+  },
 };
 
 const FII_ORG_BY_VERSION: Record<
@@ -1838,6 +1941,21 @@ const FII_MEM_CONTACT_HISTORY: Record<number, { summary: string; updatedInVersio
     updatedInVersion: 5,
     recordedAt: "2026-12-24T08:00:00-05:00",
   },
+  6: {
+    summary:
+      "In discussion after the Dec 24, 2026 Membership Team reply. One calendar-year membership covers Miami, PRIORITY Europe, PRIORITY Asia, and FII10. Speaking is separate from membership.",
+    updatedInVersion: 6,
+    recordedAt: "2026-12-24T12:00:00-05:00",
+  },
+};
+
+const FII_MIAMI_MEM_BY_VERSION: Record<number, { summary: string; updatedInVersion: number; recordedAt: string }> = {
+  6: {
+    summary:
+      "In discussion. Individual Membership application on membership.fii-institute.org is queued to finish. Speaking is separate from membership.",
+    updatedInVersion: 6,
+    recordedAt: "2026-12-24T12:00:00-05:00",
+  },
 };
 
 function materializeNode(item: OppNode, graphVersion: number): OppNode {
@@ -1850,6 +1968,18 @@ function materializeNode(item: OppNode, graphVersion: number): OppNode {
   }
   if (item.id === "opp:fii") {
     const update = latestVersionedUpdate(FII_OPP_BY_VERSION, graphVersion);
+    if (update) return { ...item, ...update };
+  }
+  if (item.id === "opp:miami") {
+    const update = latestVersionedUpdate(MIAMI_OPP_BY_VERSION, graphVersion);
+    if (update) return { ...item, ...update };
+  }
+  if (item.id === "event:miami") {
+    const update = latestVersionedUpdate(MIAMI_EVENT_BY_VERSION, graphVersion);
+    if (update) return { ...item, ...update };
+  }
+  if (item.id === "event:fii") {
+    const update = latestVersionedUpdate(FII_EVENT_BY_VERSION, graphVersion);
     if (update) return { ...item, ...update };
   }
   if (item.id === "org:fii") {
@@ -1868,6 +1998,10 @@ function materializeNode(item: OppNode, graphVersion: number): OppNode {
     const update = latestVersionedUpdate(FII_MEM_CONTACT_HISTORY, graphVersion);
     if (update) return { ...item, ...update };
   }
+  if (item.id === "person:c-fii-miami-mem") {
+    const update = latestVersionedUpdate(FII_MIAMI_MEM_BY_VERSION, graphVersion);
+    if (update) return { ...item, ...update };
+  }
   return { ...item, updatedInVersion: Math.min(item.updatedInVersion, graphVersion) };
 }
 
@@ -1882,12 +2016,36 @@ function materializeEdge(item: OppEdge, graphVersion: number): OppEdge {
       chosenVersion = version;
     }
   }
+  if (item.id === "e-brant-fii" && graphVersion < 6) {
+    return {
+      ...item,
+      summary:
+        "Oct 25–28, 2027. Role at the event: Invitation/curation primarily through FII Institute Membership Community or strategic partners; no public speaker form.",
+    };
+  }
+  if (item.id === "e-brant-opp-fii" && graphVersion >= 6) {
+    return {
+      ...item,
+      summary: "FII10 speaking slot. In discussion after the Dec 24, 2026 Membership Team reply and speaker bio.",
+      updatedInVersion: 6,
+      recordedAt: "2026-12-24T12:00:00-05:00",
+    };
+  }
   if (item.id === "e-brant-opp-fii" && graphVersion >= 5) {
     return {
       ...item,
       summary: "FII10 speaking slot. Outreach sent Dec 24, 2026; awaiting reply.",
       updatedInVersion: 5,
       recordedAt: "2026-12-24T08:00:00-05:00",
+    };
+  }
+  if (item.id === "e-contact-c-fii-mem" && graphVersion >= 6) {
+    return {
+      ...item,
+      summary:
+        "FII Institute — Membership Community. In discussion after the Dec 24, 2026 reply covering Miami and Riyadh.",
+      updatedInVersion: 6,
+      recordedAt: "2026-12-24T12:00:00-05:00",
     };
   }
   if (item.id === "e-contact-c-fii-mem" && graphVersion >= 5) {
@@ -1897,6 +2055,38 @@ function materializeEdge(item: OppEdge, graphVersion: number): OppEdge {
         "FII Institute — Membership Community. Membership and session enquiry sent Dec 24, 2026 covering Miami and Riyadh.",
       updatedInVersion: 5,
       recordedAt: "2026-12-24T08:00:00-05:00",
+    };
+  }
+  if (graphVersion >= 6 && item.id === "e-brant-miami") {
+    return {
+      ...item,
+      summary: "Mar 31 – Apr 2, 2027. In discussion after the Dec 24, 2026 Membership Team reply.",
+      updatedInVersion: 6,
+      recordedAt: "2026-12-24T12:00:00-05:00",
+    };
+  }
+  if (graphVersion >= 6 && item.id === "e-brant-opp-miami") {
+    return {
+      ...item,
+      summary: "FII PRIORITY Miami speaking slot. In discussion; speaker bio sent Dec 24, 2026.",
+      updatedInVersion: 6,
+      recordedAt: "2026-12-24T12:00:00-05:00",
+    };
+  }
+  if (graphVersion >= 6 && item.id === "e-contact-c-fii-miami-mem") {
+    return {
+      ...item,
+      summary: "FII Institute Membership Community. In discussion; Individual Membership application queued.",
+      updatedInVersion: 6,
+      recordedAt: "2026-12-24T12:00:00-05:00",
+    };
+  }
+  if (graphVersion >= 6 && (item.id === "e-ledger-l-fii-outreach-miami" || item.id === "e-ledger-l-fii-outreach-fii")) {
+    return {
+      ...item,
+      summary: "FII Institute Membership Team. Reply received the same day.",
+      updatedInVersion: 6,
+      recordedAt: "2026-12-24T12:00:00-05:00",
     };
   }
   if (!chosen) return item;

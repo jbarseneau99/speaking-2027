@@ -43,7 +43,7 @@ export const KPIS = {
   contactsWithEmail: 14,
   publicPortals: 3,
   warmIntros: 2,
-  outreachTouches: 1,
+  outreachTouches: 3,
   notStarted: 7,
 };
 
@@ -150,24 +150,24 @@ export const EVENTS: EventRecord[] = [
     url: "https://fii-institute.org/conference/fii-priority-miami-2027/",
     theme: "The New Era: Power Shift",
     registration:
-      "Official registration is via FII Institute annual membership. There is no public speaker application; speakers are announced closer to the summit (March in prior years).",
+      "Official registration is via FII Institute annual membership. The Individual Membership application on membership.fii-institute.org is queued to finish. There is no public speaker application; speaking is separate from membership.",
     flightStatus:
       "Not booked. Budget: American Airlines Business nonstop, Toronto to Miami on Tue Mar 30, returning Fri Apr 2. Estimate is half of the US$739.87 round trip.",
     hotelStatus:
       "Not booked. Budget placeholder: Loews Miami Beach Hotel – South Beach, 3 nights Mar 30 – Apr 2, US$625.86 per night.",
     notes:
-      "FII Institute, 5th edition. Theme: The New Era: Power Shift. Eight core tracks: AI Compute & Cyber Security; Health, Longevity & Biotech; Capital Markets & the Cost of Money; Private Markets & Private Credit; Digital Assets & the Future of Money; The Americas Opportunity; Energy, Critical Minerals & Power for the AI Age; Geoeconomics, Trade & Sovereign Capital. Travel starts Mar 30, 2027 (3 nights). FII Institute annual membership (US$17,250.00) is shared with FII10 Riyadh (Oct 25–28, 2027) and is budgeted once on FII10.",
+      "FII Institute, 5th edition. Theme: The New Era: Power Shift. Eight core tracks: AI Compute & Cyber Security; Health, Longevity & Biotech; Capital Markets & the Cost of Money; Private Markets & Private Credit; Digital Assets & the Future of Money; The Americas Opportunity; Energy, Critical Minerals & Power for the AI Age; Geoeconomics, Trade & Sovereign Capital. Travel starts Mar 30, 2027 (3 nights). FII Institute annual membership (US$17,250.00) is shared with FII10 Riyadh (Oct 25–28, 2027) and is budgeted once on FII10. Dec 24, 2026: Membership Team confirmed one calendar-year membership covers FII PRIORITY Miami, PRIORITY Europe, PRIORITY Asia, and FII10 Flagship. Speaking is separate from membership.",
     speaking: {
       likelihood: null,
-      outreachStatus: "Outreach sent",
+      outreachStatus: "In discussion",
       selection:
-        "Official registration via FII Institute annual membership. No public speaker application; speakers announced closer to the summit — March in prior years.",
+        "Official registration via FII Institute annual membership. Speaking is separate from membership. The Membership Team invited Brant's speaker bio for the Program team.",
       pitchAngle:
         "The New Era: Power Shift — AI compute, capital markets, and the Americas opportunity, framed through The Principles of Expansion.",
       nextStep:
-        "Wait for FII Institute's reply to the Dec 24, 2026 membership and session enquiry covering both Miami and Riyadh.",
+        "Complete the Individual Membership application on membership.fii-institute.org (currently queued to finish) and await Program team feedback on the speaker bio.",
       priorNotes:
-        "Membership and session enquiry sent Dec 24, 2026 to FII Institute covering both Miami and Riyadh; awaiting reply.",
+        "Dec 24, 2026: Initial inquiry sent to the FII Institute Membership Team covering FII PRIORITY Miami and FII10 Riyadh. The Membership Team replied the same day: one calendar-year membership covers FII PRIORITY Miami (Mar 31–Apr 2, 2027), PRIORITY Europe (2027), PRIORITY Asia (2027), and FII10 Flagship, Riyadh (Oct 25–28, 2027). Flagship access is limited to Officials, active Members, Strategic Partners, and Speakers. Pricing (+ VAT): first member US$15,000 (US$17,250 with 15% VAT); members 2–5 US$12,000 each; members 6–10 US$10,000 each. Payment by card or wire via proforma invoice happens only after committee approval. Session details unlock in the members-only FII AI Compass app; conclaves are invite-only member benefits. Speaking is separate from membership; the Membership Team invited Brant's speaker bio for the Program team. Brant replied Dec 24, 2026 with his approved ADFW 2026 speaker bio, links to his book and Harvard deck, and suggested session themes: sovereign/patient capital for deep tech, AI compute and energy/space infrastructure, and first-principles hard-tech risk.",
       lastActivity: "Dec 24, 2026",
       contactCount: 1,
     },
@@ -652,22 +652,23 @@ export const EVENTS: EventRecord[] = [
     address: "",
     url: "https://fii-institute.org/conference/fii-10th-edition/",
     theme: "The Power of Legacy",
-    registration: "Not recorded yet. Attendance is primarily through the FII Institute Membership Community.",
+    registration:
+      "Individual Membership application on membership.fii-institute.org is queued to finish. Attendance is primarily through the FII Institute Membership Community. Flagship access is limited to Officials, active Members, Strategic Partners, and Speakers.",
     flightStatus: "Not booked. Budget: Air Canada via DXB + partner, business class.",
     hotelStatus: "Not booked. Budget: Hilton Riyadh Hotel & Residences, 5 nights Oct 24–29.",
     notes:
-      "FII10 moved from October 26–29, 2026 to October 25–28, 2027. Membership and session enquiry sent Dec 24, 2026 to FII Institute covering both FII PRIORITY Miami and FII10 Riyadh; awaiting reply. The US$17,250.00 FII Institute annual membership is budgeted once here and shared with Miami.",
+      "FII10 moved from October 26–29, 2026 to October 25–28, 2027. Dec 24, 2026 Membership Team correspondence covers both FII PRIORITY Miami and FII10 Riyadh. One calendar-year membership covers Miami, PRIORITY Europe, PRIORITY Asia, and FII10 Flagship. The US$17,250.00 FII Institute annual membership is budgeted once here and shared with Miami. Speaking is separate from membership.",
     speaking: {
       likelihood: null,
-      outreachStatus: "Outreach sent",
+      outreachStatus: "In discussion",
       selection:
-        "Invitation/curation primarily through FII Institute Membership Community or strategic partners; no public speaker form.",
+        "Invitation/curation primarily through FII Institute Membership Community or strategic partners. Speaking is separate from membership; the Membership Team invited Brant's speaker bio for the Program team.",
       pitchAngle:
         "Civilizational sustainability, deep tech & space investment, and patient capital for sovereign investors.",
       nextStep:
-        "Wait for FII Institute's reply to the Dec 24, 2026 membership and session enquiry covering both Miami and Riyadh.",
+        "Complete the Individual Membership application on membership.fii-institute.org (currently queued to finish) and await Program team feedback on the speaker bio.",
       priorNotes:
-        "FII10 moved from Oct 2026 to Oct 25–28, 2027 (theme: 'The Power of Legacy'). Membership and session enquiry sent Dec 24, 2026 to FII Institute covering both Miami and Riyadh; awaiting reply.",
+        "FII10 moved from Oct 2026 to Oct 25–28, 2027 (theme: 'The Power of Legacy'). Dec 24, 2026: Initial inquiry sent to the FII Institute Membership Team covering FII PRIORITY Miami and FII10 Riyadh. The Membership Team replied the same day: one calendar-year membership covers FII PRIORITY Miami (Mar 31–Apr 2, 2027), PRIORITY Europe (2027), PRIORITY Asia (2027), and FII10 Flagship, Riyadh (Oct 25–28, 2027). Flagship access is limited to Officials, active Members, Strategic Partners, and Speakers. Pricing (+ VAT): first member US$15,000 (US$17,250 with 15% VAT); members 2–5 US$12,000 each; members 6–10 US$10,000 each. Payment by card or wire via proforma invoice happens only after committee approval. Session details unlock in the members-only FII AI Compass app; conclaves are invite-only member benefits. Speaking is separate from membership; the Membership Team invited Brant's speaker bio for the Program team. Brant replied Dec 24, 2026 with his approved ADFW 2026 speaker bio, links to his book and Harvard deck, and suggested session themes: sovereign/patient capital for deep tech, AI compute and energy/space infrastructure, and first-principles hard-tech risk.",
       lastActivity: "Dec 24, 2026",
       contactCount: 3,
     },
@@ -1006,8 +1007,8 @@ export const CONTACTS: ContactRecord[] = [
     orgRole: "FII Institute — Membership Community",
     type: "Sponsorship / Membership",
     channel: "membership@fii-institute.org",
-    history: "Membership and session enquiry sent Dec 24, 2026 covering Miami and Riyadh",
-    notes: "Attendance is primarily through FII Institute Membership Community. Same annual membership covers FII PRIORITY Miami 2027.",
+    history: "Dec 24, 2026 inquiry, Membership Team reply, and speaker-bio follow-up covering Miami and Riyadh",
+    notes: "In discussion. One calendar-year membership covers Miami, PRIORITY Europe, PRIORITY Asia, and FII10. Speaking is separate; Program team feedback on the bio is pending.",
   },
   {
     id: "c-fii-miami-mem",
@@ -1018,8 +1019,8 @@ export const CONTACTS: ContactRecord[] = [
     orgRole: "FII Institute — Membership Community",
     type: "Sponsorship / Membership",
     channel: "membership@fii-institute.org",
-    history: "Membership and session enquiry sent Dec 24, 2026 covering Miami and Riyadh",
-    notes: "Official registration is via FII Institute annual membership. Speakers are announced closer to the summit.",
+    history: "Dec 24, 2026 inquiry, Membership Team reply, and speaker-bio follow-up covering Miami and Riyadh",
+    notes: "In discussion. Individual Membership application on membership.fii-institute.org is queued to finish. Speaking is separate from membership.",
   },
   {
     id: "c-fii-part",
@@ -1183,9 +1184,36 @@ export const LEDGER: LedgerRecord[] = [
     channel: "Email",
     category: "2027 outreach",
     direction: "Outbound",
-    summary: "Membership and session enquiry sent to FII Institute covering Miami and Riyadh",
-    outcome: "Awaiting reply",
-    followUp: "Wait for FII Institute's reply on membership and a possible session",
+    summary: "Initial inquiry sent to the FII Institute Membership Team covering Miami and Riyadh",
+    outcome: "Membership Team replied the same day",
+    followUp: "Review membership terms and send the speaker bio for the Program team",
+  },
+  {
+    id: "l-fii-reply",
+    date: "Dec 24, 2026",
+    eventId: "miami",
+    eventName: "FII PRIORITY Miami 2027 and FII10 Riyadh",
+    party: "FII Institute Membership Team",
+    channel: "Email",
+    category: "2027 outreach",
+    direction: "Inbound",
+    summary: "Membership Team replied with calendar-year coverage, pricing, and a speaker-bio request",
+    outcome:
+      "One calendar-year membership covers FII PRIORITY Miami, PRIORITY Europe, PRIORITY Asia, and FII10 Flagship. First member US$15,000 (US$17,250 with 15% VAT). Payment after committee approval. Speaking is separate from membership.",
+    followUp: "Send the approved ADFW 2026 speaker bio and complete the Individual Membership application",
+  },
+  {
+    id: "l-fii-bio",
+    date: "Dec 24, 2026",
+    eventId: "fii",
+    eventName: "FII PRIORITY Miami 2027 and FII10 Riyadh",
+    party: "FII Institute Membership Team",
+    channel: "Email",
+    category: "2027 outreach",
+    direction: "Outbound",
+    summary: "Sent approved ADFW 2026 speaker bio, book and Harvard deck links, and suggested session themes",
+    outcome: "Bio forwarded toward the Program team; awaiting feedback",
+    followUp: "Complete the Individual Membership application on membership.fii-institute.org and await Program team feedback",
   },
 ];
 
@@ -1382,7 +1410,16 @@ export const CHECKLIST: ChecklistItem[] = [
     eventId: "miami",
     title: "FII Institute membership and session enquiry",
     detail:
-      "Membership and session enquiry sent Dec 24, 2026 to FII Institute covering both Miami and Riyadh. Awaiting reply. Annual membership is budgeted once on FII10.",
+      "In discussion after the Dec 24, 2026 Membership Team reply. Complete the Individual Membership application on membership.fii-institute.org. Annual membership is budgeted once on FII10.",
+    status: "waiting",
+  },
+  {
+    id: "miami-bio",
+    group: "FII Miami",
+    eventId: "miami",
+    title: "Speaker bio for the Program team",
+    detail:
+      "Approved ADFW 2026 speaker bio sent Dec 24, 2026 with book and Harvard deck links. Await Program team feedback.",
     status: "waiting",
   },
   {
@@ -1528,7 +1565,7 @@ export const CHECKLIST: ChecklistItem[] = [
     eventId: "fii",
     title: "FII10 contact route",
     detail:
-      "Membership and session enquiry sent Dec 24, 2026 to FII Institute covering both Miami and Riyadh. Awaiting reply.",
+      "In discussion after the Dec 24, 2026 Membership Team reply. Complete the Individual Membership application and await Program team feedback on the speaker bio.",
     status: "waiting",
   },
   {
@@ -1656,7 +1693,7 @@ export const GRAPH_EDGES: GraphEdge[] = [
   { type: "contact", from: "person:julia", to: "event:adfw-2026", status: "confirmed", note: "Growth Stage" },
   { type: "contact", from: "person:edward", to: "event:adfw-2026", status: "confirmed", note: "Sustainable Finance Forum" },
   { type: "attends", from: "person:brant", to: "event:davos", status: "unknown", note: "Role unknown" },
-  { type: "attends", from: "person:brant", to: "event:miami", status: "proposed", note: "Outreach sent" },
+  { type: "attends", from: "person:brant", to: "event:miami", status: "proposed", note: "In discussion" },
   { type: "attends", from: "person:brant", to: "event:milken", status: "unknown", note: "Role unknown" },
   { type: "attends", from: "person:brant", to: "event:liquidity", status: "proposed", note: "Applied; not yet accepted" },
   { type: "attends", from: "person:brant", to: "event:superreturn", status: "proposed", note: "Role unknown" },
@@ -1710,9 +1747,10 @@ export function money(value: number): string {
   return `US$${value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-export const OUTREACH_STATUSES: Array<"Not started" | "Outreach sent" | "In progress" | "Waiting" | "Confirmed"> = [
+export const OUTREACH_STATUSES: Array<"Not started" | "Outreach sent" | "In discussion" | "In progress" | "Waiting" | "Confirmed"> = [
   "Not started",
   "Outreach sent",
+  "In discussion",
   "In progress",
   "Waiting",
   "Confirmed",
