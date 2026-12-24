@@ -108,8 +108,11 @@ function EventDetail({ event }: { event: EventRecord }) {
 
       {event.id === "milken" && (
         <section className="card">
-          <h2>May 1 Air Canada options</h2>
-          <p className="prose">Toronto to Los Angeles, nonstop. None of these is booked.</p>
+          <h2>May 1 Air Canada outbound</h2>
+          <p className="prose">
+            Booked / Actual: AC 787, Sat May 1, 12:45 PM EDT Toronto Pearson T1 to 3:10 PM PDT LAX T6. Nonstop, Airbus
+            A321-200. Business Class Standard (Z). No seat selected yet. Return not booked.
+          </p>
           <ul className="plain-list">
             {MILKEN_FLIGHTS.map((flight) => (
               <li key={flight.time}>
