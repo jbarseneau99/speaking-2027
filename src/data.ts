@@ -22,29 +22,29 @@ export const SITE = {
 };
 
 export const KPIS = {
-  events: 8,
-  category1: 93662.76,
+  events: 9,
+  category1: 96280.21,
   actuals: 7506.36,
-  estimates: 86156.4,
+  estimates: 88773.85,
   easyTargets: 3,
-  outbound: 17361.08,
-  inbound: 17548.58,
-  hotels: 17913.1,
+  outbound: 17731.02,
+  inbound: 17918.51,
+  hotels: 19790.68,
   fees: 40840,
-  flights: 34909.66,
+  flights: 35649.53,
   leanLow: 11600,
   leanHigh: 32200,
   leanMid: 21900,
   fullSupportLow: 19000,
   fullSupportHigh: 62200,
   fullSupportMid: 40600,
-  leanCombined: 115562.76,
-  contacts: 19,
-  contactsWithEmail: 13,
+  leanCombined: 118180.21,
+  contacts: 20,
+  contactsWithEmail: 14,
   publicPortals: 3,
   warmIntros: 2,
-  outreachTouches: 0,
-  notStarted: 8,
+  outreachTouches: 3,
+  notStarted: 7,
 };
 
 export const EVENTS: EventRecord[] = [
@@ -133,6 +133,114 @@ export const EVENTS: EventRecord[] = [
       },
     ],
     confirmedBooking: true,
+  },
+  {
+    id: "miami",
+    short: "FII Miami",
+    name: "FII PRIORITY Miami 2027",
+    dateLabel: "Mar 31 – Apr 2, 2027",
+    start: "2027-03-31",
+    end: "2027-04-02",
+    month: 3,
+    datesUnconfirmed: false,
+    optional: false,
+    city: "Miami Beach",
+    venue: "Faena Hotel & Forum, Miami Beach, FL",
+    address: "",
+    url: "https://fii-institute.org/conference/fii-priority-miami-2027/",
+    theme: "The New Era: Power Shift",
+    registration:
+      "Official registration is via FII Institute annual membership. The Individual Membership application on membership.fii-institute.org is queued to finish. There is no public speaker application; speaking is separate from membership.",
+    flightStatus:
+      "Not booked. Budget: American Airlines Business nonstop, Toronto to Miami on Tue Mar 30, returning Fri Apr 2. Estimate is half of the US$739.87 round trip.",
+    hotelStatus:
+      "Not booked. Budget placeholder: Loews Miami Beach Hotel – South Beach, 3 nights Mar 30 – Apr 2, US$625.86 per night.",
+    notes:
+      "FII Institute, 5th edition. Theme: The New Era: Power Shift. Eight core tracks: AI Compute & Cyber Security; Health, Longevity & Biotech; Capital Markets & the Cost of Money; Private Markets & Private Credit; Digital Assets & the Future of Money; The Americas Opportunity; Energy, Critical Minerals & Power for the AI Age; Geoeconomics, Trade & Sovereign Capital. Travel starts Mar 30, 2027 (3 nights). FII Institute annual membership (US$17,250.00) is shared with FII10 Riyadh (Oct 25–28, 2027) and is budgeted once on FII10. Dec 24, 2026: Membership Team confirmed one calendar-year membership covers FII PRIORITY Miami, PRIORITY Europe, PRIORITY Asia, and FII10 Flagship. Speaking is separate from membership.",
+    speaking: {
+      likelihood: null,
+      outreachStatus: "In discussion",
+      selection:
+        "Official registration via FII Institute annual membership. Speaking is separate from membership. The Membership Team invited Brant's speaker bio for the Program team.",
+      pitchAngle:
+        "The New Era: Power Shift — AI compute, capital markets, and the Americas opportunity, framed through The Principles of Expansion.",
+      nextStep:
+        "Complete the Individual Membership application on membership.fii-institute.org (currently queued to finish) and await Program team feedback on the speaker bio.",
+      priorNotes:
+        "Dec 24, 2026: Initial inquiry sent to the FII Institute Membership Team covering FII PRIORITY Miami and FII10 Riyadh. The Membership Team replied the same day: one calendar-year membership covers FII PRIORITY Miami (Mar 31–Apr 2, 2027), PRIORITY Europe (2027), PRIORITY Asia (2027), and FII10 Flagship, Riyadh (Oct 25–28, 2027). Flagship access is limited to Officials, active Members, Strategic Partners, and Speakers. Pricing (+ VAT): first member US$15,000 (US$17,250 with 15% VAT); members 2–5 US$12,000 each; members 6–10 US$10,000 each. Payment by card or wire via proforma invoice happens only after committee approval. Session details unlock in the members-only FII AI Compass app; conclaves are invite-only member benefits. Speaking is separate from membership; the Membership Team invited Brant's speaker bio for the Program team. Brant replied Dec 24, 2026 with his approved ADFW 2026 speaker bio, links to his book and Harvard deck, and suggested session themes: sovereign/patient capital for deep tech, AI compute and energy/space infrastructure, and first-principles hard-tech risk.",
+      lastActivity: "Dec 24, 2026",
+      contactCount: 1,
+    },
+    budget: {
+      outbound: {
+        amount: 369.94,
+        kind: "estimate",
+        label: "Outbound flight",
+        detail:
+          "American Airlines Business nonstop YYZ–MIA, Mar 30, 2027. Half of AA Business nonstop RT US$739.87. Estimate; unbooked.",
+      },
+      inbound: {
+        amount: 369.93,
+        kind: "estimate",
+        label: "Return flight",
+        detail:
+          "American Airlines Business nonstop MIA–YYZ, Apr 2, 2027. Half of AA Business nonstop RT US$739.87. Estimate; unbooked.",
+      },
+      hotel: {
+        amount: 1877.58,
+        kind: "estimate",
+        label: "Hotel stay",
+        detail:
+          "Loews Miami Beach Hotel – South Beach placeholder, US$625.86/night × 3 nights (Mar 30 – Apr 2, 2027). Estimate; unbooked.",
+      },
+      fees: {
+        amount: 0,
+        kind: "estimate",
+        label: "Fees",
+        detail:
+          "US$0.00 incremental. FII Institute annual membership US$17,250.00 is shared with FII10 Riyadh (Oct 25–28, 2027) and is already budgeted once on FII10.",
+      },
+      total: 2617.45,
+      actual: 0,
+      estimate: 2617.45,
+      hotelNote: "Loews Miami Beach Hotel placeholder; membership shared with FII10 Riyadh",
+    },
+    travel: [
+      {
+        id: "miami-out",
+        label: "Toronto to Miami",
+        start: "2027-03-30",
+        end: "2027-03-30",
+        status: "option",
+        detail: "Travel starts Tue Mar 30, 2027. American Airlines Business nonstop YYZ–MIA estimate; not booked.",
+      },
+      {
+        id: "miami-event",
+        label: "FII PRIORITY Miami 2027",
+        start: "2027-03-31",
+        end: "2027-04-02",
+        status: "option",
+        detail: "Mar 31 – Apr 2, 2027 at Faena Hotel & Forum, Miami Beach. FII Institute, 5th edition.",
+      },
+      {
+        id: "miami-hotel",
+        label: "Miami Beach stay",
+        start: "2027-03-30",
+        end: "2027-04-02",
+        status: "option",
+        detail:
+          "3 nights, Mar 30 – Apr 2, 2027. Budget placeholder: Loews Miami Beach Hotel – South Beach. Not booked.",
+      },
+      {
+        id: "miami-return",
+        label: "Miami to Toronto",
+        start: "2027-04-02",
+        end: "2027-04-02",
+        status: "option",
+        detail: "Return Fri Apr 2, 2027. American Airlines Business nonstop MIA–YYZ estimate; not booked.",
+      },
+    ],
+    confirmedBooking: false,
   },
   {
     id: "milken",
@@ -544,21 +652,24 @@ export const EVENTS: EventRecord[] = [
     address: "",
     url: "https://fii-institute.org/conference/fii-10th-edition/",
     theme: "The Power of Legacy",
-    registration: "Not recorded yet. Attendance is primarily through the FII Institute Membership Community.",
+    registration:
+      "Individual Membership application on membership.fii-institute.org is queued to finish. Attendance is primarily through the FII Institute Membership Community. Flagship access is limited to Officials, active Members, Strategic Partners, and Speakers.",
     flightStatus: "Not booked. Budget: Air Canada via DXB + partner, business class.",
     hotelStatus: "Not booked. Budget: Hilton Riyadh Hotel & Residences, 5 nights Oct 24–29.",
-    notes: "FII10 moved from October 26–29, 2026 to October 25–28, 2027. No FII correspondence found in Gmail.",
+    notes:
+      "FII10 moved from October 26–29, 2026 to October 25–28, 2027. Dec 24, 2026 Membership Team correspondence covers both FII PRIORITY Miami and FII10 Riyadh. One calendar-year membership covers Miami, PRIORITY Europe, PRIORITY Asia, and FII10 Flagship. The US$17,250.00 FII Institute annual membership is budgeted once here and shared with Miami. Speaking is separate from membership.",
     speaking: {
       likelihood: null,
-      outreachStatus: "Not started",
+      outreachStatus: "In discussion",
       selection:
-        "Invitation/curation primarily through FII Institute Membership Community or strategic partners; no public speaker form.",
+        "Invitation/curation primarily through FII Institute Membership Community or strategic partners. Speaking is separate from membership; the Membership Team invited Brant's speaker bio for the Program team.",
       pitchAngle:
         "Civilizational sustainability, deep tech & space investment, and patient capital for sovereign investors.",
       nextStep:
-        "Identify any FII member, partner, or Gulf contact (ADFW/Hub71/ADGM) for an intro; optional enquiry to membership@fii-institute.org.",
-      priorNotes: "FII10 moved from Oct 2026 to Oct 25–28, 2027 (theme: 'The Power of Legacy'). No FII correspondence found in Gmail.",
-      lastActivity: "—",
+        "Complete the Individual Membership application on membership.fii-institute.org (currently queued to finish) and await Program team feedback on the speaker bio.",
+      priorNotes:
+        "FII10 moved from Oct 2026 to Oct 25–28, 2027 (theme: 'The Power of Legacy'). Dec 24, 2026: Initial inquiry sent to the FII Institute Membership Team covering FII PRIORITY Miami and FII10 Riyadh. The Membership Team replied the same day: one calendar-year membership covers FII PRIORITY Miami (Mar 31–Apr 2, 2027), PRIORITY Europe (2027), PRIORITY Asia (2027), and FII10 Flagship, Riyadh (Oct 25–28, 2027). Flagship access is limited to Officials, active Members, Strategic Partners, and Speakers. Pricing (+ VAT): first member US$15,000 (US$17,250 with 15% VAT); members 2–5 US$12,000 each; members 6–10 US$10,000 each. Payment by card or wire via proforma invoice happens only after committee approval. Session details unlock in the members-only FII AI Compass app; conclaves are invite-only member benefits. Speaking is separate from membership; the Membership Team invited Brant's speaker bio for the Program team. Brant replied Dec 24, 2026 with his approved ADFW 2026 speaker bio, links to his book and Harvard deck, and suggested session themes: sovereign/patient capital for deep tech, AI compute and energy/space infrastructure, and first-principles hard-tech risk.",
+      lastActivity: "Dec 24, 2026",
       contactCount: 3,
     },
     budget: {
@@ -584,12 +695,13 @@ export const EVENTS: EventRecord[] = [
         amount: 17250,
         kind: "estimate",
         label: "Fees",
-        detail: "FII Individual Membership US$15,000 + 15% VAT = US$17,250.",
+        detail:
+          "FII Individual Membership US$15,000 + 15% VAT = US$17,250. Budgeted once here and shared with FII PRIORITY Miami 2027.",
       },
       total: 25300,
       actual: 0,
       estimate: 25300,
-      hotelNote: "Hilton Riyadh Hotel & Residences; FII Individual Membership $17,250 incl. VAT",
+      hotelNote: "Hilton Riyadh Hotel & Residences; FII Individual Membership $17,250 incl. VAT, shared with Miami",
     },
     travel: [
       {
@@ -691,7 +803,7 @@ export const ADFW_2026 = {
   venue: "Al Maryah Island",
   registration: "Speaker. Attended as a speaker; US$0 pass fee.",
   notes:
-    "Conference days Mon Dec 7 to Thu Dec 10; trip Sun Dec 6 to Sat Dec 12. Reference only — not one of the eight 2027 events.",
+    "Conference days Mon Dec 7 to Thu Dec 10; trip Sun Dec 6 to Sat Dec 12. Reference only — not one of the nine 2027 events.",
   panels: [
     {
       id: "adfw-growth",
@@ -800,7 +912,7 @@ export const CONTACTS: ContactRecord[] = [
     type: "Public Form / Portal",
     channel: "https://airtable.com/appX26xwm2OLDlh1L/shrYOCfpB2E8P7SZV",
     history: "None submitted yet",
-    notes: "Only public speaker form across all 8 events; no published deadline. Ideally submitted by a recommender.",
+    notes: "Only public speaker form across all 9 events; no published deadline. Ideally submitted by a recommender.",
   },
   {
     id: "c-steve",
@@ -895,8 +1007,20 @@ export const CONTACTS: ContactRecord[] = [
     orgRole: "FII Institute — Membership Community",
     type: "Sponsorship / Membership",
     channel: "membership@fii-institute.org",
-    history: "No prior correspondence",
-    notes: "Attendance is primarily through FII Institute Membership Community.",
+    history: "Dec 24, 2026 inquiry, Membership Team reply, and speaker-bio follow-up covering Miami and Riyadh",
+    notes: "In discussion. One calendar-year membership covers Miami, PRIORITY Europe, PRIORITY Asia, and FII10. Speaking is separate; Program team feedback on the bio is pending.",
+  },
+  {
+    id: "c-fii-miami-mem",
+    eventId: "miami",
+    dateLabel: "Mar 31 – Apr 2, 2027",
+    eventName: "FII PRIORITY Miami 2027",
+    name: "FII Institute Membership",
+    orgRole: "FII Institute — Membership Community",
+    type: "Sponsorship / Membership",
+    channel: "membership@fii-institute.org",
+    history: "Dec 24, 2026 inquiry, Membership Team reply, and speaker-bio follow-up covering Miami and Riyadh",
+    notes: "In discussion. Individual Membership application on membership.fii-institute.org is queued to finish. Speaking is separate from membership.",
   },
   {
     id: "c-fii-part",
@@ -1051,6 +1175,46 @@ export const LEDGER: LedgerRecord[] = [
     outcome: "No reply found yet",
     followUp: "Follow up with Steve or submit Speaker Recommendation Form",
   },
+  {
+    id: "l-fii-outreach",
+    date: "Dec 24, 2026",
+    eventId: "miami",
+    eventName: "FII PRIORITY Miami 2027 and FII10 Riyadh",
+    party: "FII Institute",
+    channel: "Email",
+    category: "2027 outreach",
+    direction: "Outbound",
+    summary: "Initial inquiry sent to the FII Institute Membership Team covering Miami and Riyadh",
+    outcome: "Membership Team replied the same day",
+    followUp: "Review membership terms and send the speaker bio for the Program team",
+  },
+  {
+    id: "l-fii-reply",
+    date: "Dec 24, 2026",
+    eventId: "miami",
+    eventName: "FII PRIORITY Miami 2027 and FII10 Riyadh",
+    party: "FII Institute Membership Team",
+    channel: "Email",
+    category: "2027 outreach",
+    direction: "Inbound",
+    summary: "Membership Team replied with calendar-year coverage, pricing, and a speaker-bio request",
+    outcome:
+      "One calendar-year membership covers FII PRIORITY Miami, PRIORITY Europe, PRIORITY Asia, and FII10 Flagship. First member US$15,000 (US$17,250 with 15% VAT). Payment after committee approval. Speaking is separate from membership.",
+    followUp: "Send the approved ADFW 2026 speaker bio and complete the Individual Membership application",
+  },
+  {
+    id: "l-fii-bio",
+    date: "Dec 24, 2026",
+    eventId: "fii",
+    eventName: "FII PRIORITY Miami 2027 and FII10 Riyadh",
+    party: "FII Institute Membership Team",
+    channel: "Email",
+    category: "2027 outreach",
+    direction: "Outbound",
+    summary: "Sent approved ADFW 2026 speaker bio, book and Harvard deck links, and suggested session themes",
+    outcome: "Bio forwarded toward the Program team; awaiting feedback",
+    followUp: "Complete the Individual Membership application on membership.fii-institute.org and await Program team feedback",
+  },
 ];
 
 export const PITCH = {
@@ -1091,7 +1255,7 @@ export const SUPPORT_LINES: SupportLine[] = [
     low: 4200,
     high: 14400,
     midpoint: 9300,
-    notes: "US$350–$600/day × 3–4 days across 4–8 events; hired locally (no flights/hotels)",
+    notes: "US$350–$600/day × 3–4 days across 4–9 events; hired locally (no flights/hotels)",
   },
   {
     item: "Local Production, AV & Media Capture Partners",
@@ -1215,6 +1379,48 @@ export const CHECKLIST: ChecklistItem[] = [
     title: "Davos speaking route",
     detail: "Decide quickly whether to pursue a Davos side-event slot, and tailor the pitch for a side-event host.",
     status: "pending",
+  },
+  {
+    id: "miami-outbound",
+    group: "FII Miami",
+    eventId: "miami",
+    title: "Outbound flight",
+    detail: "Not booked. American Airlines Business nonstop YYZ–MIA on Tue Mar 30. Estimate US$369.94.",
+    status: "pending",
+  },
+  {
+    id: "miami-return",
+    group: "FII Miami",
+    eventId: "miami",
+    title: "Return flight",
+    detail: "Not booked. American Airlines Business nonstop MIA–YYZ on Fri Apr 2. Estimate US$369.93.",
+    status: "pending",
+  },
+  {
+    id: "miami-hotel",
+    group: "FII Miami",
+    eventId: "miami",
+    title: "Hotel",
+    detail: "Not booked. Placeholder: Loews Miami Beach Hotel – South Beach, 3 nights Mar 30 – Apr 2, US$1,877.58 estimate.",
+    status: "pending",
+  },
+  {
+    id: "miami-membership",
+    group: "FII Miami",
+    eventId: "miami",
+    title: "FII Institute membership and session enquiry",
+    detail:
+      "In discussion after the Dec 24, 2026 Membership Team reply. Complete the Individual Membership application on membership.fii-institute.org. Annual membership is budgeted once on FII10.",
+    status: "waiting",
+  },
+  {
+    id: "miami-bio",
+    group: "FII Miami",
+    eventId: "miami",
+    title: "Speaker bio for the Program team",
+    detail:
+      "Approved ADFW 2026 speaker bio sent Dec 24, 2026 with book and Harvard deck links. Await Program team feedback.",
+    status: "waiting",
   },
   {
     id: "milken-outbound",
@@ -1358,8 +1564,9 @@ export const CHECKLIST: ChecklistItem[] = [
     group: "FII10",
     eventId: "fii",
     title: "FII10 contact route",
-    detail: "Identify any FII member or partner Brant knows. A draft enquiry to membership is listed, not sent.",
-    status: "pending",
+    detail:
+      "In discussion after the Dec 24, 2026 Membership Team reply. Complete the Individual Membership application and await Program team feedback on the speaker bio.",
+    status: "waiting",
   },
   {
     id: "adfw-video",
@@ -1404,7 +1611,7 @@ export const CHECKLIST: ChecklistItem[] = [
 ];
 
 export const GRAPH_NODES: GraphNode[] = [
-  { id: "person:brant", kind: "person", label: "J. Brant Arseneau", role: "Owner", eventIds: ["davos", "milken", "liquidity", "superreturn", "sunvalley", "allin", "fii", "adfw", "adfw-2026"], detail: "Co-founder, Chairman and Chief Investment Officer, Mach33 Financial Group. Based in Toronto." },
+  { id: "person:brant", kind: "person", label: "J. Brant Arseneau", role: "Owner", eventIds: ["davos", "miami", "milken", "liquidity", "superreturn", "sunvalley", "allin", "fii", "adfw", "adfw-2026"], detail: "Co-founder, Chairman and Chief Investment Officer, Mach33 Financial Group. Based in Toronto." },
   { id: "person:aaron", kind: "person", label: "Aaron Burnett", role: "Co-author", eventIds: ["adfw", "adfw-2026"], detail: "Co-author of The Principles of Expansion. ADFW video pending receipt." },
   { id: "person:chamath", kind: "person", label: "Chamath Palihapitiya", role: "Warm intro", eventIds: ["liquidity", "allin"], detail: "Named as the All-In / Liquidity host. Corresponded Mar–Apr 2026 on Liquidity 2026." },
   { id: "person:kimber", kind: "person", label: "Kimber", role: "Organizer", eventIds: ["liquidity", "allin"], detail: "All-In team, Liquidity operations. Mentioned by Chamath. No direct email in the source notes." },
@@ -1431,13 +1638,15 @@ export const GRAPH_NODES: GraphNode[] = [
   { id: "org:informa", kind: "org", label: "Informa Connect", role: "Organizer", eventIds: ["superreturn"], detail: "Curates SuperReturn International." },
   { id: "org:superreturn", kind: "org", label: "SuperReturn", role: "Organizer", eventIds: ["superreturn"], detail: "SuperReturn International, Berlin." },
   { id: "org:allen", kind: "org", label: "Allen & Company", role: "Organizer", eventIds: ["sunvalley"], detail: "Invite-only Sun Valley Conference. No published website." },
-  { id: "org:fii", kind: "org", label: "FII Institute", role: "Organizer", eventIds: ["fii"], detail: "Future Investment Initiative Institute." },
+  { id: "org:fii", kind: "org", label: "FII Institute", role: "Organizer", eventIds: ["miami", "fii"], detail: "Future Investment Initiative Institute. Hosts FII PRIORITY Miami and FII10 Riyadh." },
+  { id: "person:diamandis", kind: "person", label: "Peter Diamandis", role: "FII Institute Board of Trustees", eventIds: ["miami", "fii"], detail: "FII Institute Board of Trustees. No Abundance360 node is currently on this graph." },
   { id: "org:adfw", kind: "org", label: "Abu Dhabi Finance Week", role: "Organizer", eventIds: ["adfw", "adfw-2026"], detail: "ADFW speaker programme." },
   { id: "org:hub71", kind: "org", label: "Hub71", role: "Programme partner", eventIds: ["adfw-2026"], detail: "Growth Stage with Hub71, Dec 8, 2026." },
   { id: "org:air-canada", kind: "org", label: "Air Canada", role: "Airline", eventIds: ["davos", "milken"], detail: "Davos outbound AC 880 booked. Milken May 1 options searched." },
   { id: "org:etihad", kind: "org", label: "Etihad Airways", role: "Airline", eventIds: ["adfw", "adfw-2026"], detail: "ADFW 2026 flights used as the 2027 budget basis." },
   { id: "org:publicislive", kind: "org", label: "PublicisLive", role: "Housing agency", eventIds: ["davos"], detail: "WEF's booking agency for Davos hotel rooms." },
   { id: "place:davos", kind: "place", label: "Davos, Switzerland", role: "City", eventIds: ["davos"], detail: "Kongresszentrum Davos, Talstrasse 49A." },
+  { id: "place:miami", kind: "place", label: "Miami Beach", role: "City", eventIds: ["miami"], detail: "Faena Hotel & Forum, Miami Beach, FL." },
   { id: "place:beverly", kind: "place", label: "Beverly Hills, CA", role: "City", eventIds: ["milken"], detail: "The Beverly Hilton and Waldorf Astoria Beverly Hills. Stay: Cameo Beverly Hills, LXR Hotels & Resorts." },
   { id: "place:yountville", kind: "place", label: "Yountville, Napa Valley", role: "City", eventIds: ["liquidity"], detail: "Liquidity Summit location." },
   { id: "place:berlin", kind: "place", label: "Berlin, Germany", role: "City", eventIds: ["superreturn"], detail: "SuperReturn International." },
@@ -1446,6 +1655,7 @@ export const GRAPH_NODES: GraphNode[] = [
   { id: "place:riyadh", kind: "place", label: "Riyadh, Saudi Arabia", role: "City", eventIds: ["fii"], detail: "FII10." },
   { id: "place:abudhabi", kind: "place", label: "Abu Dhabi, UAE", role: "City", eventIds: ["adfw", "adfw-2026"], detail: "Al Maryah Island." },
   { id: "event:davos", kind: "event", label: "WEF Annual Meeting, Davos", role: "Conference", eventIds: ["davos"], detail: "Jan 18–22, 2027." },
+  { id: "event:miami", kind: "event", label: "FII PRIORITY Miami 2027", role: "Conference", eventIds: ["miami"], detail: "Mar 31 – Apr 2, 2027. Travel starts Mar 30." },
   { id: "event:milken", kind: "event", label: "Milken Institute Global Conference", role: "Conference", eventIds: ["milken"], detail: "May 2–5, 2027." },
   { id: "event:liquidity", kind: "event", label: "All-In Liquidity Summit", role: "Conference", eventIds: ["liquidity"], detail: "May 23–26, 2027. Easy speaking target." },
   { id: "event:superreturn", kind: "event", label: "SuperReturn International", role: "Conference", eventIds: ["superreturn"], detail: "Jun 7–11, 2027." },
@@ -1470,6 +1680,7 @@ export const GRAPH_EDGES: GraphEdge[] = [
   { type: "hosts", from: "org:superreturn", to: "event:superreturn", status: "confirmed", note: "" },
   { type: "hosts", from: "org:informa", to: "event:superreturn", status: "confirmed", note: "" },
   { type: "hosts", from: "org:allen", to: "event:sunvalley", status: "confirmed", note: "" },
+  { type: "hosts", from: "org:fii", to: "event:miami", status: "confirmed", note: "5th edition" },
   { type: "hosts", from: "org:fii", to: "event:fii", status: "confirmed", note: "" },
   { type: "hosts", from: "org:adfw", to: "event:adfw", status: "confirmed", note: "" },
   { type: "hosts", from: "org:adfw", to: "event:adfw-2026", status: "confirmed", note: "" },
@@ -1482,6 +1693,7 @@ export const GRAPH_EDGES: GraphEdge[] = [
   { type: "contact", from: "person:julia", to: "event:adfw-2026", status: "confirmed", note: "Growth Stage" },
   { type: "contact", from: "person:edward", to: "event:adfw-2026", status: "confirmed", note: "Sustainable Finance Forum" },
   { type: "attends", from: "person:brant", to: "event:davos", status: "unknown", note: "Role unknown" },
+  { type: "attends", from: "person:brant", to: "event:miami", status: "proposed", note: "In discussion" },
   { type: "attends", from: "person:brant", to: "event:milken", status: "unknown", note: "Role unknown" },
   { type: "attends", from: "person:brant", to: "event:liquidity", status: "proposed", note: "Applied; not yet accepted" },
   { type: "attends", from: "person:brant", to: "event:superreturn", status: "proposed", note: "Role unknown" },
@@ -1491,7 +1703,11 @@ export const GRAPH_EDGES: GraphEdge[] = [
   { type: "attends", from: "person:brant", to: "event:adfw", status: "proposed", note: "Returning speaker route" },
   { type: "speaks_at", from: "person:brant", to: "event:adfw-2026", status: "confirmed", note: "Two panels" },
   { type: "located_at", from: "event:davos", to: "place:davos", status: "confirmed", note: "" },
+  { type: "located_at", from: "event:miami", to: "place:miami", status: "confirmed", note: "" },
   { type: "located_at", from: "event:milken", to: "place:beverly", status: "confirmed", note: "" },
+  { type: "shared_membership", from: "event:miami", to: "event:fii", status: "confirmed", note: "FII Institute annual membership budgeted once on FII10" },
+  { type: "precursor_to", from: "event:miami", to: "event:fii", status: "confirmed", note: "Miami PRIORITY precedes FII10 Riyadh" },
+  { type: "board", from: "person:diamandis", to: "org:fii", status: "confirmed", note: "Board of Trustees" },
   { type: "located_at", from: "event:liquidity", to: "place:yountville", status: "confirmed", note: "" },
   { type: "located_at", from: "event:superreturn", to: "place:berlin", status: "confirmed", note: "" },
   { type: "located_at", from: "event:sunvalley", to: "place:sunvalley", status: "confirmed", note: "" },
@@ -1531,8 +1747,10 @@ export function money(value: number): string {
   return `US$${value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-export const OUTREACH_STATUSES: Array<"Not started" | "In progress" | "Waiting" | "Confirmed"> = [
+export const OUTREACH_STATUSES: Array<"Not started" | "Outreach sent" | "In discussion" | "In progress" | "Waiting" | "Confirmed"> = [
   "Not started",
+  "Outreach sent",
+  "In discussion",
   "In progress",
   "Waiting",
   "Confirmed",

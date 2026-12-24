@@ -11,9 +11,9 @@ export function SummaryView() {
         <div className="hero-copy">
           <p className="kicker">{SITE.prepared}</p>
           <h1>2027 Global Speaking & Events</h1>
-          <p className="lede">Eight events, from Davos in January through Abu Dhabi Finance Week in December.</p>
+          <p className="lede">Nine events, from Davos in January through Abu Dhabi Finance Week in December.</p>
           <p className="prose">
-            A working book for J. Brant Arseneau: dates, travel, budget, and speaking routes. None of the eight events
+            A working book for J. Brant Arseneau: dates, travel, budget, and speaking routes. None of the nine events
             publishes an open 2027 call for speakers. Liquidity Summit, All-In Summit, and ADFW are rated Easy. Aaron’s
             ADFW video is still pending receipt.
           </p>

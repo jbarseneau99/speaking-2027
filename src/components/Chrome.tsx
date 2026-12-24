@@ -98,7 +98,7 @@ export function Chrome() {
             <span className="brand-kicker">2027 Global Speaking & Events</span>
           </span>
         </a>
-        <p className="brand-dates">Jan – Dec 2027 · 8 events</p>
+        <p className="brand-dates">Jan – Dec 2027 · 9 events</p>
       </div>
       <div className="tab-bar">
         <button

@@ -55,7 +55,7 @@ export function TimelineView() {
         <p className="kicker">January – December 2027</p>
         <h1>Year timeline</h1>
         <p>
-          All eight events plotted across 2027. Travel windows sit with the event. July and August are marked as Summer
+          All nine events plotted across 2027. Travel windows sit with the event. July and August are marked as Summer
           Break. Sun Valley and ADFW stay as month-wide bands because their dates are unconfirmed. Sun Valley is optional.
         </p>
       </header>

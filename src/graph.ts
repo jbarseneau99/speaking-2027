@@ -2,9 +2,9 @@ import { ADFW_2026, CONTACTS, EVENTS, LEDGER, PITCH } from "./data";
 import type { EventId } from "./types";
 
 export const GRAPH_SCHEMA_VERSION = 1;
-export const LATEST_GRAPH_VERSION = 4;
+export const LATEST_GRAPH_VERSION = 6;
 
-export type OppNodeKind = "person" | "org" | "event" | "opportunity";
+export type OppNodeKind = "person" | "org" | "event" | "place" | "opportunity";
 export type OppEdgeType = "relationship" | "communication" | "interest" | "investment" | "event";
 export type OppViewMode = "list" | "graph";
 
@@ -84,6 +84,22 @@ export const GRAPH_VERSIONS: GraphVersionRecord[] = [
     summary:
       "Milken hotel booked at Cameo Beverly Hills, LXR Hotels & Resorts, May 1–6, 2027. Waldorf Astoria Beverly Hills is booked out by Milken Institute.",
   },
+  {
+    version: 5,
+    id: "v5",
+    timestamp: "2026-12-24T08:00:00-05:00",
+    timestampEt: "Dec 24, 2026, 8:00 AM ET",
+    summary:
+      "FII PRIORITY Miami 2027 added in Miami Beach. Membership and session enquiry sent Dec 24, 2026 to FII Institute covering Miami and Riyadh.",
+  },
+  {
+    version: 6,
+    id: "v6",
+    timestamp: "2026-12-24T12:00:00-05:00",
+    timestampEt: "Dec 24, 2026, 12:00 PM ET",
+    summary:
+      "FII Institute Membership Team replied Dec 24, 2026. Miami and FII10 moved to In discussion after the speaker bio was sent.",
+  },
 ];
 
 const V1 = {
@@ -110,6 +126,18 @@ const V4 = {
   effectiveDate: "2026-12-23",
   recordedAt: "2026-12-23T18:00:00-05:00",
 };
+const V5 = {
+  introducedInVersion: 5,
+  updatedInVersion: 5,
+  effectiveDate: "2026-12-24",
+  recordedAt: "2026-12-24T08:00:00-05:00",
+};
+const V6 = {
+  introducedInVersion: 6,
+  updatedInVersion: 6,
+  effectiveDate: "2026-12-24",
+  recordedAt: "2026-12-24T12:00:00-05:00",
+};
 
 function node(
   partial: Omit<OppNode, "introducedInVersion" | "updatedInVersion" | "effectiveDate" | "recordedAt">,
@@ -131,7 +159,14 @@ function edge(
   };
 }
 
-const EVENT_IDS = EVENTS.map((event) => event.id);
+const BASELINE_EVENTS = EVENTS.filter((event) => event.id !== "miami");
+const EVENT_IDS = BASELINE_EVENTS.map((event) => event.id);
+const GRAPH_V2_CONTACTS = CONTACTS.filter(
+  (contact) => !["c-chamath", "c-michaela", "c-fii-miami-mem"].includes(contact.id),
+);
+const GRAPH_V2_LEDGER = LEDGER.filter(
+  (entry) => !["l-fii-outreach", "l-fii-reply", "l-fii-bio"].includes(entry.id),
+);
 
 export const OPP_NODES: OppNode[] = [
   node(
@@ -366,7 +401,7 @@ export const OPP_NODES: OppNode[] = [
     },
     V1,
   ),
-  ...EVENTS.map((event) =>
+  ...BASELINE_EVENTS.map((event) =>
     node(
       {
         id: `event:${event.id}`,
@@ -489,7 +524,7 @@ export const OPP_NODES: OppNode[] = [
     },
     V2,
   ),
-  ...CONTACTS.filter((contact) => !["c-chamath", "c-michaela"].includes(contact.id)).map((contact) =>
+  ...GRAPH_V2_CONTACTS.map((contact) =>
     node(
       {
         id: `person:${contact.id}`,
@@ -697,6 +732,89 @@ export const OPP_NODES: OppNode[] = [
     },
     V1,
   ),
+  node(
+    {
+      id: "event:miami",
+      kind: "event",
+      label: "FII PRIORITY Miami 2027",
+      role: "2027 event",
+      summary:
+        "Mar 31 – Apr 2, 2027. Miami Beach. Faena Hotel & Forum. Theme: The New Era: Power Shift. FII Institute, 5th edition.",
+      eventIds: ["miami"],
+    },
+    V5,
+  ),
+  node(
+    {
+      id: "place:miami-beach",
+      kind: "place",
+      label: "Miami Beach",
+      role: "City",
+      summary: "Faena Hotel & Forum, Miami Beach, FL. Host city for FII PRIORITY Miami 2027.",
+      eventIds: ["miami"],
+    },
+    V5,
+  ),
+  node(
+    {
+      id: "person:peter-diamandis",
+      kind: "person",
+      label: "Peter Diamandis",
+      role: "FII Institute Board of Trustees",
+      summary:
+        "Peter Diamandis sits on the FII Institute Board of Trustees. No Abundance360 node is currently on this graph; the public tie recorded here is the FII Institute board role.",
+      eventIds: ["miami", "fii"],
+    },
+    V5,
+  ),
+  node(
+    {
+      id: "org:mubadala",
+      kind: "org",
+      label: "Mubadala",
+      role: "Gulf network",
+      summary:
+        "Abu Dhabi sovereign investor. Named here as a Gulf capital bridge alongside Hub71 for FII Institute events, including FII PRIORITY Miami and FII10 Riyadh.",
+      eventIds: ["miami", "fii", "adfw", "adfw-2026"],
+    },
+    V5,
+  ),
+  node(
+    {
+      id: "org:loews-miami",
+      kind: "org",
+      label: "Loews Miami Beach Hotel",
+      role: "Hotel",
+      summary:
+        "South Beach placeholder for the Miami stay. 3 nights Mar 30 – Apr 2, 2027. US$1,877.58 estimate. Not booked.",
+      eventIds: ["miami"],
+    },
+    V5,
+  ),
+  node(
+    {
+      id: "person:c-fii-miami-mem",
+      kind: "org",
+      label: "FII Institute Membership",
+      role: "FII Institute — Membership Community",
+      summary:
+        "Membership and session enquiry sent Dec 24, 2026 covering Miami and Riyadh. Official registration is via FII Institute annual membership.",
+      eventIds: ["miami"],
+    },
+    V5,
+  ),
+  node(
+    {
+      id: "opp:miami",
+      kind: "opportunity",
+      label: "FII PRIORITY Miami 2027 Speaking Slot",
+      role: "Outreach sent",
+      summary:
+        "Membership and session enquiry sent Dec 24, 2026 to FII Institute covering both Miami and Riyadh; awaiting reply. No public speaker application.",
+      eventIds: ["miami"],
+    },
+    V5,
+  ),
 ];
 
 const HOST_EDGES: OppEdge[] = [
@@ -713,7 +831,7 @@ const HOST_EDGES: OppEdge[] = [
   edge({ id: "e-hub71-2026", type: "event", from: "org:hub71", to: "event:adfw-2026", label: "partnered on Growth Stage", summary: "Growth Stage with Hub71, Dec 8, 2026." }, V1),
 ];
 
-const ATTEND_EDGES: OppEdge[] = EVENTS.map((event) =>
+const ATTEND_EDGES: OppEdge[] = BASELINE_EVENTS.map((event) =>
   edge(
     {
       id: `e-brant-${event.id}`,
@@ -1072,7 +1190,7 @@ export const OPP_EDGES: OppEdge[] = [
     },
     V2,
   ),
-  ...CONTACTS.filter((contact) => !["c-chamath", "c-michaela"].includes(contact.id)).map((contact) =>
+  ...GRAPH_V2_CONTACTS.map((contact) =>
     edge(
       {
         id: `e-contact-${contact.id}`,
@@ -1085,7 +1203,7 @@ export const OPP_EDGES: OppEdge[] = [
       V2,
     ),
   ),
-  ...LEDGER.map((entry) =>
+  ...GRAPH_V2_LEDGER.map((entry) =>
     edge(
       {
         id: `e-ledger-${entry.id}`,
@@ -1362,12 +1480,280 @@ export const OPP_EDGES: OppEdge[] = [
     },
     V4,
   ),
+  edge(
+    {
+      id: "e-fii-miami",
+      type: "event",
+      from: "org:fii",
+      to: "event:miami",
+      label: "hosts",
+      summary: "FII Institute hosts FII PRIORITY Miami 2027, 5th edition, Mar 31 – Apr 2.",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-miami-place",
+      type: "event",
+      from: "event:miami",
+      to: "place:miami-beach",
+      label: "located_at",
+      summary: "FII PRIORITY Miami 2027 is located at Faena Hotel & Forum, Miami Beach.",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-miami-fii-membership",
+      type: "event",
+      from: "event:miami",
+      to: "event:fii",
+      label: "shared_membership",
+      summary:
+        "FII Institute annual membership is shared with FII10 Riyadh and budgeted once on FII10 (US$17,250.00).",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-fii-miami-membership",
+      type: "event",
+      from: "event:fii",
+      to: "event:miami",
+      label: "shared_membership",
+      summary:
+        "FII10 Riyadh shares the FII Institute annual membership with FII PRIORITY Miami 2027.",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-miami-precursor-fii",
+      type: "event",
+      from: "event:miami",
+      to: "event:fii",
+      label: "precursor_to",
+      summary: "FII PRIORITY Miami (Mar 31 – Apr 2, 2027) precedes FII10 Riyadh (Oct 25–28, 2027).",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-brant-miami",
+      type: "event",
+      from: "person:brant",
+      to: "event:miami",
+      label: "is tracking",
+      summary: "Mar 31 – Apr 2, 2027. Membership and session enquiry sent Dec 24, 2026; awaiting reply.",
+      date: "Mar 31 – Apr 2, 2027",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-diamandis-fii",
+      type: "relationship",
+      from: "person:peter-diamandis",
+      to: "org:fii",
+      label: "Board of Trustees",
+      summary: "Peter Diamandis is on the FII Institute Board of Trustees.",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-diamandis-miami",
+      type: "event",
+      from: "person:peter-diamandis",
+      to: "event:miami",
+      label: "FII Institute trustee for",
+      summary: "Board of Trustees tie from FII Institute to FII PRIORITY Miami 2027.",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-hub71-miami",
+      type: "relationship",
+      from: "org:hub71",
+      to: "event:miami",
+      label: "possible Gulf / deep-tech bridge for",
+      summary:
+        "Hub71 is already on the graph from the ADFW 2026 Growth Stage. Miami is the FII PRIORITY Americas summit on the same FII Institute membership path.",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-mubadala-miami",
+      type: "relationship",
+      from: "org:mubadala",
+      to: "event:miami",
+      label: "possible Gulf capital bridge for",
+      summary: "Mubadala is recorded as a Gulf sovereign-capital bridge for FII PRIORITY Miami 2027.",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-mubadala-fii",
+      type: "relationship",
+      from: "org:mubadala",
+      to: "event:fii",
+      label: "possible Gulf capital bridge for",
+      summary: "Mubadala is recorded as a Gulf sovereign-capital bridge for FII10 Riyadh.",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-hub71-mubadala",
+      type: "relationship",
+      from: "org:hub71",
+      to: "org:mubadala",
+      label: "Abu Dhabi ecosystem neighbour of",
+      summary: "Hub71 and Mubadala sit in the Abu Dhabi capital and startup network already used as a Gulf intro route.",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-miami-loews",
+      type: "event",
+      from: "event:miami",
+      to: "org:loews-miami",
+      label: "uses budget hotel placeholder",
+      summary: "Loews Miami Beach Hotel – South Beach, 3 nights Mar 30 – Apr 2, 2027. Estimate; unbooked.",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-contact-c-fii-miami-mem",
+      type: "relationship",
+      from: "person:c-fii-miami-mem",
+      to: "event:miami",
+      label: "Sponsorship / Membership",
+      summary: "FII Institute Membership Community. Enquiry sent Dec 24, 2026; awaiting reply.",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-ledger-l-fii-outreach-miami",
+      type: "communication",
+      from: "person:brant",
+      to: "event:miami",
+      label: "Membership and session enquiry sent to FII Institute covering Miami and Riyadh",
+      summary: "FII Institute. Awaiting reply. Follow-up: Wait for FII Institute's reply on membership and a possible session.",
+      date: "Dec 24, 2026",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-ledger-l-fii-outreach-fii",
+      type: "communication",
+      from: "person:brant",
+      to: "event:fii",
+      label: "Membership and session enquiry sent to FII Institute covering Miami and Riyadh",
+      summary: "FII Institute. Awaiting reply. Follow-up: Wait for FII Institute's reply on membership and a possible session.",
+      date: "Dec 24, 2026",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-brant-opp-miami",
+      type: "interest",
+      from: "person:brant",
+      to: "opp:miami",
+      label: "pursues",
+      summary: "FII PRIORITY Miami speaking slot. Outreach sent Dec 24, 2026; awaiting reply.",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-opp-miami-event",
+      type: "event",
+      from: "opp:miami",
+      to: "event:miami",
+      label: "hosted at",
+      summary: "FII PRIORITY Miami 2027, Mar 31 – Apr 2, 2027.",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-interest-miami",
+      type: "interest",
+      from: "person:brant",
+      to: "event:miami",
+      label: "speaking target",
+      summary: EVENTS.find((event) => event.id === "miami")?.speaking.pitchAngle ?? "",
+    },
+    V5,
+  ),
+  edge(
+    {
+      id: "e-ledger-l-fii-reply-miami",
+      type: "communication",
+      from: "org:fii",
+      to: "event:miami",
+      label: "Membership Team replied on calendar-year coverage and speaking",
+      summary:
+        "One calendar-year membership covers FII PRIORITY Miami, PRIORITY Europe, PRIORITY Asia, and FII10 Flagship. Speaking is separate from membership; speaker bio invited for the Program team.",
+      date: "Dec 24, 2026",
+    },
+    V6,
+  ),
+  edge(
+    {
+      id: "e-ledger-l-fii-reply-fii",
+      type: "communication",
+      from: "org:fii",
+      to: "event:fii",
+      label: "Membership Team replied on calendar-year coverage and speaking",
+      summary:
+        "FII10 Flagship access is limited to Officials, active Members, Strategic Partners, and Speakers. First member US$15,000 (US$17,250 with 15% VAT). Payment after committee approval.",
+      date: "Dec 24, 2026",
+    },
+    V6,
+  ),
+  edge(
+    {
+      id: "e-ledger-l-fii-bio-miami",
+      type: "communication",
+      from: "person:brant",
+      to: "event:miami",
+      label: "sent approved ADFW 2026 speaker bio and session themes",
+      summary:
+        "Book and Harvard deck links included. Suggested themes: sovereign/patient capital for deep tech, AI compute and energy/space infrastructure, and first-principles hard-tech risk.",
+      date: "Dec 24, 2026",
+    },
+    V6,
+  ),
+  edge(
+    {
+      id: "e-ledger-l-fii-bio-fii",
+      type: "communication",
+      from: "person:brant",
+      to: "event:fii",
+      label: "sent approved ADFW 2026 speaker bio and session themes",
+      summary:
+        "Book and Harvard deck links included. Suggested themes: sovereign/patient capital for deep tech, AI compute and energy/space infrastructure, and first-principles hard-tech risk.",
+      date: "Dec 24, 2026",
+    },
+    V6,
+  ),
 ];
 
 export const NODE_KIND_LABEL: Record<OppNodeKind, string> = {
   person: "People",
   org: "Companies",
   event: "Events",
+  place: "Places",
   opportunity: "Opportunities",
 };
 
@@ -1455,21 +1841,256 @@ const EDGE_UPDATES_BY_VERSION: Record<
   },
 };
 
+function latestVersionedUpdate<T>(table: Record<number, T>, graphVersion: number): T | undefined {
+  let chosen: T | undefined;
+  let chosenVersion = 0;
+  for (const [key, value] of Object.entries(table)) {
+    const version = Number(key);
+    if (version <= graphVersion && version >= chosenVersion) {
+      chosen = value;
+      chosenVersion = version;
+    }
+  }
+  return chosen;
+}
+
+const FII_OPP_BY_VERSION: Record<number, { role: string; summary: string; updatedInVersion: number; recordedAt: string }> = {
+  5: {
+    role: "Outreach sent",
+    summary:
+      "Membership and session enquiry sent Dec 24, 2026 to FII Institute covering both Miami and Riyadh; awaiting reply.",
+    updatedInVersion: 5,
+    recordedAt: "2026-12-24T08:00:00-05:00",
+  },
+  6: {
+    role: "In discussion",
+    summary:
+      "Membership Team replied Dec 24, 2026. Speaking is separate from membership. Speaker bio sent; Individual Membership application queued. Await Program team feedback.",
+    updatedInVersion: 6,
+    recordedAt: "2026-12-24T12:00:00-05:00",
+  },
+};
+
+const MIAMI_OPP_BY_VERSION: Record<number, { role: string; summary: string; updatedInVersion: number; recordedAt: string }> = {
+  6: {
+    role: "In discussion",
+    summary:
+      "Membership Team replied Dec 24, 2026. One calendar-year membership covers Miami, PRIORITY Europe, PRIORITY Asia, and FII10. Speaker bio sent; application queued.",
+    updatedInVersion: 6,
+    recordedAt: "2026-12-24T12:00:00-05:00",
+  },
+};
+
+const MIAMI_EVENT_BY_VERSION: Record<number, { summary: string; updatedInVersion: number; recordedAt: string }> = {
+  6: {
+    summary:
+      "Mar 31 – Apr 2, 2027. Miami Beach. Faena Hotel & Forum. Theme: The New Era: Power Shift. In discussion after the Dec 24, 2026 Membership Team reply.",
+    updatedInVersion: 6,
+    recordedAt: "2026-12-24T12:00:00-05:00",
+  },
+};
+
+const FII_EVENT_BY_VERSION: Record<number, { summary: string; updatedInVersion: number; recordedAt: string }> = {
+  6: {
+    summary:
+      "Oct 25–28, 2027. Riyadh. In discussion after the Dec 24, 2026 Membership Team reply. Flagship access is limited to Officials, active Members, Strategic Partners, and Speakers.",
+    updatedInVersion: 6,
+    recordedAt: "2026-12-24T12:00:00-05:00",
+  },
+};
+
+const FII_ORG_BY_VERSION: Record<
+  number,
+  { summary: string; eventIds: EventId[]; updatedInVersion: number; recordedAt: string }
+> = {
+  5: {
+    summary: "FII Institute. Hosts FII PRIORITY Miami (Mar 31 – Apr 2, 2027) and FII10 in Riyadh (Oct 25–28, 2027).",
+    eventIds: ["miami", "fii"],
+    updatedInVersion: 5,
+    recordedAt: "2026-12-24T08:00:00-05:00",
+  },
+};
+
+const BRANT_BY_VERSION: Record<number, { eventIds: EventId[]; updatedInVersion: number; recordedAt: string }> = {
+  5: {
+    eventIds: [...EVENT_IDS, "miami", "adfw-2026"],
+    updatedInVersion: 5,
+    recordedAt: "2026-12-24T08:00:00-05:00",
+  },
+};
+
+const HUB71_BY_VERSION: Record<number, { eventIds: EventId[]; summary: string; updatedInVersion: number; recordedAt: string }> = {
+  5: {
+    eventIds: ["adfw-2026", "miami", "fii"],
+    summary:
+      "Growth Stage with Hub71 at ADFW 2026, Dec 8. Also a Gulf / deep-tech bridge for FII PRIORITY Miami and FII10.",
+    updatedInVersion: 5,
+    recordedAt: "2026-12-24T08:00:00-05:00",
+  },
+};
+
+const FII_MEM_CONTACT_HISTORY: Record<number, { summary: string; updatedInVersion: number; recordedAt: string }> = {
+  2: {
+    summary: "No prior correspondence. Attendance is primarily through FII Institute Membership Community.",
+    updatedInVersion: 2,
+    recordedAt: "2026-12-20T18:00:00-05:00",
+  },
+  5: {
+    summary:
+      "Membership and session enquiry sent Dec 24, 2026 covering Miami and Riyadh. Attendance is primarily through FII Institute Membership Community. Same annual membership covers FII PRIORITY Miami 2027.",
+    updatedInVersion: 5,
+    recordedAt: "2026-12-24T08:00:00-05:00",
+  },
+  6: {
+    summary:
+      "In discussion after the Dec 24, 2026 Membership Team reply. One calendar-year membership covers Miami, PRIORITY Europe, PRIORITY Asia, and FII10. Speaking is separate from membership.",
+    updatedInVersion: 6,
+    recordedAt: "2026-12-24T12:00:00-05:00",
+  },
+};
+
+const FII_MIAMI_MEM_BY_VERSION: Record<number, { summary: string; updatedInVersion: number; recordedAt: string }> = {
+  6: {
+    summary:
+      "In discussion. Individual Membership application on membership.fii-institute.org is queued to finish. Speaking is separate from membership.",
+    updatedInVersion: 6,
+    recordedAt: "2026-12-24T12:00:00-05:00",
+  },
+};
+
 function materializeNode(item: OppNode, graphVersion: number): OppNode {
   if (item.id === "opp:milken") {
-    const update = MILKEN_OPP_BY_VERSION[graphVersion] ?? MILKEN_OPP_BY_VERSION[LATEST_GRAPH_VERSION];
-    return { ...item, ...update };
+    const update = latestVersionedUpdate(MILKEN_OPP_BY_VERSION, graphVersion);
+    return update ? { ...item, ...update } : item;
   }
   if (item.id === "org:waldorf-bh" && graphVersion >= 4) {
     return { ...item, ...WALDORF_BH_BY_VERSION[4] };
+  }
+  if (item.id === "opp:fii") {
+    const update = latestVersionedUpdate(FII_OPP_BY_VERSION, graphVersion);
+    if (update) return { ...item, ...update };
+  }
+  if (item.id === "opp:miami") {
+    const update = latestVersionedUpdate(MIAMI_OPP_BY_VERSION, graphVersion);
+    if (update) return { ...item, ...update };
+  }
+  if (item.id === "event:miami") {
+    const update = latestVersionedUpdate(MIAMI_EVENT_BY_VERSION, graphVersion);
+    if (update) return { ...item, ...update };
+  }
+  if (item.id === "event:fii") {
+    const update = latestVersionedUpdate(FII_EVENT_BY_VERSION, graphVersion);
+    if (update) return { ...item, ...update };
+  }
+  if (item.id === "org:fii") {
+    const update = latestVersionedUpdate(FII_ORG_BY_VERSION, graphVersion);
+    if (update) return { ...item, ...update };
+  }
+  if (item.id === "person:brant") {
+    const update = latestVersionedUpdate(BRANT_BY_VERSION, graphVersion);
+    if (update) return { ...item, ...update };
+  }
+  if (item.id === "org:hub71") {
+    const update = latestVersionedUpdate(HUB71_BY_VERSION, graphVersion);
+    if (update) return { ...item, ...update };
+  }
+  if (item.id === "person:c-fii-mem") {
+    const update = latestVersionedUpdate(FII_MEM_CONTACT_HISTORY, graphVersion);
+    if (update) return { ...item, ...update };
+  }
+  if (item.id === "person:c-fii-miami-mem") {
+    const update = latestVersionedUpdate(FII_MIAMI_MEM_BY_VERSION, graphVersion);
+    if (update) return { ...item, ...update };
   }
   return { ...item, updatedInVersion: Math.min(item.updatedInVersion, graphVersion) };
 }
 
 function materializeEdge(item: OppEdge, graphVersion: number): OppEdge {
-  const update = EDGE_UPDATES_BY_VERSION[graphVersion]?.[item.id];
-  if (!update) return item;
-  return { ...item, ...update };
+  let chosen: { label: string; summary: string; updatedInVersion: number; recordedAt: string } | undefined;
+  let chosenVersion = 0;
+  for (const [key, updates] of Object.entries(EDGE_UPDATES_BY_VERSION)) {
+    const version = Number(key);
+    const update = updates[item.id];
+    if (update && version <= graphVersion && version >= chosenVersion) {
+      chosen = update;
+      chosenVersion = version;
+    }
+  }
+  if (item.id === "e-brant-fii" && graphVersion < 6) {
+    return {
+      ...item,
+      summary:
+        "Oct 25–28, 2027. Role at the event: Invitation/curation primarily through FII Institute Membership Community or strategic partners; no public speaker form.",
+    };
+  }
+  if (item.id === "e-brant-opp-fii" && graphVersion >= 6) {
+    return {
+      ...item,
+      summary: "FII10 speaking slot. In discussion after the Dec 24, 2026 Membership Team reply and speaker bio.",
+      updatedInVersion: 6,
+      recordedAt: "2026-12-24T12:00:00-05:00",
+    };
+  }
+  if (item.id === "e-brant-opp-fii" && graphVersion >= 5) {
+    return {
+      ...item,
+      summary: "FII10 speaking slot. Outreach sent Dec 24, 2026; awaiting reply.",
+      updatedInVersion: 5,
+      recordedAt: "2026-12-24T08:00:00-05:00",
+    };
+  }
+  if (item.id === "e-contact-c-fii-mem" && graphVersion >= 6) {
+    return {
+      ...item,
+      summary:
+        "FII Institute — Membership Community. In discussion after the Dec 24, 2026 reply covering Miami and Riyadh.",
+      updatedInVersion: 6,
+      recordedAt: "2026-12-24T12:00:00-05:00",
+    };
+  }
+  if (item.id === "e-contact-c-fii-mem" && graphVersion >= 5) {
+    return {
+      ...item,
+      summary:
+        "FII Institute — Membership Community. Membership and session enquiry sent Dec 24, 2026 covering Miami and Riyadh.",
+      updatedInVersion: 5,
+      recordedAt: "2026-12-24T08:00:00-05:00",
+    };
+  }
+  if (graphVersion >= 6 && item.id === "e-brant-miami") {
+    return {
+      ...item,
+      summary: "Mar 31 – Apr 2, 2027. In discussion after the Dec 24, 2026 Membership Team reply.",
+      updatedInVersion: 6,
+      recordedAt: "2026-12-24T12:00:00-05:00",
+    };
+  }
+  if (graphVersion >= 6 && item.id === "e-brant-opp-miami") {
+    return {
+      ...item,
+      summary: "FII PRIORITY Miami speaking slot. In discussion; speaker bio sent Dec 24, 2026.",
+      updatedInVersion: 6,
+      recordedAt: "2026-12-24T12:00:00-05:00",
+    };
+  }
+  if (graphVersion >= 6 && item.id === "e-contact-c-fii-miami-mem") {
+    return {
+      ...item,
+      summary: "FII Institute Membership Community. In discussion; Individual Membership application queued.",
+      updatedInVersion: 6,
+      recordedAt: "2026-12-24T12:00:00-05:00",
+    };
+  }
+  if (graphVersion >= 6 && (item.id === "e-ledger-l-fii-outreach-miami" || item.id === "e-ledger-l-fii-outreach-fii")) {
+    return {
+      ...item,
+      summary: "FII Institute Membership Team. Reply received the same day.",
+      updatedInVersion: 6,
+      recordedAt: "2026-12-24T12:00:00-05:00",
+    };
+  }
+  if (!chosen) return item;
+  return { ...item, ...chosen };
 }
 
 export function graphAtVersion(version: number): GraphSnapshot {

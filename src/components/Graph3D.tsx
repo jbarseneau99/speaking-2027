@@ -7,6 +7,7 @@ const NODE_COLOR: Record<OppNodeKind, number> = {
   person: 0xc6a36a,
   org: 0xd4785a,
   event: 0x7dba8a,
+  place: 0x8aa0b8,
   opportunity: 0x8eb4e0,
 };
 
@@ -126,7 +127,9 @@ export function Graph3D({ nodes, edges, selectedId, highlightIds, onSelect, rese
             ? new THREE.BoxGeometry(1.7, 1.7, 1.7)
             : node.kind === "opportunity"
               ? new THREE.TetrahedronGeometry(1.45)
-              : new THREE.OctahedronGeometry(1.35);
+              : node.kind === "place"
+                ? new THREE.CylinderGeometry(1.05, 1.05, 1.7, 18)
+                : new THREE.OctahedronGeometry(1.35);
       const material = new THREE.MeshStandardMaterial({
         color: NODE_COLOR[node.kind],
         emissive: highlightIds.has(node.id) ? 0x5a3d16 : 0x000000,
