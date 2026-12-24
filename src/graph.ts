@@ -2,7 +2,7 @@ import { ADFW_2026, CONTACTS, EVENTS, LEDGER, PITCH } from "./data";
 import type { EventId } from "./types";
 
 export const GRAPH_SCHEMA_VERSION = 1;
-export const LATEST_GRAPH_VERSION = 6;
+export const LATEST_GRAPH_VERSION = 7;
 
 export type OppNodeKind = "person" | "org" | "event" | "place" | "opportunity";
 export type OppEdgeType = "relationship" | "communication" | "interest" | "investment" | "event";
@@ -100,6 +100,14 @@ export const GRAPH_VERSIONS: GraphVersionRecord[] = [
     summary:
       "FII Institute Membership Team replied Dec 24, 2026. Miami and FII10 moved to In discussion after the speaker bio was sent.",
   },
+  {
+    version: 7,
+    id: "v7",
+    timestamp: "2026-12-24T18:00:00-05:00",
+    timestampEt: "Dec 24, 2026, 6:00 PM ET",
+    summary:
+      "Milken outbound booked: Air Canada AC 787, Sat May 1, 2027, Toronto Pearson to Los Angeles. Business Class Standard. Return not booked.",
+  },
 ];
 
 const V1 = {
@@ -137,6 +145,12 @@ const V6 = {
   updatedInVersion: 6,
   effectiveDate: "2026-12-24",
   recordedAt: "2026-12-24T12:00:00-05:00",
+};
+const V7 = {
+  introducedInVersion: 7,
+  updatedInVersion: 7,
+  effectiveDate: "2026-12-24",
+  recordedAt: "2026-12-24T18:00:00-05:00",
 };
 
 function node(
@@ -1747,6 +1761,18 @@ export const OPP_EDGES: OppEdge[] = [
     },
     V6,
   ),
+  edge(
+    {
+      id: "e-ac-milken",
+      type: "event",
+      from: "org:air-canada",
+      to: "event:milken",
+      label: "operates outbound flight for",
+      summary: "AC 787 Toronto to Los Angeles, Sat May 1, 2027. Business Class Standard. Return not booked.",
+      date: "May 1, 2027",
+    },
+    V7,
+  ),
 ];
 
 export const NODE_KIND_LABEL: Record<OppNodeKind, string> = {
@@ -1801,6 +1827,22 @@ const MILKEN_OPP_BY_VERSION: Record<
     updatedInVersion: 4,
     recordedAt: "2026-12-23T18:00:00-05:00",
   },
+  7: {
+    label: "Milken 2027 Speaking & Stay",
+    role: "Hotel and outbound booked",
+    summary:
+      "Cameo Beverly Hills, LXR Hotels & Resorts is booked May 1–6, 2027 (5 nights), US$4,651.10. Outbound AC 787 is booked Sat May 1, 2027, Business Class Standard. Return not booked. Speaking route is still not started.",
+    updatedInVersion: 7,
+    recordedAt: "2026-12-24T18:00:00-05:00",
+  },
+};
+
+const AIR_CANADA_BY_VERSION: Record<number, { summary: string; updatedInVersion: number; recordedAt: string }> = {
+  7: {
+    summary: "Davos outbound AC 880 is booked. Milken outbound AC 787 is booked. Other 2027 flights remain estimates.",
+    updatedInVersion: 7,
+    recordedAt: "2026-12-24T18:00:00-05:00",
+  },
 };
 
 const WALDORF_BH_BY_VERSION: Record<number, { role: string; summary: string; updatedInVersion: number; recordedAt: string }> = {
@@ -1837,6 +1879,21 @@ const EDGE_UPDATES_BY_VERSION: Record<
       summary: "Milken speaking route is still open. The Beverly Hills stay is booked at Cameo Beverly Hills.",
       updatedInVersion: 4,
       recordedAt: "2026-12-23T18:00:00-05:00",
+    },
+  },
+  7: {
+    "e-brant-ac": {
+      label: "booked outbound travel on",
+      summary: "Davos outbound AC 880 is booked. Milken outbound AC 787 is booked. Returns not booked.",
+      updatedInVersion: 7,
+      recordedAt: "2026-12-24T18:00:00-05:00",
+    },
+    "e-brant-opp-milken": {
+      label: "pursues",
+      summary:
+        "Milken speaking route is still open. The Beverly Hills stay is booked at Cameo Beverly Hills. Outbound AC 787 is booked.",
+      updatedInVersion: 7,
+      recordedAt: "2026-12-24T18:00:00-05:00",
     },
   },
 };
@@ -1965,6 +2022,10 @@ function materializeNode(item: OppNode, graphVersion: number): OppNode {
   }
   if (item.id === "org:waldorf-bh" && graphVersion >= 4) {
     return { ...item, ...WALDORF_BH_BY_VERSION[4] };
+  }
+  if (item.id === "org:air-canada") {
+    const update = latestVersionedUpdate(AIR_CANADA_BY_VERSION, graphVersion);
+    if (update) return { ...item, ...update };
   }
   if (item.id === "opp:fii") {
     const update = latestVersionedUpdate(FII_OPP_BY_VERSION, graphVersion);

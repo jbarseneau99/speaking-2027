@@ -23,22 +23,22 @@ export const SITE = {
 
 export const KPIS = {
   events: 9,
-  category1: 96280.21,
-  actuals: 7506.36,
-  estimates: 88773.85,
+  category1: 95982.76,
+  actuals: 8317.39,
+  estimates: 87665.37,
   easyTargets: 3,
-  outbound: 17731.02,
+  outbound: 17433.57,
   inbound: 17918.51,
   hotels: 19790.68,
   fees: 40840,
-  flights: 35649.53,
+  flights: 35352.08,
   leanLow: 11600,
   leanHigh: 32200,
   leanMid: 21900,
   fullSupportLow: 19000,
   fullSupportHigh: 62200,
   fullSupportMid: 40600,
-  leanCombined: 118180.21,
+  leanCombined: 117882.76,
   contacts: 20,
   contactsWithEmail: 14,
   publicPortals: 3,
@@ -273,7 +273,7 @@ export const EVENTS: EventRecord[] = [
     theme: "",
     registration: "Not recorded yet. Attendance is by invitation, membership or sponsorship.",
     flightStatus:
-      "Not booked. Air Canada business, Toronto to LAX nonstop on Sat May 1. Options: 06:20, 08:15 (lie-flat, recommended), 12:45, 16:30. Return date not set.",
+      "Outbound booked: Air Canada AC 787, Sat May 1, Toronto Pearson T1 12:45 PM EDT to Los Angeles T6 3:10 PM PDT. Nonstop, Airbus A321-200, Wi-Fi, meal. Business Class Standard (Z). No seat selected yet. Return date not set.",
     hotelStatus:
       "Booked / Actual: Cameo Beverly Hills, LXR Hotels & Resorts, 1224 Beverwil Dr, Los Angeles, CA. Deluxe 1 King Bed Room (Honors Discount). May 1–6, 2027, 5 nights. Check-in Sat May 1 at 3:00 PM; check-out Thu May 6 at 12:00 PM. US$4,651.10 total (US$3,868.63 room rate + US$722.47 taxes/government charges + US$60.00 mandatory charge). Free cancellation until Apr 30, 2027 at 11:59 PM. Valet parking US$84.70/night. Milken Institute booked out the entire Waldorf Astoria Beverly Hills as part of its expanded conference campus (expected to continue for the next 4 years), so Cameo Beverly Hills is the base.",
     notes:
@@ -294,10 +294,11 @@ export const EVENTS: EventRecord[] = [
     },
     budget: {
       outbound: {
-        amount: 1108.48,
-        kind: "estimate",
+        amount: 811.03,
+        kind: "actual",
         label: "Outbound flight",
-        detail: "Air Canada Business, YYZ–LAX nonstop. CAD $1,600 one-way at 0.6928 USD/CAD.",
+        detail:
+          "Actual: AC 787 YYZ–LAX, Business Class Standard (Z). CAD $1,162.93 (base CAD $991.00 + taxes/fees CAD $171.93) at 0.6974 USD/CAD (Bank of Canada, Dec 24, 2026).",
       },
       inbound: {
         amount: 1108.48,
@@ -318,19 +319,20 @@ export const EVENTS: EventRecord[] = [
         label: "Fees",
         detail: "Unpublished / TBD. Not published on the public site. Excluded from Category 1.",
       },
-      total: 6868.06,
-      actual: 4651.1,
-      estimate: 2216.96,
+      total: 6570.61,
+      actual: 5462.13,
+      estimate: 1108.48,
       hotelNote: "Cameo Beverly Hills, LXR (booked May 1–6); Milken fee unpublished",
     },
     travel: [
       {
         id: "milken-out",
-        label: "Toronto to Los Angeles",
+        label: "AC 787 Toronto to Los Angeles",
         start: "2027-05-01",
         end: "2027-05-01",
-        status: "option",
-        detail: "Fly out Sat May 1. Four Air Canada nonstop business options; 08:15 is the lie-flat recommendation.",
+        status: "confirmed",
+        detail:
+          "Sat May 1 12:45 PM EDT YYZ T1 → 3:10 PM PDT LAX T6. Nonstop, Airbus A321-200. Business Class Standard (Z). No seat selected.",
       },
       {
         id: "milken-event",
@@ -352,7 +354,7 @@ export const EVENTS: EventRecord[] = [
     ],
     confirmedBooking: true,
     todo: {
-      outbound: { status: "Not started", note: "Not booked. Air Canada business YYZ–LAX options listed." },
+      outbound: { status: "Done", note: "AC 787 YYZ–LAX booked, Business Class Standard. No seat selected yet." },
       inbound: { status: "Not started", note: "Not booked. Return date not set." },
       hotel: { status: "Done", note: "Cameo Beverly Hills, LXR booked May 1–6." },
       speaking: { status: "Not started", note: "Speaker form and warm intro not started." },
@@ -912,7 +914,7 @@ export const DAVOS_LODGING = [
 export const MILKEN_FLIGHTS = [
   { time: "06:20", cabin: "Business", note: "Nonstop" },
   { time: "08:15", cabin: "Business, lie-flat seat", note: "Nonstop. Recommended." },
-  { time: "12:45", cabin: "Business", note: "Nonstop" },
+  { time: "12:45", cabin: "Business Class Standard", note: "Nonstop. Booked: AC 787." },
   { time: "16:30", cabin: "Business", note: "Nonstop" },
 ];
 
@@ -1490,7 +1492,16 @@ export const CHECKLIST: ChecklistItem[] = [
     group: "Milken",
     eventId: "milken",
     title: "Outbound flight",
-    detail: "Not booked. Air Canada business, Toronto to LAX nonstop on Sat May 1. Options: 06:20, 08:15 (lie-flat, recommended), 12:45, 16:30.",
+    detail:
+      "Booked: Air Canada AC 787, Sat May 1, Toronto Pearson T1 12:45 PM EDT to Los Angeles T6 3:10 PM PDT. Business Class Standard (Z).",
+    status: "done",
+  },
+  {
+    id: "milken-seat",
+    group: "Milken",
+    eventId: "milken",
+    title: "Seat selection",
+    detail: "No seat selected on AC 787.",
     status: "pending",
   },
   {
@@ -1705,7 +1716,7 @@ export const GRAPH_NODES: GraphNode[] = [
   { id: "person:diamandis", kind: "person", label: "Peter Diamandis", role: "FII Institute Board of Trustees", eventIds: ["miami", "fii"], detail: "FII Institute Board of Trustees. No Abundance360 node is currently on this graph." },
   { id: "org:adfw", kind: "org", label: "Abu Dhabi Finance Week", role: "Organizer", eventIds: ["adfw", "adfw-2026"], detail: "ADFW speaker programme." },
   { id: "org:hub71", kind: "org", label: "Hub71", role: "Programme partner", eventIds: ["adfw-2026"], detail: "Growth Stage with Hub71, Dec 8, 2026." },
-  { id: "org:air-canada", kind: "org", label: "Air Canada", role: "Airline", eventIds: ["davos", "milken"], detail: "Davos outbound AC 880 booked. Milken May 1 options searched." },
+  { id: "org:air-canada", kind: "org", label: "Air Canada", role: "Airline", eventIds: ["davos", "milken"], detail: "Davos outbound AC 880 booked. Milken outbound AC 787 booked." },
   { id: "org:etihad", kind: "org", label: "Etihad Airways", role: "Airline", eventIds: ["adfw", "adfw-2026"], detail: "ADFW 2026 flights used as the 2027 budget basis." },
   { id: "org:publicislive", kind: "org", label: "PublicisLive", role: "Housing agency", eventIds: ["davos"], detail: "WEF's booking agency for Davos hotel rooms." },
   { id: "place:davos", kind: "place", label: "Davos, Switzerland", role: "City", eventIds: ["davos"], detail: "Kongresszentrum Davos, Talstrasse 49A." },
@@ -1728,6 +1739,7 @@ export const GRAPH_NODES: GraphNode[] = [
   { id: "event:adfw", kind: "event", label: "Abu Dhabi Finance Week 2027", role: "Conference", eventIds: ["adfw"], detail: "December 2027, dates unconfirmed. Easy speaking target." },
   { id: "event:adfw-2026", kind: "event", label: "Abu Dhabi Finance Week 2026", role: "Reference", eventIds: ["adfw-2026"], detail: "Dec 6–12, 2026. Brant spoke on two panels." },
   { id: "travel:ac880", kind: "travel", label: "AC 880 Toronto to Zurich", role: "Booked flight", eventIds: ["davos"], detail: "Sat Jan 16, 2027. Premium Economy Latitude. Return not booked." },
+  { id: "travel:ac787", kind: "travel", label: "AC 787 Toronto to Los Angeles", role: "Booked flight", eventIds: ["milken"], detail: "Sat May 1, 2027. Business Class Standard. Return not booked." },
   { id: "task:davos-hotel", kind: "task", label: "Davos hotel", role: "Open", eventIds: ["davos"], detail: "Not booked. Walkable shortlist; availability unconfirmed." },
   { id: "task:liq-decision", kind: "task", label: "Liquidity acceptance", role: "Waiting", eventIds: ["liquidity"], detail: "Pending. Reviews are rolling." },
   { id: "task:adfw-video", kind: "task", label: "Aaron ADFW video", role: "Waiting", eventIds: ["adfw", "adfw-2026"], detail: "Pending receipt." },
@@ -1781,6 +1793,9 @@ export const GRAPH_EDGES: GraphEdge[] = [
   { type: "travels_on", from: "person:brant", to: "travel:ac880", status: "booked", note: "" },
   { type: "operates", from: "org:air-canada", to: "travel:ac880", status: "confirmed", note: "" },
   { type: "part_of", from: "travel:ac880", to: "event:davos", status: "confirmed", note: "" },
+  { type: "travels_on", from: "person:brant", to: "travel:ac787", status: "booked", note: "" },
+  { type: "operates", from: "org:air-canada", to: "travel:ac787", status: "confirmed", note: "" },
+  { type: "part_of", from: "travel:ac787", to: "event:milken", status: "confirmed", note: "" },
   { type: "books_housing_for", from: "org:publicislive", to: "event:davos", status: "proposed", note: "" },
   { type: "side_event", from: "org:undavos", to: "event:davos", status: "confirmed", note: "Membership required" },
   { type: "side_event", from: "org:davosaccess", to: "event:davos", status: "confirmed", note: "" },
