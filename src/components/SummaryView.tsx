@@ -35,7 +35,7 @@ export function SummaryView() {
         <article>
           <p>Confirmed actuals</p>
           <strong>{money(KPIS.actuals)}</strong>
-          <span>Davos outbound, Liquidity deposit, and Milken hotel</span>
+          <span>Davos outbound, Milken outbound, Liquidity deposit, and Milken hotel</span>
         </article>
         <article>
           <p>Easy speaking targets</p>

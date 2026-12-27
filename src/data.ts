@@ -23,28 +23,28 @@ export const SITE = {
 
 export const KPIS = {
   events: 9,
-  category1: 96280.21,
-  actuals: 7506.36,
-  estimates: 88773.85,
+  category1: 130982.76,
+  actuals: 8317.39,
+  estimates: 122665.37,
   easyTargets: 3,
-  outbound: 17731.02,
+  outbound: 17433.57,
   inbound: 17918.51,
   hotels: 19790.68,
-  fees: 40840,
-  flights: 35649.53,
+  fees: 75840,
+  flights: 35352.08,
   leanLow: 11600,
   leanHigh: 32200,
   leanMid: 21900,
   fullSupportLow: 19000,
   fullSupportHigh: 62200,
   fullSupportMid: 40600,
-  leanCombined: 118180.21,
+  leanCombined: 152882.76,
   contacts: 20,
   contactsWithEmail: 14,
   publicPortals: 3,
   warmIntros: 2,
-  outreachTouches: 3,
-  notStarted: 7,
+  outreachTouches: 9,
+  notStarted: 4,
 };
 
 export const EVENTS: EventRecord[] = [
@@ -65,23 +65,23 @@ export const EVENTS: EventRecord[] = [
     theme: "Deliberate Conversations on the Future",
     registration: "Not recorded yet. Official programme is invitation-only.",
     flightStatus:
-      "Outbound booked: Air Canada AC 880, Sat Jan 16, Toronto Pearson T1 20:35 to Zurich 10:25 Sun Jan 17. Premium Economy Latitude, not business. Return not booked; the ticket is one-way only.",
+      "Outbound booked: Air Canada AC 880, Sat Jan 16, Toronto Pearson T1 20:35 to Zurich 10:25 Sun Jan 17. Premium Economy Latitude, not business. Return planned for Fri Jan 22, 2027, Air Canada nonstop ZRH to YYZ; not booked. The outbound ticket is one-way only.",
     hotelStatus:
       "Not booked. Walkable shortlist is listed under lodging; availability unconfirmed for Jan 17 to 22. Budget hotel is Hilton Zurich Airport, about 145 km from Davos — a placeholder that conflicts with walking to the Congress Centre.",
     notes:
       "Most Davos hotel rooms for WEF week are held for the Forum through PublicisLive. Theme question that fits the book: “How can we empower humanity in the age of AI?”",
     speaking: {
       likelihood: null,
-      outreachStatus: "Not started",
+      outreachStatus: "In discussion",
       selection:
-        "Official programme is invitation-only (no public form). Side events are the realistic route: unDavos (curated; membership required) or Davos Access side-stage hosts.",
+        "Official programme is invitation-only (no public form). Side events are the realistic route. Side-event speaker enquiries were sent Dec 24–25, 2026.",
       pitchAngle:
         "AI & humanity (“How can we empower humanity in the age of AI?”) — matches The Principles of Expansion.",
       nextStep:
-        "Decide quickly (4 weeks away) whether to pursue a Davos side-event slot and tailor pitch for a side-event host.",
+        "Follow up on Davos side-event replies. Davos Innovation Week welcomed Brant as a panellist and is seeking a financial contribution; no decision yet. Davos Lodge KAIROS 2027 offered a paid partnership panel; decision pending. Swiss Space Ecosystem is back Dec 28. No reply yet from Davos Superintelligence Summit, Davos Space Day, Future Investments Circle, USA House, or Investor House.",
       priorNotes:
-        "No WEF invite found. Marketing mail from unDavos (Nov 23, 2026) and FOIS RSVP mail (Nov 23 & Dec 10, 2026) in work Gmail.",
-      lastActivity: "—",
+        "No WEF invite found. Marketing mail from unDavos (Nov 23, 2026) and FOIS RSVP mail (Nov 23 & Dec 10, 2026) in work Gmail. Dec 24, 2026: side-event speaker enquiries sent to Davos Innovation Week (Spandana Ayachitam), Davos Superintelligence Summit, Davos Space Day, Space Futures at House of Europe (Marco Aliberti, ESPI), and Swiss Space Ecosystem (Christoph Woiwod). Dec 25, 2026: further enquiries sent to Future Investments Circle (Sara Rihane), USA House, Alpine Tech Forum (Alexander E. Brunner), Investor House (Zee West), and Davos Lodge KAIROS 2027. Dec 25 replies: Davos Innovation Week welcomed Brant as a panellist and is seeking a financial contribution toward speaking engagements; Alpine Tech Forum forwarded the pitch to its team; Swiss Space Ecosystem sent an out-of-office reply (back Dec 28); Space Futures sent a vacation auto-reply; Davos Lodge KAIROS 2027 offered a paid partnership panel and private programme. Brant asked for the fee range. Konstantinos Papadimitriou, Executive Director, replied that a Speaker panel seat starts at CHF 30,000 and a dedicated panel plus private programme starts at CHF 50,000, and asked for a 20-minute call, bio, headshot, and the ADFW clip. Decision pending. These KAIROS amounts are not in the budget.",
+      lastActivity: "Dec 25, 2026",
       contactCount: 3,
     },
     budget: {
@@ -95,7 +95,8 @@ export const EVENTS: EventRecord[] = [
         amount: 2200,
         kind: "estimate",
         label: "Return flight",
-        detail: "Air Canada Signature Class Business estimate (half of ~US$4,400 RT). Return not booked.",
+        detail:
+          "Air Canada Signature Class Business estimate (half of ~US$4,400 RT). Return planned for Fri Jan 22, 2027, Air Canada nonstop ZRH–YYZ. Not booked.",
       },
       hotel: {
         amount: 1116,
@@ -131,13 +132,21 @@ export const EVENTS: EventRecord[] = [
         status: "confirmed",
         detail: "On the 33fg Google Calendar, Jan 18 to 22.",
       },
+      {
+        id: "davos-return",
+        label: "Zurich to Toronto",
+        start: "2027-01-22",
+        end: "2027-01-22",
+        status: "option",
+        detail: "Return planned for Fri Jan 22, 2027. Air Canada nonstop ZRH–YYZ. Not booked.",
+      },
     ],
     confirmedBooking: true,
     todo: {
       outbound: { status: "Done", note: "AC 880 YYZ–ZRH booked, Premium Economy Latitude." },
-      inbound: { status: "Not started", note: "Return not booked; the outbound ticket is one-way only." },
+      inbound: { status: "Not started", note: "Not booked. Return planned for Fri Jan 22, 2027, Air Canada nonstop ZRH–YYZ." },
       hotel: { status: "Not started", note: "Not booked. Walkable shortlist listed; availability unconfirmed." },
-      speaking: { status: "Not started", note: "Invitation-only programme; side-event route not started." },
+      speaking: { status: "In progress", note: "Side-event enquiries sent Dec 24–25. Replies in discussion." },
       fee: { status: "Not started", note: "Invite-only. Fee conversation not started." },
     },
   },
@@ -172,10 +181,10 @@ export const EVENTS: EventRecord[] = [
       pitchAngle:
         "The New Era: Power Shift — AI compute, capital markets, and the Americas opportunity, framed through The Principles of Expansion.",
       nextStep:
-        "Complete the Individual Membership application on membership.fii-institute.org (currently queued to finish) and await Program team feedback on the speaker bio.",
+        "Complete the Individual Membership application on membership.fii-institute.org (currently queued to finish). The Program team will be in touch if there is a suitable opportunity.",
       priorNotes:
-        "Dec 24, 2026: Initial inquiry sent to the FII Institute Membership Team covering FII PRIORITY Miami and FII10 Riyadh. The Membership Team replied the same day: one calendar-year membership covers FII PRIORITY Miami (Mar 31–Apr 2, 2027), PRIORITY Europe (2027), PRIORITY Asia (2027), and FII10 Flagship, Riyadh (Oct 25–28, 2027). Flagship access is limited to Officials, active Members, Strategic Partners, and Speakers. Pricing (+ VAT): first member US$15,000 (US$17,250 with 15% VAT); members 2–5 US$12,000 each; members 6–10 US$10,000 each. Payment by card or wire via proforma invoice happens only after committee approval. Session details unlock in the members-only FII AI Compass app; conclaves are invite-only member benefits. Speaking is separate from membership; the Membership Team invited Brant's speaker bio for the Program team. Brant replied Dec 24, 2026 with his approved ADFW 2026 speaker bio, links to his book and Harvard deck, and suggested session themes: sovereign/patient capital for deep tech, AI compute and energy/space infrastructure, and first-principles hard-tech risk.",
-      lastActivity: "Dec 24, 2026",
+        "Dec 24, 2026: Initial inquiry sent to the FII Institute Membership Team covering FII PRIORITY Miami and FII10 Riyadh. The Membership Team replied the same day: one calendar-year membership covers FII PRIORITY Miami (Mar 31–Apr 2, 2027), PRIORITY Europe (2027), PRIORITY Asia (2027), and FII10 Flagship, Riyadh (Oct 25–28, 2027). Flagship access is limited to Officials, active Members, Strategic Partners, and Speakers. Pricing (+ VAT): first member US$15,000 (US$17,250 with 15% VAT); members 2–5 US$12,000 each; members 6–10 US$10,000 each. Payment by card or wire via proforma invoice happens only after committee approval. Session details unlock in the members-only FII AI Compass app; conclaves are invite-only member benefits. Speaking is separate from membership; the Membership Team invited Brant's speaker bio for the Program team. Brant replied Dec 24, 2026 with his approved ADFW 2026 speaker bio, links to his book and Harvard deck, and suggested session themes: sovereign/patient capital for deep tech, AI compute and energy/space infrastructure, and first-principles hard-tech risk. Dec 27, 2026: Membership Team said the speaker bio has been shared with the Program team, who will be in touch if there is a suitable opportunity. Membership application still to be completed.",
+      lastActivity: "Dec 27, 2026",
       contactCount: 1,
     },
     budget: {
@@ -252,7 +261,7 @@ export const EVENTS: EventRecord[] = [
       outbound: { status: "Not started", note: "Not booked. American Airlines Business nonstop YYZ–MIA estimate." },
       inbound: { status: "Not started", note: "Not booked. American Airlines Business nonstop MIA–YYZ estimate." },
       hotel: { status: "Not started", note: "Not booked. Loews Miami Beach placeholder, Mar 30 – Apr 2." },
-      speaking: { status: "In progress", note: "Bio sent Dec 24, awaiting Program team." },
+      speaking: { status: "In progress", note: "Bio shared with Program team Dec 27. Membership application still open." },
       fee: { status: "In progress", note: "Shared FII membership in discussion. Coverage not confirmed yet." },
     },
   },
@@ -273,37 +282,39 @@ export const EVENTS: EventRecord[] = [
     theme: "",
     registration: "Not recorded yet. Attendance is by invitation, membership or sponsorship.",
     flightStatus:
-      "Not booked. Air Canada business, Toronto to LAX nonstop on Sat May 1. Options: 06:20, 08:15 (lie-flat, recommended), 12:45, 16:30. Return date not set.",
+      "Outbound booked: Air Canada AC 787, Sat May 1, Toronto Pearson T1 12:45 PM EDT to Los Angeles T6 3:10 PM PDT. Nonstop, Airbus A321-200, Wi-Fi, meal. Business Class Standard (Z). No seat selected yet. Return planned for Thu May 6, 2027, Air Canada nonstop LAX to YYZ, Business; not booked.",
     hotelStatus:
       "Booked / Actual: Cameo Beverly Hills, LXR Hotels & Resorts, 1224 Beverwil Dr, Los Angeles, CA. Deluxe 1 King Bed Room (Honors Discount). May 1–6, 2027, 5 nights. Check-in Sat May 1 at 3:00 PM; check-out Thu May 6 at 12:00 PM. US$4,651.10 total (US$3,868.63 room rate + US$722.47 taxes/government charges + US$60.00 mandatory charge). Free cancellation until Apr 30, 2027 at 11:59 PM. Valet parking US$84.70/night. Milken Institute booked out the entire Waldorf Astoria Beverly Hills as part of its expanded conference campus (expected to continue for the next 4 years), so Cameo Beverly Hills is the base.",
     notes:
       "Brant attended Milken in May 2026. On the 33fg Google Calendar, May 2 to 5. Milken Institute booked out the entire Waldorf Astoria Beverly Hills as part of its expanded conference campus (expected to continue for the next 4 years).",
     speaking: {
       likelihood: null,
-      outreachStatus: "Not started",
+      outreachStatus: "Outreach sent",
       selection:
-        "Curated by Milken Institute. Public Speaker Recommendation Form (no published deadline) + speakers@milkeninstitute.org + warm intro.",
+        "Curated by Milken Institute. Public Speaker Recommendation Form (no published deadline) + speakers desk + warm intro.",
       pitchAngle:
         "The Principles of Expansion: AI's effect on growth, work, and capital for investors and policy leaders.",
       nextStep:
-        "Review draft pitch, follow up on Steve's intro, and decide whether to submit the Speaker Recommendation Form.",
+        "Await reply to the Dec 24, 2026 speaker enquiry. Follow up with Steve on the intro and consider the Speaker Recommendation Form.",
       priorNotes:
-        "Attended Milken May 2026. Texted Steve Dec 13, 2026 asking for a Milken intro to pitch the book; no reply found yet.",
-      lastActivity: "Dec 13, 2026",
+        "Attended Milken May 2026. Texted Steve Dec 13, 2026 asking for a Milken intro to pitch the book; no reply found yet. Dec 24, 2026: speaker enquiry sent to the Milken Institute Programme Team with three angles: The Principles of Expansion, Beyond the Prototype, and AI-First Economy infrastructure. Awaiting reply.",
+      lastActivity: "Dec 24, 2026",
       contactCount: 3,
     },
     budget: {
       outbound: {
-        amount: 1108.48,
-        kind: "estimate",
+        amount: 811.03,
+        kind: "actual",
         label: "Outbound flight",
-        detail: "Air Canada Business, YYZ–LAX nonstop. CAD $1,600 one-way at 0.6928 USD/CAD.",
+        detail:
+          "Actual: AC 787 YYZ–LAX, Business Class Standard (Z). CAD $1,162.93 (base CAD $991.00 + taxes/fees CAD $171.93) at 0.6974 USD/CAD (Bank of Canada, Dec 24, 2026).",
       },
       inbound: {
         amount: 1108.48,
         kind: "estimate",
         label: "Return flight",
-        detail: "Air Canada Business, LAX–YYZ nonstop. CAD $1,600 one-way at 0.6928 USD/CAD.",
+        detail:
+          "Air Canada Business, LAX–YYZ nonstop. CAD $1,600 one-way at 0.6928 USD/CAD. Return planned for Thu May 6, 2027. Not booked.",
       },
       hotel: {
         amount: 4651.1,
@@ -313,24 +324,26 @@ export const EVENTS: EventRecord[] = [
           "Actual: Cameo Beverly Hills, LXR Hotels & Resorts, May 1–6, 2027 — 5 nights. Deluxe 1 King Bed Room (Honors Discount). US$3,868.63 room rate + US$722.47 taxes/government charges + US$60.00 mandatory charge. Free cancellation until Apr 30, 2027 at 11:59 PM. Valet parking US$84.70/night.",
       },
       fees: {
-        amount: 0,
-        kind: "unpublished",
+        amount: 35000,
+        kind: "estimate",
         label: "Fees",
-        detail: "Unpublished / TBD. Not published on the public site. Excluded from Category 1.",
+        detail:
+          "Estimate: US$35,000. Brant's budget estimate set Dec 24, 2026. No public fee list. May 2026 press reported US$35,000 to US$75,000+.",
       },
-      total: 6868.06,
-      actual: 4651.1,
-      estimate: 2216.96,
-      hotelNote: "Cameo Beverly Hills, LXR (booked May 1–6); Milken fee unpublished",
+      total: 41570.61,
+      actual: 5462.13,
+      estimate: 36108.48,
+      hotelNote: "Cameo Beverly Hills, LXR (booked May 1–6); Milken fee estimate US$35,000",
     },
     travel: [
       {
         id: "milken-out",
-        label: "Toronto to Los Angeles",
+        label: "AC 787 Toronto to Los Angeles",
         start: "2027-05-01",
         end: "2027-05-01",
-        status: "option",
-        detail: "Fly out Sat May 1. Four Air Canada nonstop business options; 08:15 is the lie-flat recommendation.",
+        status: "confirmed",
+        detail:
+          "Sat May 1 12:45 PM EDT YYZ T1 → 3:10 PM PDT LAX T6. Nonstop, Airbus A321-200. Business Class Standard (Z). No seat selected.",
       },
       {
         id: "milken-event",
@@ -349,14 +362,22 @@ export const EVENTS: EventRecord[] = [
         detail:
           "Booked / Actual: Cameo Beverly Hills, LXR Hotels & Resorts. Check-in Sat May 1 at 3:00 PM; check-out Thu May 6 at 12:00 PM. Deluxe 1 King Bed Room.",
       },
+      {
+        id: "milken-return",
+        label: "Los Angeles to Toronto",
+        start: "2027-05-06",
+        end: "2027-05-06",
+        status: "option",
+        detail: "Return planned for Thu May 6, 2027. Air Canada nonstop LAX–YYZ, Business. Not booked.",
+      },
     ],
     confirmedBooking: true,
     todo: {
-      outbound: { status: "Not started", note: "Not booked. Air Canada business YYZ–LAX options listed." },
-      inbound: { status: "Not started", note: "Not booked. Return date not set." },
+      outbound: { status: "Done", note: "AC 787 YYZ–LAX booked, Business Class Standard. No seat selected yet." },
+      inbound: { status: "Not started", note: "Not booked. Return planned for Thu May 6, 2027, Air Canada nonstop LAX–YYZ, Business." },
       hotel: { status: "Done", note: "Cameo Beverly Hills, LXR booked May 1–6." },
-      speaking: { status: "Not started", note: "Speaker form and warm intro not started." },
-      fee: { status: "Not started", note: "Fee unpublished. Conversation not started." },
+      speaking: { status: "In progress", note: "Speaker enquiry sent Dec 24. Awaiting reply." },
+      fee: { status: "Not started", note: "US$35,000 estimate. Conversation not started." },
     },
   },
   {
@@ -464,15 +485,16 @@ export const EVENTS: EventRecord[] = [
       "Specialist summits June 7–8, including an AI and Technology Innovation in Private Equity Summit. Main conference June 9–11. SuperReturn Venture June 8–10 at Hotel Palace Berlin, booked separately.",
     speaking: {
       likelihood: null,
-      outreachStatus: "Not started",
+      outreachStatus: "Outreach sent",
       selection:
-        "Curated by Informa Connect; no public call for speakers. Direct speaker enquiry to Michaela Virtue (AI & Tech Innovation Summit or SuperReturn Venture).",
+        "Curated by Informa Connect; no public call for speakers. Direct speaker enquiry to Michaela Virtue (AI & Tech Innovation Summit, Sovereignty Summit, or SuperReturn Venture).",
       pitchAngle:
         "Financing deep tech (building on ADFW Growth Stage panel) and how LPs should judge technical risk.",
       nextStep:
-        "Review draft speaker enquiry to Michaela Virtue targeting AI & Tech Innovation Summit (Jun 7–8) or SuperReturn Venture (Jun 8–10).",
-      priorNotes: "No prior SuperReturn correspondence found in work or personal Gmail. Sponsorship contact: Emily Porter.",
-      lastActivity: "—",
+        "Follow up in early January. Michaela Virtue is out of office until Tue Jan 5, 2027.",
+      priorNotes:
+        "No prior SuperReturn correspondence found in work or personal Gmail. Sponsorship contact: Emily Porter. Dec 24, 2026: speaker enquiry sent to Michaela Virtue pitching the AI & Tech Innovation in PE Summit (Jun 7–8), Sovereignty Summit, or SuperReturn Venture (Jun 8–10). She is out of office until Tue Jan 5, 2027.",
+      lastActivity: "Dec 24, 2026",
       contactCount: 2,
     },
     budget: {
@@ -520,7 +542,7 @@ export const EVENTS: EventRecord[] = [
       outbound: { status: "Not started", note: "Not booked. Air Canada 1-stop via FRA/MUC/ZRH estimate." },
       inbound: { status: "Not started", note: "Not booked. Return via FRA/MUC/ZRH estimate." },
       hotel: { status: "Not started", note: "Not booked. Waldorf Astoria Berlin placeholder." },
-      speaking: { status: "Not started", note: "Speaker enquiry not started." },
+      speaking: { status: "In progress", note: "Speaker enquiry sent Dec 24. Follow up in early January." },
       fee: { status: "Not started", note: "Main conference / LP rate conversation not started." },
     },
   },
@@ -715,10 +737,10 @@ export const EVENTS: EventRecord[] = [
       pitchAngle:
         "Civilizational sustainability, deep tech & space investment, and patient capital for sovereign investors.",
       nextStep:
-        "Complete the Individual Membership application on membership.fii-institute.org (currently queued to finish) and await Program team feedback on the speaker bio.",
+        "Complete the Individual Membership application on membership.fii-institute.org (currently queued to finish). The Program team will be in touch if there is a suitable opportunity.",
       priorNotes:
-        "FII10 moved from Oct 2026 to Oct 25–28, 2027 (theme: 'The Power of Legacy'). Dec 24, 2026: Initial inquiry sent to the FII Institute Membership Team covering FII PRIORITY Miami and FII10 Riyadh. The Membership Team replied the same day: one calendar-year membership covers FII PRIORITY Miami (Mar 31–Apr 2, 2027), PRIORITY Europe (2027), PRIORITY Asia (2027), and FII10 Flagship, Riyadh (Oct 25–28, 2027). Flagship access is limited to Officials, active Members, Strategic Partners, and Speakers. Pricing (+ VAT): first member US$15,000 (US$17,250 with 15% VAT); members 2–5 US$12,000 each; members 6–10 US$10,000 each. Payment by card or wire via proforma invoice happens only after committee approval. Session details unlock in the members-only FII AI Compass app; conclaves are invite-only member benefits. Speaking is separate from membership; the Membership Team invited Brant's speaker bio for the Program team. Brant replied Dec 24, 2026 with his approved ADFW 2026 speaker bio, links to his book and Harvard deck, and suggested session themes: sovereign/patient capital for deep tech, AI compute and energy/space infrastructure, and first-principles hard-tech risk.",
-      lastActivity: "Dec 24, 2026",
+        "FII10 moved from Oct 2026 to Oct 25–28, 2027 (theme: 'The Power of Legacy'). Dec 24, 2026: Initial inquiry sent to the FII Institute Membership Team covering FII PRIORITY Miami and FII10 Riyadh. The Membership Team replied the same day: one calendar-year membership covers FII PRIORITY Miami (Mar 31–Apr 2, 2027), PRIORITY Europe (2027), PRIORITY Asia (2027), and FII10 Flagship, Riyadh (Oct 25–28, 2027). Flagship access is limited to Officials, active Members, Strategic Partners, and Speakers. Pricing (+ VAT): first member US$15,000 (US$17,250 with 15% VAT); members 2–5 US$12,000 each; members 6–10 US$10,000 each. Payment by card or wire via proforma invoice happens only after committee approval. Session details unlock in the members-only FII AI Compass app; conclaves are invite-only member benefits. Speaking is separate from membership; the Membership Team invited Brant's speaker bio for the Program team. Brant replied Dec 24, 2026 with his approved ADFW 2026 speaker bio, links to his book and Harvard deck, and suggested session themes: sovereign/patient capital for deep tech, AI compute and energy/space infrastructure, and first-principles hard-tech risk. Dec 27, 2026: Membership Team said the speaker bio has been shared with the Program team, who will be in touch if there is a suitable opportunity. Membership application still to be completed.",
+      lastActivity: "Dec 27, 2026",
       contactCount: 3,
     },
     budget: {
@@ -767,7 +789,7 @@ export const EVENTS: EventRecord[] = [
       outbound: { status: "Not started", note: "Not booked. Air Canada via DXB + partner estimate." },
       inbound: { status: "Not started", note: "Not booked. Return via DXB estimate." },
       hotel: { status: "Not started", note: "Not booked. Hilton Riyadh placeholder." },
-      speaking: { status: "In progress", note: "Bio sent Dec 24, awaiting Program team." },
+      speaking: { status: "In progress", note: "Bio shared with Program team Dec 27. Membership application still open." },
       fee: { status: "In progress", note: "FII Individual Membership US$17,250 incl. VAT in discussion." },
     },
   },
@@ -911,8 +933,8 @@ export const DAVOS_LODGING = [
 
 export const MILKEN_FLIGHTS = [
   { time: "06:20", cabin: "Business", note: "Nonstop" },
-  { time: "08:15", cabin: "Business, lie-flat seat", note: "Nonstop. Recommended." },
-  { time: "12:45", cabin: "Business", note: "Nonstop" },
+  { time: "08:15", cabin: "Business, lie-flat seat", note: "Nonstop. Earlier searched option." },
+  { time: "12:45", cabin: "Business Class Standard", note: "Nonstop. Booked: AC 787." },
   { time: "16:30", cabin: "Business", note: "Nonstop" },
 ];
 
@@ -1278,11 +1300,96 @@ export const LEDGER: LedgerRecord[] = [
     outcome: "Bio forwarded toward the Program team; awaiting feedback",
     followUp: "Complete the Individual Membership application on membership.fii-institute.org and await Program team feedback",
   },
+  {
+    id: "l-sr-enquiry",
+    date: "Dec 24, 2026",
+    eventId: "superreturn",
+    eventName: "SuperReturn International",
+    party: "Michaela Virtue (Informa Connect)",
+    channel: "Email",
+    category: "2027 outreach",
+    direction: "Outbound",
+    summary:
+      "Speaker enquiry pitching the AI & Tech Innovation in PE Summit (Jun 7–8), Sovereignty Summit, or SuperReturn Venture (Jun 8–10)",
+    outcome: "Out of office until Tue Jan 5, 2027",
+    followUp: "Follow up in early January",
+  },
+  {
+    id: "l-milken-enquiry",
+    date: "Dec 24, 2026",
+    eventId: "milken",
+    eventName: "Milken Institute Global Conference",
+    party: "Milken Institute Programme Team",
+    channel: "Email",
+    category: "2027 outreach",
+    direction: "Outbound",
+    summary:
+      "Speaker enquiry with three angles: The Principles of Expansion, Beyond the Prototype, and AI-First Economy infrastructure",
+    outcome: "Awaiting reply",
+    followUp: "Follow up with Steve on the intro and consider the Speaker Recommendation Form",
+  },
+  {
+    id: "l-davos-out-24",
+    date: "Dec 24, 2026",
+    eventId: "davos",
+    eventName: "World Economic Forum Annual Meeting (Davos)",
+    party: "Davos side-event hosts",
+    channel: "Email",
+    category: "2027 outreach",
+    direction: "Outbound",
+    summary:
+      "Side-event speaker enquiries sent to Davos Innovation Week (Spandana Ayachitam), Davos Superintelligence Summit, Davos Space Day, Space Futures at House of Europe (Marco Aliberti, ESPI), and Swiss Space Ecosystem (Christoph Woiwod)",
+    outcome: "Enquiries sent Dec 24, 2026",
+    followUp: "Watch for replies and continue the remaining side-event enquiries",
+  },
+  {
+    id: "l-davos-out-25",
+    date: "Dec 25, 2026",
+    eventId: "davos",
+    eventName: "World Economic Forum Annual Meeting (Davos)",
+    party: "Davos side-event hosts",
+    channel: "Email",
+    category: "2027 outreach",
+    direction: "Outbound",
+    summary:
+      "Side-event speaker enquiries sent to Future Investments Circle (Sara Rihane), USA House, Alpine Tech Forum (Alexander E. Brunner), Investor House (Zee West), and Davos Lodge KAIROS 2027",
+    outcome: "Enquiries sent Dec 25, 2026",
+    followUp: "Watch for replies from Future Investments Circle, USA House, and Investor House",
+  },
+  {
+    id: "l-davos-replies-25",
+    date: "Dec 25, 2026",
+    eventId: "davos",
+    eventName: "World Economic Forum Annual Meeting (Davos)",
+    party: "Davos side-event hosts",
+    channel: "Email",
+    category: "2027 outreach",
+    direction: "Inbound",
+    summary: "Davos side-event replies received, including a paid KAIROS partnership offer",
+    outcome:
+      "Davos Innovation Week welcomed Brant as a panellist and is seeking a financial contribution toward speaking engagements; no decision yet. Alpine Tech Forum forwarded the pitch to its team. Swiss Space Ecosystem sent an out-of-office reply (back Dec 28). Space Futures sent a vacation auto-reply. Davos Lodge KAIROS 2027 offered a paid partnership panel and private programme; Brant asked for the fee range. Konstantinos Papadimitriou, Executive Director, replied that a Speaker panel seat starts at CHF 30,000 and a dedicated panel plus private programme starts at CHF 50,000, and asked for a 20-minute call, bio, headshot, and the ADFW clip. Decision pending. No reply yet from Davos Superintelligence Summit, Davos Space Day, Future Investments Circle, USA House, or Investor House. KAIROS amounts are not in the budget.",
+    followUp: "Decide on the open Davos side-event replies and follow up where no reply has arrived",
+  },
+  {
+    id: "l-fii-program-27",
+    date: "Dec 27, 2026",
+    eventId: "fii",
+    eventName: "FII PRIORITY Miami 2027 and FII10 Riyadh",
+    party: "FII Institute Membership Team",
+    channel: "Email",
+    category: "2027 outreach",
+    direction: "Inbound",
+    summary: "Speaker bio shared with the Program team for Miami and FII10",
+    outcome:
+      "The Program team will be in touch if there is a suitable opportunity. Covers both FII PRIORITY Miami and FII10. Membership application still to be completed.",
+    followUp: "Complete the Individual Membership application and wait for Program team contact",
+  },
 ];
 
 export const PITCH = {
   heading: "J. Brant Arseneau: speaker pitch",
-  draftNote: "DRAFT for Brant to review, not sent.",
+  draftNote:
+    "Pitch text is unchanged. Tailored speaker enquiries were sent Dec 24–25, 2026.",
   paragraphs: [
     'J. Brant Arseneau is Co-founder, Chairman and Chief Investment Officer of Mach33 Financial Group, a deep tech investment firm whose outlook is "we invest in what we can build". Mach33 starts with the physics and works outward through engineering, manufacturing, unit economics and, last, the market.',
     "Brant has worked on AI since 1988, when his undergraduate project was a microchip that modelled a neural network. He went on to postgraduate research in artificial neural networks, then became a quant in large investment banks. He is the author of The Principles of Expansion: Civilizational Dynamics in the Age of Artificial Intelligence, which will be published by the time of the 2027 events. The book asks when a civilization's growth takes the form of expansion rather than collapse, and argues that a civilization has to grow its understanding as fast as it grows its capability.",
@@ -1408,7 +1515,7 @@ export const CHECKLIST: ChecklistItem[] = [
     group: "Davos",
     eventId: "davos",
     title: "Return flight",
-    detail: "Not booked. Return date not set. The ticket is one-way only.",
+    detail: "Not booked. Return planned for Fri Jan 22, 2027, Air Canada nonstop ZRH to YYZ. The outbound ticket is one-way only.",
     status: "pending",
   },
   {
@@ -1440,8 +1547,9 @@ export const CHECKLIST: ChecklistItem[] = [
     group: "Davos",
     eventId: "davos",
     title: "Davos speaking route",
-    detail: "Decide quickly whether to pursue a Davos side-event slot, and tailor the pitch for a side-event host.",
-    status: "pending",
+    detail:
+      "Side-event speaker enquiries sent Dec 24–25, 2026. Davos Innovation Week welcomed Brant as a panellist; KAIROS offered a paid partnership panel. Decision pending.",
+    status: "waiting",
   },
   {
     id: "miami-outbound",
@@ -1482,7 +1590,7 @@ export const CHECKLIST: ChecklistItem[] = [
     eventId: "miami",
     title: "Speaker bio for the Program team",
     detail:
-      "Approved ADFW 2026 speaker bio sent Dec 24, 2026 with book and Harvard deck links. Await Program team feedback.",
+      "Approved ADFW 2026 speaker bio sent Dec 24, 2026. Dec 27: Membership Team shared the bio with the Program team, who will be in touch if there is a suitable opportunity. Membership application still to be completed.",
     status: "waiting",
   },
   {
@@ -1490,7 +1598,16 @@ export const CHECKLIST: ChecklistItem[] = [
     group: "Milken",
     eventId: "milken",
     title: "Outbound flight",
-    detail: "Not booked. Air Canada business, Toronto to LAX nonstop on Sat May 1. Options: 06:20, 08:15 (lie-flat, recommended), 12:45, 16:30.",
+    detail:
+      "Booked: Air Canada AC 787, Sat May 1, Toronto Pearson T1 12:45 PM EDT to Los Angeles T6 3:10 PM PDT. Business Class Standard (Z).",
+    status: "done",
+  },
+  {
+    id: "milken-seat",
+    group: "Milken",
+    eventId: "milken",
+    title: "Seat selection",
+    detail: "No seat selected on AC 787.",
     status: "pending",
   },
   {
@@ -1498,7 +1615,7 @@ export const CHECKLIST: ChecklistItem[] = [
     group: "Milken",
     eventId: "milken",
     title: "Return flight",
-    detail: "Return date not set.",
+    detail: "Not booked. Return planned for Thu May 6, 2027, Air Canada nonstop LAX to YYZ, Business.",
     status: "pending",
   },
   {
@@ -1539,8 +1656,9 @@ export const CHECKLIST: ChecklistItem[] = [
     group: "Milken",
     eventId: "milken",
     title: "Milken speaking route",
-    detail: "Review the draft pitch, follow up on Steve's intro, and decide whether to submit the Speaker Recommendation Form.",
-    status: "pending",
+    detail:
+      "Speaker enquiry sent Dec 24, 2026. Await reply, follow up with Steve on the intro, and consider the Speaker Recommendation Form.",
+    status: "waiting",
   },
   {
     id: "liq-deposit",
@@ -1603,8 +1721,9 @@ export const CHECKLIST: ChecklistItem[] = [
     group: "SuperReturn",
     eventId: "superreturn",
     title: "SuperReturn speaker enquiry",
-    detail: "Review a draft speaker enquiry to Michaela Virtue for the AI and Technology Innovation summit or SuperReturn Venture. Draft not sent.",
-    status: "pending",
+    detail:
+      "Speaker enquiry sent Dec 24, 2026 to Michaela Virtue. She is out of office until Tue Jan 5, 2027. Follow up in early January.",
+    status: "waiting",
   },
   {
     id: "sv-invite",
@@ -1628,7 +1747,7 @@ export const CHECKLIST: ChecklistItem[] = [
     eventId: "fii",
     title: "FII10 contact route",
     detail:
-      "In discussion after the Dec 24, 2026 Membership Team reply. Complete the Individual Membership application and await Program team feedback on the speaker bio.",
+      "Dec 27, 2026: Membership Team shared the speaker bio with the Program team, who will be in touch if there is a suitable opportunity. Complete the Individual Membership application.",
     status: "waiting",
   },
   {
@@ -1660,7 +1779,7 @@ export const CHECKLIST: ChecklistItem[] = [
     group: "Speaking",
     eventId: "speaking",
     title: "Review the draft speaker pitch",
-    detail: "The pitch is a draft for Brant to review. Nothing has been sent.",
+    detail: "Pitch text is unchanged. Tailored speaker enquiries were sent Dec 24–25, 2026.",
     status: "pending",
   },
   {
@@ -1705,7 +1824,7 @@ export const GRAPH_NODES: GraphNode[] = [
   { id: "person:diamandis", kind: "person", label: "Peter Diamandis", role: "FII Institute Board of Trustees", eventIds: ["miami", "fii"], detail: "FII Institute Board of Trustees. No Abundance360 node is currently on this graph." },
   { id: "org:adfw", kind: "org", label: "Abu Dhabi Finance Week", role: "Organizer", eventIds: ["adfw", "adfw-2026"], detail: "ADFW speaker programme." },
   { id: "org:hub71", kind: "org", label: "Hub71", role: "Programme partner", eventIds: ["adfw-2026"], detail: "Growth Stage with Hub71, Dec 8, 2026." },
-  { id: "org:air-canada", kind: "org", label: "Air Canada", role: "Airline", eventIds: ["davos", "milken"], detail: "Davos outbound AC 880 booked. Milken May 1 options searched." },
+  { id: "org:air-canada", kind: "org", label: "Air Canada", role: "Airline", eventIds: ["davos", "milken"], detail: "Davos outbound AC 880 booked. Milken outbound AC 787 booked." },
   { id: "org:etihad", kind: "org", label: "Etihad Airways", role: "Airline", eventIds: ["adfw", "adfw-2026"], detail: "ADFW 2026 flights used as the 2027 budget basis." },
   { id: "org:publicislive", kind: "org", label: "PublicisLive", role: "Housing agency", eventIds: ["davos"], detail: "WEF's booking agency for Davos hotel rooms." },
   { id: "place:davos", kind: "place", label: "Davos, Switzerland", role: "City", eventIds: ["davos"], detail: "Kongresszentrum Davos, Talstrasse 49A." },
@@ -1727,7 +1846,8 @@ export const GRAPH_NODES: GraphNode[] = [
   { id: "event:fii", kind: "event", label: "FII10, Riyadh", role: "Conference", eventIds: ["fii"], detail: "Oct 25–28, 2027." },
   { id: "event:adfw", kind: "event", label: "Abu Dhabi Finance Week 2027", role: "Conference", eventIds: ["adfw"], detail: "December 2027, dates unconfirmed. Easy speaking target." },
   { id: "event:adfw-2026", kind: "event", label: "Abu Dhabi Finance Week 2026", role: "Reference", eventIds: ["adfw-2026"], detail: "Dec 6–12, 2026. Brant spoke on two panels." },
-  { id: "travel:ac880", kind: "travel", label: "AC 880 Toronto to Zurich", role: "Booked flight", eventIds: ["davos"], detail: "Sat Jan 16, 2027. Premium Economy Latitude. Return not booked." },
+  { id: "travel:ac880", kind: "travel", label: "AC 880 Toronto to Zurich", role: "Booked flight", eventIds: ["davos"], detail: "Sat Jan 16, 2027. Premium Economy Latitude. Return planned for Fri Jan 22, 2027; not booked." },
+  { id: "travel:ac787", kind: "travel", label: "AC 787 Toronto to Los Angeles", role: "Booked flight", eventIds: ["milken"], detail: "Sat May 1, 2027. Business Class Standard. Return planned for Thu May 6, 2027; not booked." },
   { id: "task:davos-hotel", kind: "task", label: "Davos hotel", role: "Open", eventIds: ["davos"], detail: "Not booked. Walkable shortlist; availability unconfirmed." },
   { id: "task:liq-decision", kind: "task", label: "Liquidity acceptance", role: "Waiting", eventIds: ["liquidity"], detail: "Pending. Reviews are rolling." },
   { id: "task:adfw-video", kind: "task", label: "Aaron ADFW video", role: "Waiting", eventIds: ["adfw", "adfw-2026"], detail: "Pending receipt." },
@@ -1781,6 +1901,9 @@ export const GRAPH_EDGES: GraphEdge[] = [
   { type: "travels_on", from: "person:brant", to: "travel:ac880", status: "booked", note: "" },
   { type: "operates", from: "org:air-canada", to: "travel:ac880", status: "confirmed", note: "" },
   { type: "part_of", from: "travel:ac880", to: "event:davos", status: "confirmed", note: "" },
+  { type: "travels_on", from: "person:brant", to: "travel:ac787", status: "booked", note: "" },
+  { type: "operates", from: "org:air-canada", to: "travel:ac787", status: "confirmed", note: "" },
+  { type: "part_of", from: "travel:ac787", to: "event:milken", status: "confirmed", note: "" },
   { type: "books_housing_for", from: "org:publicislive", to: "event:davos", status: "proposed", note: "" },
   { type: "side_event", from: "org:undavos", to: "event:davos", status: "confirmed", note: "Membership required" },
   { type: "side_event", from: "org:davosaccess", to: "event:davos", status: "confirmed", note: "" },

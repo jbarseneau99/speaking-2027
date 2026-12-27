@@ -133,15 +133,13 @@ export function BudgetView() {
                     {money(event.budget.hotel.amount ?? 0)}
                   </td>
                   <td data-label="Fees" className={`kind-${event.budget.fees.kind}`}>
-                    {event.id === "milken"
-                      ? "Unpublished / TBD"
-                      : event.id === "davos"
-                        ? "Excluded"
-                        : event.id === "sunvalley"
-                          ? "Invitation-only"
-                          : event.id === "miami"
-                            ? "US$0.00 · shared membership"
-                            : money(event.budget.fees.amount ?? 0)}
+                    {event.id === "davos"
+                      ? "Excluded"
+                      : event.id === "sunvalley"
+                        ? "Invitation-only"
+                        : event.id === "miami"
+                          ? "US$0.00 · shared membership"
+                          : money(event.budget.fees.amount ?? 0)}
                   </td>
                   <td data-label="Total">{money(event.budget.total)}</td>
                 </tr>
@@ -161,7 +159,7 @@ export function BudgetView() {
         </div>
         <p className="callout callout-warning">
           <span className="callout-label">Fees left out of the total</span>
-          Milken fee is unpublished / TBD. Davos fees are excluded. Sun Valley is invitation-only. FII PRIORITY Miami
+          Davos fees are excluded. Sun Valley is invitation-only. FII PRIORITY Miami
           shows US$0.00 incremental fees because the US$17,250.00 FII Institute annual membership is budgeted once on
           FII10 Riyadh.
         </p>

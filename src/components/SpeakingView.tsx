@@ -28,8 +28,9 @@ export function SpeakingView() {
         <p className="kicker">Outreach workbook · December 20, 2026</p>
         <h1>Speaking & Pitch</h1>
         <p>
-          Nine target events, 20 contacts, and FII PRIORITY Miami plus FII10 in discussion after the Dec 24, 2026
-          Membership Team correspondence. Status and notes save in this browser. Aaron’s ADFW video is pending receipt.
+          Nine target events and 20 contacts. Davos is in discussion after Dec 24–25 side-event enquiries. Milken and
+          SuperReturn speaker enquiries were sent Dec 24. FII PRIORITY Miami and FII10 stay in discussion after the Dec 27
+          Membership Team update. Status and notes save in this browser. Aaron’s ADFW video is pending receipt.
         </p>
       </header>
 
@@ -194,7 +195,10 @@ export function SpeakingView() {
 
       {tab === "ledger" && (
         <section className="stack">
-          <p className="prose">Nine ledger entries. 2027 speaking outreach touches: 3. Latest entry: Dec 24, 2026.</p>
+          <p className="prose">
+            {LEDGER.length} ledger entries. 2027 speaking outreach touches: {KPIS.outreachTouches}. Latest entry:{" "}
+            {LEDGER[LEDGER.length - 1]?.date}.
+          </p>
           {LEDGER.map((entry) => (
             <article key={entry.id} className="card">
               <p className="kicker">
