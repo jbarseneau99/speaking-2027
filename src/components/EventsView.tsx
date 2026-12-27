@@ -111,7 +111,8 @@ function EventDetail({ event }: { event: EventRecord }) {
           <h2>May 1 Air Canada outbound</h2>
           <p className="prose">
             Booked / Actual: AC 787, Sat May 1, 12:45 PM EDT Toronto Pearson T1 to 3:10 PM PDT LAX T6. Nonstop, Airbus
-            A321-200. Business Class Standard (Z). No seat selected yet. Return not booked.
+            A321-200. Business Class Standard (Z). No seat selected yet. Return planned for Thu May 6, 2027, Air Canada
+            nonstop LAX to YYZ, Business; not booked.
           </p>
           <ul className="plain-list">
             {MILKEN_FLIGHTS.map((flight) => (
@@ -141,7 +142,7 @@ function EventDetail({ event }: { event: EventRecord }) {
         {event.id === "milken" && (
           <p className="callout callout-warning">
             <span className="callout-label">Milken fee</span>
-            Unpublished / TBD. The Category 1 total leaves this fee out.
+            Estimate US$35,000, set Dec 24, 2026. No public fee list. May 2026 press reported US$35,000 to US$75,000+.
           </p>
         )}
         {event.id === "davos" && (

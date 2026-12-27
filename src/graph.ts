@@ -2,7 +2,7 @@ import { ADFW_2026, CONTACTS, EVENTS, LEDGER, PITCH } from "./data";
 import type { EventId } from "./types";
 
 export const GRAPH_SCHEMA_VERSION = 1;
-export const LATEST_GRAPH_VERSION = 7;
+export const LATEST_GRAPH_VERSION = 8;
 
 export type OppNodeKind = "person" | "org" | "event" | "place" | "opportunity";
 export type OppEdgeType = "relationship" | "communication" | "interest" | "investment" | "event";
@@ -108,6 +108,14 @@ export const GRAPH_VERSIONS: GraphVersionRecord[] = [
     summary:
       "Milken outbound booked: Air Canada AC 787, Sat May 1, 2027, Toronto Pearson to Los Angeles. Business Class Standard. Return not booked.",
   },
+  {
+    version: 8,
+    id: "v8",
+    timestamp: "2026-12-27T15:00:00-05:00",
+    timestampEt: "Dec 27, 2026, 3:00 PM ET",
+    summary:
+      "Milken fee recorded as a US$35,000 estimate. Davos, Milken, and SuperReturn speaking outreach moved forward. Davos and Milken returns planned and still not booked. FII Program team has the speaker bio.",
+  },
 ];
 
 const V1 = {
@@ -152,6 +160,12 @@ const V7 = {
   effectiveDate: "2026-12-24",
   recordedAt: "2026-12-24T18:00:00-05:00",
 };
+const V8 = {
+  introducedInVersion: 8,
+  updatedInVersion: 8,
+  effectiveDate: "2026-12-27",
+  recordedAt: "2026-12-27T15:00:00-05:00",
+};
 
 function node(
   partial: Omit<OppNode, "introducedInVersion" | "updatedInVersion" | "effectiveDate" | "recordedAt">,
@@ -179,7 +193,18 @@ const GRAPH_V2_CONTACTS = CONTACTS.filter(
   (contact) => !["c-chamath", "c-michaela", "c-fii-miami-mem"].includes(contact.id),
 );
 const GRAPH_V2_LEDGER = LEDGER.filter(
-  (entry) => !["l-fii-outreach", "l-fii-reply", "l-fii-bio"].includes(entry.id),
+  (entry) =>
+    ![
+      "l-fii-outreach",
+      "l-fii-reply",
+      "l-fii-bio",
+      "l-sr-enquiry",
+      "l-milken-enquiry",
+      "l-davos-out-24",
+      "l-davos-out-25",
+      "l-davos-replies-25",
+      "l-fii-program-27",
+    ].includes(entry.id),
 );
 
 export const OPP_NODES: OppNode[] = [
@@ -1773,6 +1798,94 @@ export const OPP_EDGES: OppEdge[] = [
     },
     V7,
   ),
+  edge(
+    {
+      id: "e-ledger-l-sr-enquiry",
+      type: "communication",
+      from: "person:brant",
+      to: "event:superreturn",
+      label: "speaker enquiry sent to Michaela Virtue",
+      summary:
+        "Pitched the AI & Tech Innovation in PE Summit, Sovereignty Summit, or SuperReturn Venture. Out of office until Tue Jan 5, 2027. Follow up in early January.",
+      date: "Dec 24, 2026",
+    },
+    V8,
+  ),
+  edge(
+    {
+      id: "e-ledger-l-milken-enquiry",
+      type: "communication",
+      from: "person:brant",
+      to: "event:milken",
+      label: "speaker enquiry sent to the Programme Team",
+      summary:
+        "Three angles: The Principles of Expansion, Beyond the Prototype, and AI-First Economy infrastructure. Awaiting reply.",
+      date: "Dec 24, 2026",
+    },
+    V8,
+  ),
+  edge(
+    {
+      id: "e-ledger-l-davos-out-24",
+      type: "communication",
+      from: "person:brant",
+      to: "event:davos",
+      label: "Davos side-event speaker enquiries sent",
+      summary:
+        "Davos Innovation Week, Davos Superintelligence Summit, Davos Space Day, Space Futures at House of Europe, and Swiss Space Ecosystem.",
+      date: "Dec 24, 2026",
+    },
+    V8,
+  ),
+  edge(
+    {
+      id: "e-ledger-l-davos-out-25",
+      type: "communication",
+      from: "person:brant",
+      to: "event:davos",
+      label: "further Davos side-event speaker enquiries sent",
+      summary: "Future Investments Circle, USA House, Alpine Tech Forum, Investor House, and Davos Lodge KAIROS 2027.",
+      date: "Dec 25, 2026",
+    },
+    V8,
+  ),
+  edge(
+    {
+      id: "e-ledger-l-davos-replies-25",
+      type: "communication",
+      from: "event:davos",
+      to: "person:brant",
+      label: "Davos side-event replies received",
+      summary:
+        "Davos Innovation Week welcomed Brant as a panellist and is seeking a financial contribution. Alpine Tech Forum forwarded the pitch. Swiss Space Ecosystem and Space Futures sent auto-replies. Davos Lodge KAIROS 2027 offered a paid partnership panel; decision pending. KAIROS amounts are not in the budget.",
+      date: "Dec 25, 2026",
+    },
+    V8,
+  ),
+  edge(
+    {
+      id: "e-ledger-l-fii-program-27-miami",
+      type: "communication",
+      from: "org:fii",
+      to: "event:miami",
+      label: "speaker bio shared with the Program team",
+      summary: "Program team will be in touch if there is a suitable opportunity. Membership application still to be completed.",
+      date: "Dec 27, 2026",
+    },
+    V8,
+  ),
+  edge(
+    {
+      id: "e-ledger-l-fii-program-27-fii",
+      type: "communication",
+      from: "org:fii",
+      to: "event:fii",
+      label: "speaker bio shared with the Program team",
+      summary: "Program team will be in touch if there is a suitable opportunity. Membership application still to be completed.",
+      date: "Dec 27, 2026",
+    },
+    V8,
+  ),
 ];
 
 export const NODE_KIND_LABEL: Record<OppNodeKind, string> = {
@@ -1835,6 +1948,37 @@ const MILKEN_OPP_BY_VERSION: Record<
     updatedInVersion: 7,
     recordedAt: "2026-12-24T18:00:00-05:00",
   },
+  8: {
+    label: "Milken 2027 Speaking & Stay",
+    role: "Outreach sent",
+    summary:
+      "Speaker enquiry sent Dec 24, 2026. Cameo Beverly Hills is booked May 1–6. Outbound AC 787 is booked. Return planned for Thu May 6, 2027; not booked. Fee estimate US$35,000.",
+    updatedInVersion: 8,
+    recordedAt: "2026-12-27T15:00:00-05:00",
+  },
+};
+
+const DAVOS_OPP_BY_VERSION: Record<number, { role: string; summary: string; updatedInVersion: number; recordedAt: string }> = {
+  8: {
+    role: "In discussion",
+    summary:
+      "Side-event speaker enquiries sent Dec 24–25, 2026. Davos Innovation Week welcomed Brant as a panellist. Davos Lodge KAIROS 2027 offered a paid partnership panel; decision pending. Return planned for Fri Jan 22, 2027; not booked.",
+    updatedInVersion: 8,
+    recordedAt: "2026-12-27T15:00:00-05:00",
+  },
+};
+
+const SUPERRETURN_OPP_BY_VERSION: Record<
+  number,
+  { role: string; summary: string; updatedInVersion: number; recordedAt: string }
+> = {
+  8: {
+    role: "Outreach sent",
+    summary:
+      "Speaker enquiry sent Dec 24, 2026 to Michaela Virtue. Out of office until Tue Jan 5, 2027. Follow up in early January.",
+    updatedInVersion: 8,
+    recordedAt: "2026-12-27T15:00:00-05:00",
+  },
 };
 
 const AIR_CANADA_BY_VERSION: Record<number, { summary: string; updatedInVersion: number; recordedAt: string }> = {
@@ -1896,6 +2040,51 @@ const EDGE_UPDATES_BY_VERSION: Record<
       recordedAt: "2026-12-24T18:00:00-05:00",
     },
   },
+  8: {
+    "e-brant-opp-davos": {
+      label: "pursues",
+      summary: "Davos side-event speaking route. Enquiries sent Dec 24–25, 2026; replies in discussion.",
+      updatedInVersion: 8,
+      recordedAt: "2026-12-27T15:00:00-05:00",
+    },
+    "e-brant-opp-milken": {
+      label: "pursues",
+      summary: "Milken speaker enquiry sent Dec 24, 2026. Stay and outbound flight are booked. Return not booked.",
+      updatedInVersion: 8,
+      recordedAt: "2026-12-27T15:00:00-05:00",
+    },
+    "e-brant-opp-sr": {
+      label: "pursues",
+      summary: "SuperReturn speaker enquiry sent Dec 24, 2026. Follow up in early January.",
+      updatedInVersion: 8,
+      recordedAt: "2026-12-27T15:00:00-05:00",
+    },
+    "e-michaela-sr": {
+      label: "speaker contact for",
+      summary: "Primary SuperReturn speaker contact. Enquiry sent Dec 24, 2026; out of office until Jan 5, 2027.",
+      updatedInVersion: 8,
+      recordedAt: "2026-12-27T15:00:00-05:00",
+    },
+    "e-brant-opp-fii": {
+      label: "pursues",
+      summary: "FII10 speaking slot. In discussion. Program team has the speaker bio as of Dec 27, 2026.",
+      updatedInVersion: 8,
+      recordedAt: "2026-12-27T15:00:00-05:00",
+    },
+    "e-brant-opp-miami": {
+      label: "pursues",
+      summary: "FII PRIORITY Miami speaking slot. In discussion. Program team has the speaker bio as of Dec 27, 2026.",
+      updatedInVersion: 8,
+      recordedAt: "2026-12-27T15:00:00-05:00",
+    },
+    "e-brant-ac": {
+      label: "booked outbound travel on",
+      summary:
+        "Davos outbound AC 880 is booked. Milken outbound AC 787 is booked. Davos return planned for Jan 22 and Milken return planned for May 6; neither return is booked.",
+      updatedInVersion: 8,
+      recordedAt: "2026-12-27T15:00:00-05:00",
+    },
+  },
 };
 
 function latestVersionedUpdate<T>(table: Record<number, T>, graphVersion: number): T | undefined {
@@ -1926,6 +2115,13 @@ const FII_OPP_BY_VERSION: Record<number, { role: string; summary: string; update
     updatedInVersion: 6,
     recordedAt: "2026-12-24T12:00:00-05:00",
   },
+  8: {
+    role: "In discussion",
+    summary:
+      "Dec 27, 2026: Membership Team shared the speaker bio with the Program team, who will be in touch if there is a suitable opportunity. Membership application still to be completed.",
+    updatedInVersion: 8,
+    recordedAt: "2026-12-27T15:00:00-05:00",
+  },
 };
 
 const MIAMI_OPP_BY_VERSION: Record<number, { role: string; summary: string; updatedInVersion: number; recordedAt: string }> = {
@@ -1935,6 +2131,13 @@ const MIAMI_OPP_BY_VERSION: Record<number, { role: string; summary: string; upda
       "Membership Team replied Dec 24, 2026. One calendar-year membership covers Miami, PRIORITY Europe, PRIORITY Asia, and FII10. Speaker bio sent; application queued.",
     updatedInVersion: 6,
     recordedAt: "2026-12-24T12:00:00-05:00",
+  },
+  8: {
+    role: "In discussion",
+    summary:
+      "Dec 27, 2026: Membership Team shared the speaker bio with the Program team, who will be in touch if there is a suitable opportunity. Membership application still to be completed.",
+    updatedInVersion: 8,
+    recordedAt: "2026-12-27T15:00:00-05:00",
   },
 };
 
@@ -2004,6 +2207,12 @@ const FII_MEM_CONTACT_HISTORY: Record<number, { summary: string; updatedInVersio
     updatedInVersion: 6,
     recordedAt: "2026-12-24T12:00:00-05:00",
   },
+  8: {
+    summary:
+      "Dec 27, 2026: speaker bio shared with the Program team, who will be in touch if there is a suitable opportunity. Membership application still to be completed.",
+    updatedInVersion: 8,
+    recordedAt: "2026-12-27T15:00:00-05:00",
+  },
 };
 
 const FII_MIAMI_MEM_BY_VERSION: Record<number, { summary: string; updatedInVersion: number; recordedAt: string }> = {
@@ -2019,6 +2228,14 @@ function materializeNode(item: OppNode, graphVersion: number): OppNode {
   if (item.id === "opp:milken") {
     const update = latestVersionedUpdate(MILKEN_OPP_BY_VERSION, graphVersion);
     return update ? { ...item, ...update } : item;
+  }
+  if (item.id === "opp:davos") {
+    const update = latestVersionedUpdate(DAVOS_OPP_BY_VERSION, graphVersion);
+    if (update) return { ...item, ...update };
+  }
+  if (item.id === "opp:superreturn") {
+    const update = latestVersionedUpdate(SUPERRETURN_OPP_BY_VERSION, graphVersion);
+    if (update) return { ...item, ...update };
   }
   if (item.id === "org:waldorf-bh" && graphVersion >= 4) {
     return { ...item, ...WALDORF_BH_BY_VERSION[4] };
@@ -2077,6 +2294,7 @@ function materializeEdge(item: OppEdge, graphVersion: number): OppEdge {
       chosenVersion = version;
     }
   }
+  if (chosen && chosenVersion >= 8) return { ...item, ...chosen };
   if (item.id === "e-brant-fii" && graphVersion < 6) {
     return {
       ...item,
