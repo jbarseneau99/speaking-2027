@@ -21,6 +21,9 @@ export const SITE = {
   adfw2026: "https://jbarseneau99.github.io/ADFW2026/",
 };
 
+/** Category 2 lean support. Off for 2027; set true to restore support figures and labels. */
+export const SHOW_SUPPORT = false;
+
 export const KPIS = {
   events: 9,
   category1: 130982.76,
@@ -108,7 +111,9 @@ export const EVENTS: EventRecord[] = [
         amount: 0,
         kind: "invitation",
         label: "Fees",
-        detail: "Invitation-only. Davos fees excluded from Category 1, as recorded in the budget.",
+        detail: SHOW_SUPPORT
+          ? "Invitation-only. Davos fees excluded from Category 1, as recorded in the budget."
+          : "Invitation-only. Davos fees excluded from the budget.",
       },
       total: 5671.26,
       actual: 2355.26,

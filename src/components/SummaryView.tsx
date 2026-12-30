@@ -1,4 +1,4 @@
-import { EVENTS, KPIS, SITE, money } from "../data";
+import { EVENTS, KPIS, SHOW_SUPPORT, SITE, money } from "../data";
 import { useNav } from "../nav";
 import { TodoTracker } from "./TodoTracker";
 import { LikelihoodBadge, OptionalBadge } from "./ui";
@@ -28,7 +28,7 @@ export function SummaryView() {
           <span>Davos through ADFW</span>
         </article>
         <article>
-          <p>Category 1 budget</p>
+          <p>{SHOW_SUPPORT ? "Category 1 budget" : "Budget"}</p>
           <strong>{money(KPIS.category1)}</strong>
           <span>Flights, hotels, and fees</span>
         </article>

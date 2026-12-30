@@ -991,6 +991,7 @@ textarea { min-height: 96px; resize: vertical; }
 @media (min-width: 720px) {
   .tab-nudge:disabled { visibility: hidden; }
   .stats { grid-template-columns: repeat(4, 1fr); }
+  .stats.stats-3 { grid-template-columns: repeat(3, 1fr); }
   .todo-tiles { grid-template-columns: repeat(4, 1fr); }
   .event-cards { grid-template-columns: 1fr 1fr; }
   .events-layout { grid-template-columns: 220px 1fr; align-items: start; }

@@ -1,4 +1,4 @@
-import { EVENTS, KPIS, SUPPORT_LINES, money } from "../data";
+import { EVENTS, KPIS, SHOW_SUPPORT, SUPPORT_LINES, money } from "../data";
 import { OptionalBadge } from "./ui";
 
 const CATEGORIES = [
@@ -11,21 +11,27 @@ const CATEGORIES = [
 export function BudgetView() {
   const maxEvent = Math.max(...EVENTS.map((event) => event.budget.total));
   const catTotal = CATEGORIES.reduce((sum, item) => sum + item.value, 0);
+  const budgetName = SHOW_SUPPORT ? "Category 1" : "Budget";
 
   return (
     <div className="stack">
       <header className="page-intro">
-        <p className="kicker">Category 1 · Brant · December 20, 2026</p>
+        <p className="kicker">
+          {SHOW_SUPPORT ? "Category 1 · Brant · December 20, 2026" : "Brant · December 20, 2026"}
+        </p>
         <h1>2027 events budget</h1>
         <p>
-          Green is actual. Yellow is estimate. Category 1 total {money(KPIS.category1)}. Confirmed actuals{" "}
-          {money(KPIS.actuals)}. Lean support midpoint brings the combined total to {money(KPIS.leanCombined)}.
+          Green is actual. Yellow is estimate. {budgetName} total {money(KPIS.category1)}. Confirmed actuals{" "}
+          {money(KPIS.actuals)}.
+          {SHOW_SUPPORT
+            ? ` Lean support midpoint brings the combined total to ${money(KPIS.leanCombined)}.`
+            : null}
         </p>
       </header>
 
-      <section className="stats">
+      <section className={SHOW_SUPPORT ? "stats" : "stats stats-3"}>
         <article>
-          <p>Category 1</p>
+          <p>{budgetName}</p>
           <strong>{money(KPIS.category1)}</strong>
           <span>18 flights, 9 hotels, fees</span>
         </article>
@@ -39,11 +45,15 @@ export function BudgetView() {
           <strong>{money(KPIS.estimates)}</strong>
           <span>Yellow cells</span>
         </article>
-        <article>
-          <p>Lean midpoint</p>
-          <strong>{money(KPIS.leanCombined)}</strong>
-          <span>Category 1 + lean support {money(KPIS.leanMid)}</span>
-        </article>
+        {SHOW_SUPPORT && (
+          <article>
+            <p>Lean midpoint</p>
+            <strong>{money(KPIS.leanCombined)}</strong>
+            <span>
+              Category 1 + lean support {money(KPIS.leanMid)}
+            </span>
+          </article>
+        )}
       </section>
 
       <section className="card">
@@ -147,7 +157,7 @@ export function BudgetView() {
             </tbody>
             <tfoot>
               <tr>
-                <td data-label="Event">Category 1 total</td>
+                <td data-label="Event">{budgetName} total</td>
                 <td data-label="Outbound">{money(KPIS.outbound)}</td>
                 <td data-label="Return">{money(KPIS.inbound)}</td>
                 <td data-label="Hotel">{money(KPIS.hotels)}</td>
@@ -164,49 +174,52 @@ export function BudgetView() {
           FII10 Riyadh.
         </p>
         <p className="prose">
-          Category 1 covers 9 events, 18 flights, and 9 hotel stays. Excluding optional Sun Valley, the book is 8 events,
-          16 flights, and 8 stays, with Category 1 at {money(KPIS.category1 - 3250)}.
+          {SHOW_SUPPORT ? "Category 1 covers" : "The budget covers"} 9 events, 18 flights, and 9 hotel stays. Excluding
+          optional Sun Valley, the book is 8 events, 16 flights, and 8 stays, with{" "}
+          {SHOW_SUPPORT ? "Category 1" : "the budget"} at {money(KPIS.category1 - 3250)}.
         </p>
       </section>
 
-      <section className="card">
-        <h2>Category 2 · lean support</h2>
-        <p className="prose">
-          Lean local and remote support midpoint {money(KPIS.leanMid)} (low {money(KPIS.leanLow)}, high{" "}
-          {money(KPIS.leanHigh)}). Full support including optional travel midpoint {money(KPIS.fullSupportMid)}.
-        </p>
-        <div className="table-scroll">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Line</th>
-                <th>Low</th>
-                <th>High</th>
-                <th>Midpoint</th>
-              </tr>
-            </thead>
-            <tbody>
-              {SUPPORT_LINES.map((line) => (
-                <tr key={line.item}>
-                  <td data-label="Line">
-                    {line.item}
-                    <div className="muted">{line.notes}</div>
-                  </td>
-                  <td data-label="Low" className="kind-estimate">
-                    {money(line.low)}
-                  </td>
-                  <td data-label="High" className="kind-estimate">
-                    {money(line.high)}
-                  </td>
-                  <td data-label="Midpoint" className="kind-estimate">
-                    {money(line.midpoint)}
-                  </td>
+      {SHOW_SUPPORT && (
+        <section className="card">
+          <h2>Category 2 · lean support</h2>
+          <p className="prose">
+            Lean local and remote support midpoint {money(KPIS.leanMid)} (low {money(KPIS.leanLow)}, high{" "}
+            {money(KPIS.leanHigh)}). Full support including optional travel midpoint {money(KPIS.fullSupportMid)}.
+          </p>
+          <div className="table-scroll">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Line</th>
+                  <th>Low</th>
+                  <th>High</th>
+                  <th>Midpoint</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+              </thead>
+              <tbody>
+                {SUPPORT_LINES.map((line) => (
+                  <tr key={line.item}>
+                    <td data-label="Line">
+                      {line.item}
+                      <div className="muted">{line.notes}</div>
+                    </td>
+                    <td data-label="Low" className="kind-estimate">
+                      {money(line.low)}
+                    </td>
+                    <td data-label="High" className="kind-estimate">
+                      {money(line.high)}
+                    </td>
+                    <td data-label="Midpoint" className="kind-estimate">
+                      {money(line.midpoint)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
