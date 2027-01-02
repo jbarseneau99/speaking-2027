@@ -99,7 +99,7 @@ export const EVENTS: EventRecord[] = [
         kind: "actual",
         label: "Return flight",
         detail:
-          "Actual: AC 881 ZRH–YYZ, Premium Economy Latitude. CAD $4,959.80 (fare CAD $4,222.00 + carrier surcharges CAD $687.30 + Swiss airport security/noise charge CAD $50.50) / 1.4434 USD/CAD (Bank of Canada, Dec 31, 2026; booked Jan 2, 2027).",
+          "Actual: AC 881 ZRH–YYZ, Premium Economy Latitude. CAD $4,959.80 (fare CAD $4,222.00 + carrier surcharges CAD $687.30 + Swiss airport security/noise charge CAD $50.50) converted at 1.4434 CAD per USD (Bank of Canada, Dec 31, 2026; booked Jan 2, 2027).",
       },
       hotel: {
         amount: 1116,
