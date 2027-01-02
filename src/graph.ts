@@ -2,7 +2,7 @@ import { ADFW_2026, CONTACTS, EVENTS, LEDGER, PITCH } from "./data";
 import type { EventId } from "./types";
 
 export const GRAPH_SCHEMA_VERSION = 1;
-export const LATEST_GRAPH_VERSION = 8;
+export const LATEST_GRAPH_VERSION = 9;
 
 export type OppNodeKind = "person" | "org" | "event" | "place" | "opportunity";
 export type OppEdgeType = "relationship" | "communication" | "interest" | "investment" | "event";
@@ -116,6 +116,14 @@ export const GRAPH_VERSIONS: GraphVersionRecord[] = [
     summary:
       "Milken fee recorded as a US$35,000 estimate. Davos, Milken, and SuperReturn speaking outreach moved forward. Davos and Milken returns planned and still not booked. FII Program team has the speaker bio.",
   },
+  {
+    version: 9,
+    id: "v9",
+    timestamp: "2027-01-02T12:00:00-05:00",
+    timestampEt: "Jan 2, 2027, 12:00 PM ET",
+    summary:
+      "Davos return booked: Air Canada AC 881, Fri Jan 22, 2027, Zurich to Toronto. Nonstop, Boeing 787-9, Premium Economy Latitude. Milken return still not booked.",
+  },
 ];
 
 const V1 = {
@@ -165,6 +173,12 @@ const V8 = {
   updatedInVersion: 8,
   effectiveDate: "2026-12-27",
   recordedAt: "2026-12-27T15:00:00-05:00",
+};
+const V9 = {
+  introducedInVersion: 9,
+  updatedInVersion: 9,
+  effectiveDate: "2027-01-02",
+  recordedAt: "2027-01-02T12:00:00-05:00",
 };
 
 function node(
@@ -1886,6 +1900,18 @@ export const OPP_EDGES: OppEdge[] = [
     },
     V8,
   ),
+  edge(
+    {
+      id: "e-ac-davos-return",
+      type: "event",
+      from: "org:air-canada",
+      to: "event:davos",
+      label: "operates return flight for",
+      summary: "AC 881 Zurich to Toronto, Fri Jan 22, 2027. Nonstop, Boeing 787-9, Premium Economy Latitude.",
+      date: "Jan 22, 2027",
+    },
+    V9,
+  ),
 ];
 
 export const NODE_KIND_LABEL: Record<OppNodeKind, string> = {
@@ -1966,6 +1992,13 @@ const DAVOS_OPP_BY_VERSION: Record<number, { role: string; summary: string; upda
     updatedInVersion: 8,
     recordedAt: "2026-12-27T15:00:00-05:00",
   },
+  9: {
+    role: "In discussion",
+    summary:
+      "Side-event speaker enquiries sent Dec 24–25, 2026. Davos Innovation Week welcomed Brant as a panellist. Davos Lodge KAIROS 2027 offered a paid partnership panel; decision pending. Return AC 881 booked Fri Jan 22, 2027, Zurich to Toronto, Premium Economy Latitude.",
+    updatedInVersion: 9,
+    recordedAt: "2027-01-02T12:00:00-05:00",
+  },
 };
 
 const SUPERRETURN_OPP_BY_VERSION: Record<
@@ -1986,6 +2019,12 @@ const AIR_CANADA_BY_VERSION: Record<number, { summary: string; updatedInVersion:
     summary: "Davos outbound AC 880 is booked. Milken outbound AC 787 is booked. Other 2027 flights remain estimates.",
     updatedInVersion: 7,
     recordedAt: "2026-12-24T18:00:00-05:00",
+  },
+  9: {
+    summary:
+      "Davos AC 880 outbound and AC 881 return are booked. Milken outbound AC 787 is booked. Other 2027 flights remain estimates.",
+    updatedInVersion: 9,
+    recordedAt: "2027-01-02T12:00:00-05:00",
   },
 };
 
@@ -2083,6 +2122,15 @@ const EDGE_UPDATES_BY_VERSION: Record<
         "Davos outbound AC 880 is booked. Milken outbound AC 787 is booked. Davos return planned for Jan 22 and Milken return planned for May 6; neither return is booked.",
       updatedInVersion: 8,
       recordedAt: "2026-12-27T15:00:00-05:00",
+    },
+  },
+  9: {
+    "e-brant-ac": {
+      label: "booked travel on",
+      summary:
+        "Davos AC 880 outbound and AC 881 return are booked. Milken outbound AC 787 is booked. Milken return planned for May 6; not booked.",
+      updatedInVersion: 9,
+      recordedAt: "2027-01-02T12:00:00-05:00",
     },
   },
 };
